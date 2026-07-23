@@ -5,3 +5,4 @@ node_modules/
 upload-progress.json
 upload-markdown-progress.json
 data/paper-insights/_errors/
+dist/
