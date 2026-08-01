@@ -1,0 +1,36 @@
+[
+  {
+    "id": "optimization",
+    "name": "唐玉超 教授",
+    "role": "学术研究脉络",
+    "avatar": "唐",
+    "brandTitle": "优化算法研究图谱",
+    "description": "优化算法研究图谱，呈现唐玉超教授论文、研究方向与方法演化关系。",
+    "accent": "#0756c9",
+    "dataDir": "data",
+    "features": { "insights": true },
+    "stages": [
+      { "label": "早期探索", "start": 2006, "end": 2010 },
+      { "label": "方向拓展", "start": 2011, "end": 2015 },
+      { "label": "方法融合", "start": 2016, "end": 2020 },
+      { "label": "深化创新", "start": 2021, "end": 2026 }
+    ]
+  },
+  {
+    "id": "life-science",
+    "name": "机器生命与智能研究中心",
+    "role": "广州大学 · 12 位成员图谱",
+    "avatar": "生",
+    "brandTitle": "生命科学与智能研究图谱",
+    "description": "广州大学机器生命与智能研究中心成员研究方向、文献分布与中心内合作关系图谱。",
+    "accent": "#2E7D66",
+    "dataDir": "data/life-science",
+    "features": { "insights": false, "laneRelations": true },
+    "stages": [
+      { "label": "早期积累", "start": 1997, "end": 2009 },
+      { "label": "方向成形", "start": 2010, "end": 2015 },
+      { "label": "类脑与成像", "start": 2016, "end": 2020 },
+      { "label": "智能融合", "start": 2021, "end": 2026 }
+    ]
+  }
+]

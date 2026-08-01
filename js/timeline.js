@@ -29,14 +29,20 @@ const INNOVATION_LEVELS = [
   { id: "应用迁移", tone: "application" },
   { id: "证据不足", tone: "uncertain" },
 ];
-const STAGES = [
+const DEFAULT_STAGES = [
   { label: "早期探索", start: 2006, end: 2010 },
   { label: "方向拓展", start: 2011, end: 2015 },
   { label: "方法融合", start: 2016, end: 2020 },
   { label: "深化创新", start: 2021, end: 2026 },
 ];
+const DEFAULT_FEATURES = { insights: true, laneRelations: false };
 
 const state = {
+  profiles: [],
+  profile: null,
+  stages: DEFAULT_STAGES,
+  features: DEFAULT_FEATURES,
+  laneRelations: null,
   papers: [],
   insights: {},
   directions: [],
@@ -69,26 +75,68 @@ document.addEventListener("DOMContentLoaded", init);
 async function init() {
   cacheElements();
   bindStaticEvents();
+  await setupProfiles();
+}
+
+async function setupProfiles() {
   try {
-    const [directionsResponse, papersResponse, insights, pdfManifest, markdownManifest, titleTranslations] = await Promise.all([
-      fetch("data/directions.json?v=20260713-relations"),
-      fetch("data/papers.csv?v=20260713-relations"),
-      fetch("data/paper-insights.json?v=20260713-grok45")
-        .then((response) => response.ok ? response.json() : {})
-        .catch(() => ({})),
-      fetch("data/pdf-manifest.json?v=20260713-pdf1")
-        .then((response) => response.ok ? response.json() : { available: [] })
-        .catch(() => ({ available: [] })),
-      fetch("data/markdown-manifest.json?v=20260713-md1")
-        .then((response) => response.ok ? response.json() : { available: [] })
-        .catch(() => ({ available: [] })),
-      fetch("data/paper-titles-zh.json?v=20260713-grok45")
-        .then((response) => response.ok ? response.json() : { titles: {} })
-        .catch(() => ({ titles: {} })),
+    const response = await fetch("data/profiles.json?v=20260801-multi");
+    state.profiles = response.ok ? await response.json() : [];
+  } catch {
+    state.profiles = [];
+  }
+  if (!Array.isArray(state.profiles) || !state.profiles.length) {
+    // 回退：无注册表时退化为单一默认图谱（现有 data/ 目录）。
+    state.profiles = [{ id: "optimization", name: "唐玉超 教授", role: "学术研究脉络", avatar: "唐", brandTitle: "优化算法研究图谱", accent: "#0756c9", dataDir: "data", features: { insights: true }, stages: DEFAULT_STAGES }];
+  }
+  buildProfileSwitcher();
+  await loadProfile(resolveInitialProfileId());
+}
+
+function resolveInitialProfileId() {
+  const fromUrl = new URLSearchParams(location.search).get("profile");
+  if (fromUrl && state.profiles.some((profile) => profile.id === fromUrl)) return fromUrl;
+  try {
+    const stored = localStorage.getItem("active-profile");
+    if (stored && state.profiles.some((profile) => profile.id === stored)) return stored;
+  } catch {
+    // localStorage 不可用时忽略，使用默认图谱。
+  }
+  return state.profiles[0].id;
+}
+
+async function loadProfile(profileId) {
+  const profile = state.profiles.find((item) => item.id === profileId) || state.profiles[0];
+  state.profile = profile;
+  state.features = { ...DEFAULT_FEATURES, ...(profile.features || {}) };
+  state.stages = Array.isArray(profile.stages) && profile.stages.length ? profile.stages : DEFAULT_STAGES;
+  applyProfileChrome(profile);
+  syncProfileMenu();
+  resetStateForLoad();
+  elements.empty.hidden = true;
+  elements.timelineStatus.textContent = "正在加载真实论文数据…";
+  const dir = (profile.dataDir || "data").replace(/\/+$/, "");
+  const bust = "?v=20260801-cite";
+  try {
+    const [directionsResponse, papersResponse, insights, pdfManifest, markdownManifest, titleTranslations, laneRelations] = await Promise.all([
+      fetch(`${dir}/directions.json${bust}`),
+      fetch(`${dir}/papers.csv${bust}`),
+      state.features.insights
+        ? fetch(`${dir}/paper-insights.json${bust}`).then((response) => response.ok ? response.json() : {}).catch(() => ({}))
+        : Promise.resolve({}),
+      fetch(`${dir}/pdf-manifest.json${bust}`).then((response) => response.ok ? response.json() : { available: [] }).catch(() => ({ available: [] })),
+      fetch(`${dir}/markdown-manifest.json${bust}`).then((response) => response.ok ? response.json() : { available: [] }).catch(() => ({ available: [] })),
+      state.features.insights
+        ? fetch(`${dir}/paper-titles-zh.json${bust}`).then((response) => response.ok ? response.json() : { titles: {} }).catch(() => ({ titles: {} }))
+        : Promise.resolve({ titles: {} }),
+      state.features.laneRelations
+        ? fetch(`${dir}/lane-relations.json${bust}`).then((response) => response.ok ? response.json() : null).catch(() => null)
+        : Promise.resolve(null),
     ]);
     if (!directionsResponse.ok || !papersResponse.ok) throw new Error("数据文件无法读取");
     state.directions = await directionsResponse.json();
     state.insights = insights || {};
+    state.laneRelations = laneRelations || null;
     const pdfAvailableIds = new Set(pdfManifest?.available || []);
     const markdownAvailableIds = new Set(markdownManifest?.available || []);
     state.papers = parseCSV(await papersResponse.text())
@@ -112,15 +160,110 @@ async function init() {
     state.titleLanguage = readStoredTitleLanguage();
     configureYearControls(summary);
     buildFilterControls(summary);
+    applyFeatureVisibility();
     state.verticalScale = getFittedLaneScale(state.papers);
     alignDefaultViewport();
     render();
+    renderLaneRelations();
+    persistActiveProfile(profile.id);
   } catch (error) {
     elements.timelineStatus.textContent = `数据加载失败：${error.message}`;
     elements.empty.hidden = false;
     elements.empty.querySelector("strong").textContent = "数据加载失败";
     elements.empty.querySelector("p").textContent = "请通过 HTTP 服务访问本站。";
   }
+}
+
+function resetStateForLoad() {
+  state.selectedId = null;
+  state.selectionActive = false;
+  state.representativeOnly = false;
+  state.search = "";
+  state.showRelations = true;
+  state.selectedTypes = new Set(Object.keys(TYPE_LABELS));
+  state.selectedInnovations = new Set(INNOVATION_LEVELS.map((level) => level.id));
+  state.chatHistory = new Map();
+  state.drag = null;
+  state.densityDrag = null;
+  elements.search.value = "";
+  elements.detailPanel.classList.remove("open");
+  elements.workspace.classList.add("detail-closed");
+  elements.detailContent.hidden = true;
+  elements.detailEmpty.hidden = false;
+  const relationButton = document.querySelector("#toggle-relations");
+  relationButton.classList.add("active");
+  relationButton.setAttribute("aria-pressed", "true");
+  elements.timelineScroll.scrollTop = 0;
+}
+
+function applyProfileChrome(profile) {
+  document.title = profile.brandTitle || "研究图谱";
+  const brandHeading = document.querySelector(".brand h1");
+  if (brandHeading && profile.brandTitle) brandHeading.textContent = profile.brandTitle;
+  const metaDescription = document.querySelector('meta[name="description"]');
+  if (metaDescription && profile.description) metaDescription.setAttribute("content", profile.description);
+  if (elements.profileName) elements.profileName.textContent = profile.name || "";
+  if (elements.profileRole) elements.profileRole.textContent = profile.role || "";
+  if (elements.profileAvatar) elements.profileAvatar.textContent = profile.avatar || "研";
+  if (profile.accent) document.documentElement.style.setProperty("--profile-accent", profile.accent);
+  if (elements.profileSwitch) elements.profileSwitch.title = `切换研究图谱（当前：${profile.name || ""}）`;
+}
+
+function applyFeatureVisibility() {
+  const innovationSection = document.querySelector(".innovation-section");
+  if (innovationSection) innovationSection.hidden = !state.features.insights;
+  if (elements.titleLanguageButton) elements.titleLanguageButton.hidden = !state.features.insights;
+}
+
+function persistActiveProfile(profileId) {
+  try {
+    localStorage.setItem("active-profile", profileId);
+  } catch {
+    // 存储不可用时仅本次会话生效。
+  }
+  const url = new URL(location.href);
+  url.searchParams.set("profile", profileId);
+  history.replaceState(null, "", url);
+}
+
+function buildProfileSwitcher() {
+  if (!elements.profileMenu) return;
+  elements.profileMenu.innerHTML = state.profiles.map((profile) => `
+    <button class="profile-option" type="button" role="option" data-profile="${escapeHTML(profile.id)}" style="--profile-accent:${escapeHTML(profile.accent || "#0756c9")}">
+      <span class="profile-option-avatar">${escapeHTML(profile.avatar || "研")}</span>
+      <span class="profile-option-id"><strong>${escapeHTML(profile.name || profile.id)}</strong><span>${escapeHTML(profile.role || "")}</span></span>
+      <span class="material-symbols-rounded profile-option-check" aria-hidden="true">check</span>
+    </button>`).join("");
+  elements.profileMenu.querySelectorAll("[data-profile]").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.profile;
+    closeProfileMenu();
+    if (id !== state.profile?.id) loadProfile(id);
+  }));
+}
+
+function syncProfileMenu() {
+  elements.profileMenu?.querySelectorAll("[data-profile]").forEach((button) => {
+    const active = button.dataset.profile === state.profile?.id;
+    button.classList.toggle("active", active);
+    button.setAttribute("aria-selected", String(active));
+  });
+}
+
+function toggleProfileMenu() {
+  if (!elements.profileMenu) return;
+  elements.profileMenu.hidden ? openProfileMenu() : closeProfileMenu();
+}
+
+function openProfileMenu() {
+  if (!elements.profileMenu) return;
+  elements.profileMenu.hidden = false;
+  elements.profileSwitch?.setAttribute("aria-expanded", "true");
+}
+
+function closeProfileMenu() {
+  if (!elements.profileMenu) return;
+  elements.profileMenu.hidden = true;
+  elements.profileSwitch?.setAttribute("aria-expanded", "false");
 }
 
 function cacheElements() {
@@ -156,6 +299,14 @@ function cacheElements() {
     exportButton: document.querySelector("#export-button"),
     exportMenu: document.querySelector("#export-menu"),
     titleLanguageButton: document.querySelector("#toggle-title-language"),
+    profileSwitch: document.querySelector("#profile-switch"),
+    profileMenu: document.querySelector("#profile-menu"),
+    profileName: document.querySelector("#profile-name"),
+    profileRole: document.querySelector("#profile-role"),
+    profileAvatar: document.querySelector("#profile-avatar"),
+    laneRelations: document.querySelector("#lane-relations"),
+    laneRelationsSvg: document.querySelector("#lane-relations-svg"),
+    laneRelationsLegend: document.querySelector("#lane-relations-legend"),
   });
 }
 
@@ -183,7 +334,7 @@ function buildFilterControls(summary) {
     <button class="innovation-filter active ${level.tone}" type="button" data-innovation="${level.id}" aria-pressed="true">
       <i aria-hidden="true"></i><span>${level.id}</span><b>${innovationCounts.get(level.id) || 0}</b>
     </button>`).join("");
-  elements.stageBand.innerHTML = STAGES.map((stage) => `<div class="stage-pill"><span><strong>${stage.label}</strong>${stage.start}–${stage.end}</span></div>`).join("");
+  elements.stageBand.innerHTML = state.stages.map((stage) => `<div class="stage-pill"><span><strong>${stage.label}</strong>${stage.start}–${stage.end}</span></div>`).join("");
   document.querySelector("#total-count").textContent = summary.total;
   document.querySelector("#sidebar-total").textContent = summary.total;
   document.querySelector("#all-count").textContent = summary.total;
@@ -256,6 +407,10 @@ function bindStaticEvents() {
   document.querySelector("#zoom-out").addEventListener("click", () => zoomAt(1.25, 0.5, 0.5));
   document.querySelector("#toggle-relations").addEventListener("click", toggleRelations);
   elements.titleLanguageButton.addEventListener("click", toggleTitleLanguage);
+  elements.profileSwitch?.addEventListener("click", (event) => {
+    event.stopPropagation();
+    toggleProfileMenu();
+  });
   elements.canvasToolToggle.addEventListener("click", toggleCanvasTools);
   elements.canvasToolActions.addEventListener("click", () => {
     if (window.innerWidth <= 840) setCanvasToolsExpanded(false);
@@ -290,6 +445,7 @@ function bindStaticEvents() {
       elements.exportMenu.hidden = true;
       elements.exportButton.setAttribute("aria-expanded", "false");
     }
+    if (!event.target.closest("#profile-menu") && !event.target.closest("#profile-switch")) closeProfileMenu();
   });
   elements.densityStrip.addEventListener("click", onDensityClick);
   elements.densityStrip.addEventListener("pointerdown", onDensityPointerDown);
@@ -717,6 +873,7 @@ function renderDetail(paper) {
     ...outgoing.map((item) => ({ paper: item, icon: "subdirectory_arrow_right", label: "延伸至" })),
   ];
   const doiUrl = paper.doi ? `https://doi.org/${encodeURIComponent(paper.doi)}` : "";
+  const externalUrl = (paper.url && paper.url.trim()) || doiUrl;
   const pdfUrl = paper.pdfAvailable ? `/api/papers/${paper.id}/pdf` : "";
   const markdownUrl = paper.markdownAvailable ? `/api/papers/${paper.id}/md` : "";
   const chatHistory = state.chatHistory.get(paper.id) || [];
@@ -735,7 +892,7 @@ function renderDetail(paper) {
       <dt>期刊</dt><dd>${escapeHTML(paper.journal || "—")}</dd>
       <dt>DOI</dt><dd>${doiUrl ? `<a href="${doiUrl}" target="_blank" rel="noopener">${escapeHTML(paper.doi)}</a>` : "—"}</dd>
     </dl>
-    ${renderInsightDetails(insight)}
+    ${state.features.insights ? renderInsightDetails(insight) : ""}
     <section class="detail-section"><h4>内容摘要</h4><p>${escapeHTML(paper.summary || "暂无摘要")}</p></section>
     <section class="detail-section"><h4>关键词</h4><div class="keyword-list">${(paper.keywords || "暂无关键词").split(/[,，]/).map((keyword) => `<span>${escapeHTML(keyword.trim())}</span>`).join("")}</div></section>
     <section class="detail-section"><h4>演化关系 · ${relations.length}</h4><div class="relation-list">${relations.length ? relations.map((relation) => `
@@ -745,19 +902,20 @@ function renderDetail(paper) {
     <div class="detail-actions ${pdfUrl ? "has-pdf" : ""}">
       ${pdfUrl ? `<a class="primary-link full-width" href="${pdfUrl}" target="_blank" rel="noopener"><span class="material-symbols-rounded">menu_book</span>阅读 PDF</a>` : ""}
       ${markdownUrl ? `<a class="secondary-link" href="${markdownUrl}" target="_blank" rel="noopener"><span class="material-symbols-rounded">article</span>查看 MD</a>` : ""}
-      ${doiUrl ? `<a class="${pdfUrl ? "secondary-link" : "primary-link"}" href="${doiUrl}" target="_blank" rel="noopener"><span class="material-symbols-rounded">open_in_new</span>访问论文 DOI</a>` : `<span class="${pdfUrl ? "secondary-link" : "primary-link"}" aria-disabled="true">暂无 DOI 链接</span>`}
+      ${externalUrl ? `<a class="${pdfUrl ? "secondary-link" : "primary-link"}" href="${externalUrl}" target="_blank" rel="noopener"><span class="material-symbols-rounded">open_in_new</span>访问论文</a>` : `<span class="${pdfUrl ? "secondary-link" : "primary-link"}" aria-disabled="true">暂无链接</span>`}
     </div>
+    ${paper.markdownAvailable ? `
     <section class="paper-chat" data-paper-chat="${paper.id}">
       <div class="paper-chat-heading">
         <div><span class="eyebrow">GLM-4.7-FLASH</span><h4>围绕当前论文提问</h4></div>
-        <small>${paper.markdownAvailable ? "自动引用当前文章 MD 与本轮对话" : "当前论文暂无 MD，暂不可对话"}</small>
+        <small>自动引用当前文章 MD 与本轮对话</small>
       </div>
       <div class="paper-chat-messages" aria-live="polite">${renderChatMessages(chatHistory)}</div>
       <form class="paper-chat-form" data-chat-form="${paper.id}">
-        <textarea name="message" rows="3" ${paper.markdownAvailable ? "" : "disabled"} placeholder="例如：这篇文章相对前序工作的增量在哪里？"></textarea>
-        <button type="submit" ${paper.markdownAvailable ? "" : "disabled"}><span class="material-symbols-rounded">send</span>发送</button>
+        <textarea name="message" rows="3" placeholder="例如：这篇文章相对前序工作的增量在哪里？"></textarea>
+        <button type="submit"><span class="material-symbols-rounded">send</span>发送</button>
       </form>
-    </section>`;
+    </section>` : ""}`;
   elements.detailContent.querySelectorAll("[data-paper-id]").forEach((button) => button.addEventListener("click", () => selectPaper(button.dataset.paperId)));
   elements.detailContent.querySelectorAll("[data-chat-form]").forEach((form) => form.addEventListener("submit", (event) => sendPaperChatMessage(event, paper)));
 }
@@ -852,7 +1010,7 @@ function renderDensity(papers) {
 
 function renderSummary(papers) {
   const summary = summarizePapers(papers);
-  const activeStages = STAGES.map((stage) => ({
+  const activeStages = state.stages.map((stage) => ({
     ...stage,
     count: papers.filter((paper) => paper.year >= stage.start && paper.year <= stage.end).length,
   }));
@@ -873,6 +1031,112 @@ function renderSummary(papers) {
     const relationCount = state.allRelations.filter((relation) => visibleIds.has(relation.source) && visibleIds.has(relation.target) && (directionPapers.some((paper) => paper.id === relation.source) || directionPapers.some((paper) => paper.id === relation.target))).length;
     return `<tr><td><span class="summary-direction"><i style="background:${direction.color}"></i>${escapeHTML(direction.label)}</span></td><td>${Math.min(...years)}–${Math.max(...years)}</td><td>${directionPapers.length}</td><td>${escapeHTML(truncate(paperTitle(representative), 34))}</td><td>${relationCount}</td></tr>`;
   }).join("") || '<tr><td colspan="5">当前筛选条件下没有可汇总的数据。</td></tr>';
+}
+
+function renderLaneRelations() {
+  const container = elements.laneRelations;
+  if (!container) return;
+  const data = state.laneRelations;
+  if (!state.features.laneRelations || !data || !Array.isArray(data.nodes) || !data.nodes.length) {
+    container.hidden = true;
+    return;
+  }
+  container.hidden = false;
+  drawLaneRelations(data);
+  renderLaneRelationsLegend(data);
+}
+
+function drawLaneRelations(data) {
+  const svgEl = elements.laneRelationsSvg;
+  const width = 760;
+  const height = 440;
+  const cx = width / 2;
+  const cy = height / 2 + 4;
+  const radius = 148;
+  svgEl.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svgEl.innerHTML = "";
+
+  const defs = svg("defs");
+  const marker = svg("marker", { id: "lane-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto" });
+  marker.append(svg("path", { d: "M 0 0 L 10 5 L 0 10 z", class: "lane-arrow-head" }));
+  defs.append(marker);
+  svgEl.append(defs);
+
+  const labelOf = Object.fromEntries(data.nodes.map((node) => [node.id, node.label]));
+  const nodeCount = data.nodes.length;
+  const maxPapers = Math.max(1, ...data.nodes.map((node) => node.papers || 0));
+  const edgeWeight = (edge) => (edge.citations ?? edge.coauthored ?? 0);
+  const maxWeight = Math.max(1, ...data.edges.map(edgeWeight));
+  const positions = new Map();
+  data.nodes.forEach((node, index) => {
+    const angle = -Math.PI / 2 + index * ((2 * Math.PI) / nodeCount);
+    positions.set(node.id, { x: cx + radius * Math.cos(angle), y: cy + radius * Math.sin(angle), angle, node });
+  });
+
+  const drawEdge = (edge, methodPass) => {
+    const isMethod = Boolean(edge.methodFlow);
+    if (isMethod !== methodPass) return;
+    const source = positions.get(edge.source);
+    const target = positions.get(edge.target);
+    if (!source || !target) return;
+    const strokeWidth = 1.4 + (edgeWeight(edge) / maxWeight) * 8;
+    const midX = (source.x + target.x) / 2;
+    const midY = (source.y + target.y) / 2;
+    const controlX = cx + (midX - cx) * 0.35;
+    const controlY = cy + (midY - cy) * 0.35;
+    let start = source;
+    let end = target;
+    if (isMethod && edge.methodFlow === edge.target) { start = target; end = source; }
+    const path = svg("path", {
+      d: `M ${start.x.toFixed(1)} ${start.y.toFixed(1)} Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${end.x.toFixed(1)} ${end.y.toFixed(1)}`,
+      class: `lane-edge ${isMethod ? "method" : ""}`,
+      "stroke-width": strokeWidth.toFixed(1),
+    });
+    if (isMethod) path.setAttribute("marker-end", "url(#lane-arrow)");
+    const title = svg("title");
+    title.textContent = `${labelOf[edge.source]} × ${labelOf[edge.target]} · 跨泳道引用 ${edge.citations ?? 0} 次 · 合著 ${edge.coauthored ?? 0} 篇${isMethod ? ` · ${labelOf[edge.methodFlow]}提供方法` : ""}`;
+    path.append(title);
+    svgEl.append(path);
+  };
+  data.edges.forEach((edge) => drawEdge(edge, false));
+  data.edges.forEach((edge) => drawEdge(edge, true));
+
+  data.nodes.forEach((node) => {
+    const point = positions.get(node.id);
+    const nodeRadius = 15 + Math.sqrt((node.papers || 0) / maxPapers) * 20;
+    const group = svg("g", { class: "lane-rel-node" });
+    const title = svg("title");
+    title.textContent = `${node.label} · ${node.papers} 篇${node.methodSupply ? ` · 方法供给 ${node.methodSupply} 篇` : ""}`;
+    group.append(title);
+    group.append(svg("circle", { cx: point.x, cy: point.y, r: nodeRadius, fill: node.color, class: "lane-rel-disc" }));
+    const count = svg("text", { x: point.x, y: point.y + 4, class: "lane-rel-count", "text-anchor": "middle" });
+    count.textContent = node.papers;
+    group.append(count);
+    svgEl.append(group);
+
+    const cos = Math.cos(point.angle);
+    const sin = Math.sin(point.angle);
+    const labelX = cx + (radius + nodeRadius + 14) * cos;
+    const labelY = cy + (radius + nodeRadius + 14) * sin + (sin > 0.3 ? 6 : 0);
+    const anchor = cos > 0.3 ? "start" : cos < -0.3 ? "end" : "middle";
+    const label = svg("text", { x: labelX.toFixed(1), y: labelY.toFixed(1), class: "lane-rel-label", "text-anchor": anchor });
+    label.textContent = node.label;
+    svgEl.append(label);
+    if (node.methodSupply) {
+      const supply = svg("text", { x: labelX.toFixed(1), y: (labelY + 14).toFixed(1), class: "lane-rel-sublabel", "text-anchor": anchor });
+      supply.textContent = `方法供给 ${node.methodSupply} 篇`;
+      svgEl.append(supply);
+    }
+  });
+}
+
+function renderLaneRelationsLegend(data) {
+  const maxCitations = Math.max(0, ...data.edges.map((edge) => edge.citations || 0));
+  elements.laneRelationsLegend.innerHTML = `
+    <span><i class="lane-legend-line"></i>连线粗细＝跨泳道引用次数（最粗 ${maxCitations} 次）</span>
+    <span><i class="lane-legend-arrow">➜</i>箭头＝方法供给方向</span>
+    <span><i class="lane-legend-disc"></i>节点大小＝方向论文数</span>
+    <span class="lane-legend-note">引用来自 MD 参考文献匹配语料库内论文；悬停连线看合著数</span>`;
 }
 
 function showTooltip(event, paper, groupExtra = 0) {
@@ -1065,6 +1329,7 @@ function onKeydown(event) {
   }
   if (event.key === "Escape") {
     elements.exportMenu.hidden = true;
+    closeProfileMenu();
     closeDetail();
     closeOverlays();
   }

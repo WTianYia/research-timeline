@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="唐玉超教授学术研究图谱，呈现论文、研究方向与方法演化关系。">
-  <title>唐玉超学术研究图谱</title>
+  <meta name="description" content="优化算法研究图谱，呈现唐玉超教授论文、研究方向与方法演化关系。">
+  <title>优化算法研究图谱</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260713-13">
+  <link rel="stylesheet" href="css/style.css?v=20260801-lanes">
 </head>
 <body>
   <div class="app" id="app">
@@ -17,7 +17,7 @@
         <button class="icon-button mobile-only" id="toggle-sidebar" type="button" aria-label="打开筛选面板">
           <span class="material-symbols-rounded" aria-hidden="true">menu</span>
         </button>
-        <h1>唐玉超 学术研究图谱</h1>
+        <h1>优化算法研究图谱</h1>
         <span class="top-divider" aria-hidden="true"></span>
         <p>显示 <strong id="result-count">—</strong> / <span id="total-count">—</span> 篇文献</p>
         <span class="representative-badge"><span class="material-symbols-rounded" aria-hidden="true">star</span><b id="representative-count">—</b> 篇代表作</span>
@@ -59,11 +59,15 @@
       <aside class="sidebar" id="sidebar" aria-label="研究方向筛选">
         <div class="sidebar-scroll">
         <div class="profile">
-          <div class="avatar" aria-hidden="true">唐</div>
-          <div><strong>唐玉超 教授</strong><span>学术研究脉络</span></div>
+          <button class="profile-switch" id="profile-switch" type="button" aria-haspopup="listbox" aria-expanded="false" title="切换研究图谱">
+            <span class="avatar" id="profile-avatar" aria-hidden="true">唐</span>
+            <span class="profile-id"><strong id="profile-name">唐玉超 教授</strong><span id="profile-role">学术研究脉络</span></span>
+            <span class="material-symbols-rounded profile-switch-caret" aria-hidden="true">unfold_more</span>
+          </button>
           <button class="icon-button mobile-only" id="close-sidebar" type="button" aria-label="关闭筛选面板">
             <span class="material-symbols-rounded" aria-hidden="true">close</span>
           </button>
+          <div class="profile-menu" id="profile-menu" role="listbox" aria-label="选择研究图谱" hidden></div>
         </div>
         <div class="stat-grid">
           <div><strong id="sidebar-total">86</strong><span>总文献数</span></div>
@@ -143,6 +147,17 @@
           </div>
         </section>
 
+        <section class="lane-relations-shell" id="lane-relations" hidden aria-labelledby="lane-relations-title">
+          <div class="summary-heading">
+            <div><span>CROSS-LANE MAP</span><h2 id="lane-relations-title">泳道关联图谱</h2></div>
+            <p>连线粗细＝跨泳道合著数 · 箭头＝方法供给方向</p>
+          </div>
+          <div class="lane-relations-body">
+            <svg id="lane-relations-svg" role="img" aria-label="研究方向之间的关联图"></svg>
+            <div class="lane-relations-legend" id="lane-relations-legend"></div>
+          </div>
+        </section>
+
         <section class="stage-summary" id="stage-summary" aria-labelledby="stage-title">
           <div class="summary-heading"><div><span>RESEARCH OVERVIEW</span><h2 id="stage-title">研究阶段与方向概览</h2></div><p>统计随当前筛选实时更新</p></div>
           <div id="stage-cards" class="stage-cards"></div>
@@ -153,6 +168,20 @@
             </table>
           </div>
         </section>
+
+        <footer class="site-footer">
+          <p class="beian">
+            <!-- ICP 网站备案号，必须链接至工信部备案系统首页，不可删除 -->
+            <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">豫ICP备2026034155号-1</a>
+            <!-- 公安联网备案审核通过后，删掉这行注释包裹，替换编号与 code，并把平台下载的图标放到 css/gongan.png
+            <span class="beian-sep" aria-hidden="true">|</span>
+            <a class="gongan" href="https://beian.mps.gov.cn/#/query/webSearch?code=__GONGAN_CODE__" target="_blank" rel="noopener noreferrer">
+              <img src="css/gongan.png" alt="" width="14" height="14">__GONGAN_NO__
+            </a>
+            -->
+          </p>
+          <p class="footer-note">优化算法研究图谱 · 数据仅用于学术检索与个人学习</p>
+        </footer>
       </main>
 
       <aside class="detail-panel" id="detail-panel" aria-label="文献详情">
@@ -167,6 +196,6 @@
     </div>
     <div class="scrim" id="scrim" hidden></div>
   </div>
-  <script type="module" src="js/timeline.js?v=20260713-17"></script>
+  <script type="module" src="js/timeline.js?v=20260801-cite"></script>
 </body>
 </html>

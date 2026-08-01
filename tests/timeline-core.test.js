@@ -103,7 +103,7 @@ test("initial HTML keeps the literature detail panel closed", async () => {
 
 test("paper details load and expose Grok innovation insights", async () => {
   const script = await readFile(new URL("../js/timeline.js", import.meta.url), "utf8");
-  assert.match(script, /data\/paper-insights\.json/);
+  assert.match(script, /\/paper-insights\.json/);
   assert.match(script, /创新性判断/);
   assert.match(script, /证据边界/);
 });
@@ -111,7 +111,7 @@ test("paper details load and expose Grok innovation insights", async () => {
 test("paper details load the PDF manifest and expose the same-origin reader endpoint", async () => {
   const script = await readFile(new URL("../js/timeline.js", import.meta.url), "utf8");
   const manifest = JSON.parse(await readFile(new URL("../data/pdf-manifest.json", import.meta.url), "utf8"));
-  assert.match(script, /data\/pdf-manifest\.json/);
+  assert.match(script, /\/pdf-manifest\.json/);
   assert.match(script, /\/api\/papers\/\$\{paper\.id\}\/pdf/);
   assert.match(script, /阅读 PDF/);
   assert.equal(manifest.available.length, 81);
@@ -122,7 +122,7 @@ test("paper details load the Markdown manifest and expose AI context access", as
   const script = await readFile(new URL("../js/timeline.js", import.meta.url), "utf8");
   const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
   const manifest = JSON.parse(await readFile(new URL("../data/markdown-manifest.json", import.meta.url), "utf8"));
-  assert.match(script, /data\/markdown-manifest\.json/);
+  assert.match(script, /\/markdown-manifest\.json/);
   assert.match(script, /\/api\/papers\/\$\{paper\.id\}\/md/);
   assert.match(script, /\/api\/papers\/\$\{paper\.id\}\/chat/);
   assert.match(script, /sendPaperChatMessage/);
