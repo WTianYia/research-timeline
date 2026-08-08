@@ -24,10 +24,10 @@ import {
   summarizePapers,
   togglePaperSelection,
   zoomViewport2D,
-} from "./timeline-core.js";
+} from "./timeline-core.js?v=20260808-full-release-r2";
 
 const NS = "http://www.w3.org/2000/svg";
-const DATA_CACHE_VERSION = "20260808-full-release-r1";
+const DATA_CACHE_VERSION = "20260808-full-release-r2";
 const profileLoadGeneration = createLoadGeneration();
 const TYPE_LABELS = { theory: "理论", algorithm: "算法", extension: "扩展", application: "应用" };
 const RELATION_LABELS = {

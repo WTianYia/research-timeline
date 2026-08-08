@@ -29,10 +29,12 @@ test("profile registry and profile data share one cache version", async () => {
   const version = script.match(/const DATA_CACHE_VERSION = "([^"]+)";/u)?.[1];
   const scriptVersion = html.match(/src="js\/timeline\.js\?v=([^"]+)"/u)?.[1];
   const styleVersion = html.match(/href="css\/style\.css\?v=([^"]+)"/u)?.[1];
+  const coreVersion = script.match(/from "\.\/timeline-core\.js\?v=([^"]+)";/u)?.[1];
 
   assert.ok(version, "timeline.js must declare one DATA_CACHE_VERSION");
   assert.equal(scriptVersion, version, "index.html must load the current timeline.js release");
   assert.equal(styleVersion, version, "index.html must load the matching CSS release");
+  assert.equal(coreVersion, version, "timeline.js must load the matching core module release");
   assert.match(script, /fetch\(`data\/profiles\.json\?v=\$\{DATA_CACHE_VERSION\}`\)/u);
   assert.match(script, /const bust = `\?v=\$\{DATA_CACHE_VERSION\}`;/u);
   assert.doesNotMatch(script, /profiles\.json\?v=\d/u);
