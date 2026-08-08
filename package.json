@@ -5,6 +5,20 @@
   "scripts": {
     "build": "node scripts/build-sites.mjs",
     "test": "node --test tests/*.test.js",
-    "check": "node --check js/timeline.js"
+    "check": "node --check js/timeline.js",
+    "life:corpus": "node scripts/life-science/apply-corpus-audit.mjs",
+    "life:index": "node scripts/life-science/build-source-index.mjs",
+    "life:metadata": "node scripts/life-science/fetch-openalex.mjs",
+    "life:bibliography": "node scripts/life-science/enrich-bibliography.mjs",
+    "life:crossref": "node scripts/life-science/fetch-crossref.mjs",
+    "life:semantic": "node scripts/life-science/fetch-semantic-scholar.mjs",
+    "life:oa": "node scripts/life-science/download-open-access.mjs",
+    "life:grok": "node scripts/life-science/grok-enrich.mjs",
+    "life:antigravity": "node scripts/life-science/antigravity-enrich.mjs",
+    "life:assemble": "node scripts/life-science/assemble-results.mjs",
+    "life:citations": "node scripts/life-science/build-citations.mjs",
+    "life:lanes": "node scripts/life-science/build-lane-relations.mjs",
+    "life:evidence": "node scripts/life-science/build-relation-evidence.mjs",
+    "life:abstracts": "node scripts/life-science/build-source-abstracts.mjs"
   }
 }

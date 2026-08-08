@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-08T13:47:45.063Z",
+  "totals": {
+    "citationEdges": 913,
+    "fulltextTargets": 175,
+    "narrativeMentions": 68,
+    "referenceOnlyMentions": 439,
+    "noMention": 163
+  },
+  "note": "上下文仅用于模型判型；普通参考文献条目不会自动转为研究谱系。"
+}

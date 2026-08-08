@@ -1,8 +1,10 @@
 import {
   alignViewportToPixel,
   annotateSameYearGroups,
+  boundChatHistory,
   buildRelations,
   computeLaneHeights,
+  createLoadGeneration,
   densityPointerToCenter,
   exceedsDragThreshold,
   fitLaneScaleToHeight,
@@ -10,18 +12,32 @@ import {
   getConnectedIds,
   getPaperTitle,
   horizontalEdgeOpacity,
+  layoutYearGroupOffsets,
+  nearestPaperNodeId,
   normalizePaper,
   paperNodeHitRadius,
   parseCSV,
   relationEdgeOpacity,
   resolveTitleLanguage,
+  shouldRenderChatCompletion,
+  splitVisibleItems,
   summarizePapers,
   togglePaperSelection,
   zoomViewport2D,
 } from "./timeline-core.js";
 
 const NS = "http://www.w3.org/2000/svg";
+const DATA_CACHE_VERSION = "20260808-gemini31-r2";
+const profileLoadGeneration = createLoadGeneration();
 const TYPE_LABELS = { theory: "理论", algorithm: "算法", extension: "扩展", application: "应用" };
+const RELATION_LABELS = {
+  "method-inheritance": "方法继承",
+  "method-extension": "方法扩展",
+  "model-extension": "模型扩展",
+  "application-transfer": "应用迁移",
+  "empirical-comparison": "实验比较",
+  "thematic-series": "同主题延续",
+};
 const INNOVATION_LEVELS = [
   { id: "核心创新", tone: "core" },
   { id: "显著扩展", tone: "major" },
@@ -35,7 +51,7 @@ const DEFAULT_STAGES = [
   { label: "方法融合", start: 2016, end: 2020 },
   { label: "深化创新", start: 2021, end: 2026 },
 ];
-const DEFAULT_FEATURES = { insights: true, laneRelations: false };
+const DEFAULT_FEATURES = { insights: true, laneRelations: false, sourceCoverage: false, sourceAbstracts: false, typedRelations: false };
 
 const state = {
   profiles: [],
@@ -43,6 +59,10 @@ const state = {
   stages: DEFAULT_STAGES,
   features: DEFAULT_FEATURES,
   laneRelations: null,
+  sourceCoverage: {},
+  sourceAbstracts: {},
+  typedRelations: [],
+  citations: {},
   papers: [],
   insights: {},
   directions: [],
@@ -64,7 +84,9 @@ const state = {
   showRelations: true,
   drag: null,
   densityDrag: null,
+  detailReturnFocusId: null,
   chatHistory: new Map(),
+  chatRequestGeneration: new Map(),
   titleLanguage: "en",
 };
 
@@ -80,7 +102,7 @@ async function init() {
 
 async function setupProfiles() {
   try {
-    const response = await fetch("data/profiles.json?v=20260801-multi");
+    const response = await fetch(`data/profiles.json?v=${DATA_CACHE_VERSION}`);
     state.profiles = response.ok ? await response.json() : [];
   } catch {
     state.profiles = [];
@@ -106,6 +128,7 @@ function resolveInitialProfileId() {
 }
 
 async function loadProfile(profileId) {
+  const loadGeneration = profileLoadGeneration.begin();
   const profile = state.profiles.find((item) => item.id === profileId) || state.profiles[0];
   state.profile = profile;
   state.features = { ...DEFAULT_FEATURES, ...(profile.features || {}) };
@@ -116,9 +139,9 @@ async function loadProfile(profileId) {
   elements.empty.hidden = true;
   elements.timelineStatus.textContent = "正在加载真实论文数据…";
   const dir = (profile.dataDir || "data").replace(/\/+$/, "");
-  const bust = "?v=20260801-cite";
+  const bust = `?v=${DATA_CACHE_VERSION}`;
   try {
-    const [directionsResponse, papersResponse, insights, pdfManifest, markdownManifest, titleTranslations, laneRelations] = await Promise.all([
+    const [directionsResponse, papersResponse, insights, pdfManifest, markdownManifest, titleTranslations, laneRelations, sourceCoverage, sourceAbstracts, typedRelations, citations] = await Promise.all([
       fetch(`${dir}/directions.json${bust}`),
       fetch(`${dir}/papers.csv${bust}`),
       state.features.insights
@@ -132,23 +155,60 @@ async function loadProfile(profileId) {
       state.features.laneRelations
         ? fetch(`${dir}/lane-relations.json${bust}`).then((response) => response.ok ? response.json() : null).catch(() => null)
         : Promise.resolve(null),
+      state.features.sourceCoverage
+        ? fetch(`${dir}/source-coverage.json${bust}`).then((response) => response.ok ? response.json() : { sources: {} }).catch(() => ({ sources: {} }))
+        : Promise.resolve({ sources: {} }),
+      state.features.sourceAbstracts
+        ? fetch(`${dir}/source-abstracts.json${bust}`).then((response) => response.ok ? response.json() : { abstracts: {} }).catch(() => ({ abstracts: {} }))
+        : Promise.resolve({ abstracts: {} }),
+      state.features.typedRelations
+        ? fetch(`${dir}/relations.json${bust}`).then((response) => response.ok ? response.json() : { relations: [] }).catch(() => ({ relations: [] }))
+        : Promise.resolve({ relations: [] }),
+      state.features.typedRelations
+        ? fetch(`${dir}/citations.json${bust}`).then((response) => response.ok ? response.json() : {}).catch(() => ({}))
+        : Promise.resolve({}),
     ]);
     if (!directionsResponse.ok || !papersResponse.ok) throw new Error("数据文件无法读取");
-    state.directions = await directionsResponse.json();
+    const [directions, papersText] = await Promise.all([
+      directionsResponse.json(),
+      papersResponse.text(),
+    ]);
+    if (!profileLoadGeneration.isCurrent(loadGeneration)) return;
+    state.directions = directions;
     state.insights = insights || {};
     state.laneRelations = laneRelations || null;
+    state.sourceCoverage = sourceCoverage?.sources || {};
+    state.sourceAbstracts = sourceAbstracts?.abstracts || {};
+    state.typedRelations = Array.isArray(typedRelations?.relations) ? typedRelations.relations : [];
+    state.citations = citations || {};
     const pdfAvailableIds = new Set(pdfManifest?.available || []);
     const markdownAvailableIds = new Set(markdownManifest?.available || []);
-    state.papers = parseCSV(await papersResponse.text())
+    state.papers = parseCSV(papersText)
       .map((paper) => normalizePaper({
         ...paper,
         titleZh: titleTranslations?.titles?.[paper.id] || "",
         innovationClass: state.insights[paper.id]?.innovation?.classification || "证据不足",
         pdfAvailable: pdfAvailableIds.has(paper.id),
         markdownAvailable: markdownAvailableIds.has(paper.id),
+        sourceInfo: state.sourceCoverage[paper.id] || null,
+        sourceAbstract: state.sourceAbstracts[paper.id] || null,
       }))
       .filter((paper) => paper.id && paper.year);
-    state.allRelations = buildRelations(state.papers);
+    if (state.features.typedRelations) {
+      const parentsByTarget = new Map();
+      state.typedRelations.forEach((relation) => {
+        if (!parentsByTarget.has(relation.target)) parentsByTarget.set(relation.target, []);
+        parentsByTarget.get(relation.target).push(relation.source);
+      });
+      state.papers.forEach((paper) => { paper.parents = parentsByTarget.get(paper.id) || []; });
+      state.allRelations = state.typedRelations.map((relation) => ({
+        source: relation.source,
+        target: relation.target,
+        crossDirection: state.papers.find((paper) => paper.id === relation.source)?.direction !== state.papers.find((paper) => paper.id === relation.target)?.direction,
+      }));
+    } else {
+      state.allRelations = buildRelations(state.papers);
+    }
     state.selectedDirections = new Set(state.directions.map((direction) => direction.id));
     const summary = summarizePapers(state.papers);
     state.fullMin = summary.minYear;
@@ -167,6 +227,7 @@ async function loadProfile(profileId) {
     renderLaneRelations();
     persistActiveProfile(profile.id);
   } catch (error) {
+    if (!profileLoadGeneration.isCurrent(loadGeneration)) return;
     elements.timelineStatus.textContent = `数据加载失败：${error.message}`;
     elements.empty.hidden = false;
     elements.empty.querySelector("strong").textContent = "数据加载失败";
@@ -183,10 +244,15 @@ function resetStateForLoad() {
   state.selectedTypes = new Set(Object.keys(TYPE_LABELS));
   state.selectedInnovations = new Set(INNOVATION_LEVELS.map((level) => level.id));
   state.chatHistory = new Map();
+  state.chatRequestGeneration = new Map();
   state.drag = null;
   state.densityDrag = null;
+  state.detailReturnFocusId = null;
+  setMobileModalBackground(false);
   elements.search.value = "";
   elements.detailPanel.classList.remove("open");
+  elements.detailPanel.removeAttribute("role");
+  elements.detailPanel.removeAttribute("aria-modal");
   elements.workspace.classList.add("detail-closed");
   elements.detailContent.hidden = true;
   elements.detailEmpty.hidden = false;
@@ -205,6 +271,7 @@ function applyProfileChrome(profile) {
   if (elements.profileName) elements.profileName.textContent = profile.name || "";
   if (elements.profileRole) elements.profileRole.textContent = profile.role || "";
   if (elements.profileAvatar) elements.profileAvatar.textContent = profile.avatar || "研";
+  if (elements.footerNote) elements.footerNote.textContent = `${profile.brandTitle || "研究图谱"} · 数据仅用于学术检索与个人学习`;
   if (profile.accent) document.documentElement.style.setProperty("--profile-accent", profile.accent);
   if (elements.profileSwitch) elements.profileSwitch.title = `切换研究图谱（当前：${profile.name || ""}）`;
 }
@@ -269,9 +336,12 @@ function closeProfileMenu() {
 function cacheElements() {
   Object.assign(elements, {
     app: document.querySelector("#app"),
+    topbar: document.querySelector(".topbar"),
     workspace: document.querySelector(".workspace"),
     sidebar: document.querySelector("#sidebar"),
+    mainView: document.querySelector(".main-view"),
     detailPanel: document.querySelector("#detail-panel"),
+    detailClose: document.querySelector("#close-detail"),
     detailEmpty: document.querySelector("#detail-empty"),
     detailContent: document.querySelector("#detail-content"),
     scrim: document.querySelector("#scrim"),
@@ -307,6 +377,7 @@ function cacheElements() {
     laneRelations: document.querySelector("#lane-relations"),
     laneRelationsSvg: document.querySelector("#lane-relations-svg"),
     laneRelationsLegend: document.querySelector("#lane-relations-legend"),
+    footerNote: document.querySelector("#footer-note"),
   });
 }
 
@@ -438,7 +509,10 @@ function bindStaticEvents() {
   window.addEventListener("pointermove", onPointerMove);
   window.addEventListener("pointerup", onPointerUp);
   window.addEventListener("pointercancel", onPointerUp);
-  window.addEventListener("resize", debounce(render, 100));
+  window.addEventListener("resize", debounce(() => {
+    syncDetailModality();
+    render();
+  }, 100));
   document.addEventListener("keydown", onKeydown);
   document.addEventListener("click", (event) => {
     if (!event.target.closest(".export-menu")) {
@@ -448,6 +522,7 @@ function bindStaticEvents() {
     if (!event.target.closest("#profile-menu") && !event.target.closest("#profile-switch")) closeProfileMenu();
   });
   elements.densityStrip.addEventListener("click", onDensityClick);
+  elements.densityStrip.addEventListener("keydown", onDensityKeydown);
   elements.densityStrip.addEventListener("pointerdown", onDensityPointerDown);
   window.addEventListener("pointermove", onDensityPointerMove);
   window.addEventListener("pointerup", onDensityPointerUp);
@@ -634,20 +709,25 @@ function layoutNodes(papers, directions, x, laneMetrics) {
   directions.forEach((direction) => {
     const metric = laneMetrics.get(direction.id);
     const byYear = new Map();
+    const offsetsByYear = new Map();
     papers.filter((paper) => paper.direction === direction.id)
       .sort((a, b) => a.year - b.year || b.importance - a.importance)
       .forEach((paper) => {
         const count = byYear.get(paper.year) || 0;
         byYear.set(paper.year, count + 1);
         const maxOffset = Math.max(18, metric.height / 2 - 15);
-        const slots = [0, -24, 24, -42, 42].map((offset) => clamp(offset, -maxOffset, maxOffset));
+        const group = sameYearGroups.get(paper.id) || { size: 1, extra: 0 };
+        if (!offsetsByYear.has(paper.year)) {
+          offsetsByYear.set(paper.year, layoutYearGroupOffsets(group.size, maxOffset));
+        }
+        const offset = offsetsByYear.get(paper.year)[count] || { yearOffset: 0, yOffset: 0 };
         const center = metric.top + metric.height / 2;
         positions.set(paper.id, {
-          x: x(paper.year + Math.min(count, 4) * 0.07),
-          y: center + slots[count % slots.length],
+          x: x(paper.year + offset.yearOffset),
+          y: center + offset.yOffset,
           slot: count,
-          groupSize: sameYearGroups.get(paper.id)?.size || 1,
-          groupExtra: sameYearGroups.get(paper.id)?.extra || 0,
+          groupSize: group.size,
+          groupExtra: group.extra,
         });
       });
   });
@@ -689,6 +769,8 @@ function drawPaperNode(position, paper, width, margin, connected, showCard) {
     style: `--edge-opacity:${edgeOpacity}`,
   });
   group.dataset.id = paper.id;
+  group.dataset.x = String(position.x);
+  group.dataset.y = String(position.y);
   group.append(svg("circle", {
     cx: position.x,
     cy: position.y,
@@ -719,7 +801,8 @@ function drawPaperNode(position, paper, width, margin, connected, showCard) {
   group.addEventListener("blur", hideTooltip);
   group.addEventListener("click", (event) => {
     event.stopPropagation();
-    selectPaper(paper.id);
+    const clickedCard = event.target.closest?.(".node-card");
+    selectPaper(clickedCard ? paper.id : paperIdNearestPointer(event, paper.id));
   });
   group.addEventListener("keydown", (event) => {
     if (event.key === "Enter" || event.key === " ") {
@@ -728,6 +811,21 @@ function drawPaperNode(position, paper, width, margin, connected, showCard) {
     }
   });
   elements.timeline.append(group);
+}
+
+function paperIdNearestPointer(event, fallbackId) {
+  const matrix = elements.timeline.getScreenCTM?.();
+  if (!matrix) return fallbackId;
+  const point = elements.timeline.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const local = point.matrixTransform(matrix.inverse());
+  const nodes = [...elements.timeline.querySelectorAll(".paper-node")].map((node) => ({
+    id: node.dataset.id,
+    x: Number(node.dataset.x),
+    y: Number(node.dataset.y),
+  }));
+  return nearestPaperNodeId(nodes, local.x, local.y) || fallbackId;
 }
 
 function createNodeShape(type, x, y, radius, color) {
@@ -772,8 +870,12 @@ function selectPaper(id) {
   elements.workspace.classList.remove("detail-closed");
   elements.detailPanel.classList.add("open");
   if (window.innerWidth <= 1120) {
-    elements.scrim.hidden = false;
-    document.body.style.overflow = "hidden";
+    state.detailReturnFocusId = id;
+    syncDetailModality();
+    elements.detailClose.focus({ preventScroll: true });
+  } else {
+    state.detailReturnFocusId = null;
+    syncDetailModality();
   }
   render();
 }
@@ -790,14 +892,23 @@ function renderInsightText(label, value) {
   return `<div class="insight-block"><h5>${label}</h5><p>${escapeHTML(value)}</p></div>`;
 }
 
+function insightModelLabel(generatedBy) {
+  const model = String(generatedBy || "").toLowerCase();
+  if (model.includes("gemini-3.1-pro")) return "ANTIGRAVITY · GEMINI 3.1 PRO";
+  if (model.includes("grok-4.5")) return "GROK 4.5";
+  return "AI PAPER REVIEW";
+}
+
 function renderInsightDetails(insight) {
   if (!insight?.innovation || !insight?.overview) {
-    return `<section class="detail-section insight-unavailable"><h4>Grok 论文精读</h4><p>当前论文的结构化精读数据暂不可用，原始摘要与演化关系仍可正常查看。</p></section>`;
+    return `<section class="detail-section insight-unavailable"><h4>AI 论文精读</h4><p>当前论文的结构化精读数据暂不可用，原始摘要与演化关系仍可正常查看。</p></section>`;
   }
   const { innovation, overview } = insight;
   const score = Math.max(1, Math.min(5, Number(innovation.score) || 1));
   const confidence = Math.round((Number(innovation.confidence) || 0) * 100);
-  const sourceLabel = insight.source_mode === "fulltext" ? "全文精读" : "摘要判断";
+  const sourceLabel = insight.source_mode === "fulltext"
+    ? "全文精读"
+    : insight.source_mode === "metadata-only" ? "元数据判断" : "摘要判断";
   const sourceClass = insight.source_mode === "fulltext" ? "fulltext" : "abstract-only";
   const classTone = {
     "核心创新": "core",
@@ -811,7 +922,7 @@ function renderInsightDetails(insight) {
   return `
     <section class="innovation-card ${classTone}" aria-label="创新性判断">
       <div class="innovation-heading">
-        <div><span class="eyebrow">GROK 4.5 · NOVELTY REVIEW</span><h4>创新性判断</h4></div>
+        <div><span class="eyebrow">${insightModelLabel(insight.generated_by)} · NOVELTY REVIEW</span><h4>创新性判断</h4></div>
         <span class="innovation-badge">${escapeHTML(innovation.classification || "证据不足")}</span>
       </div>
       <p class="innovation-verdict">${escapeHTML(innovation.verdict || overview.one_sentence_contribution || "暂无判断")}</p>
@@ -866,17 +977,44 @@ function renderInsightDetails(insight) {
 function renderDetail(paper) {
   const direction = state.directions.find((item) => item.id === paper.direction);
   const insight = state.insights[paper.id];
-  const incoming = paper.parents.map((id) => state.papers.find((item) => item.id === id)).filter(Boolean);
-  const outgoing = state.papers.filter((item) => item.parents.includes(paper.id));
-  const relations = [
-    ...incoming.map((item) => ({ paper: item, icon: "subdirectory_arrow_left", label: "继承自" })),
-    ...outgoing.map((item) => ({ paper: item, icon: "subdirectory_arrow_right", label: "延伸至" })),
-  ];
+  const relations = state.features.typedRelations
+    ? state.typedRelations.filter((relation) => relation.source === paper.id || relation.target === paper.id).map((relation) => {
+      const incoming = relation.target === paper.id;
+      const relatedId = incoming ? relation.source : relation.target;
+      return {
+        paper: state.papers.find((item) => item.id === relatedId),
+        icon: incoming ? "subdirectory_arrow_left" : "subdirectory_arrow_right",
+        label: `${incoming ? "承接" : "延伸"} · ${RELATION_LABELS[relation.type] || relation.type}`,
+        evidence: relation.evidence || "",
+      };
+    }).filter((relation) => relation.paper)
+    : [
+      ...paper.parents.map((id) => state.papers.find((item) => item.id === id)).filter(Boolean).map((item) => ({ paper: item, icon: "subdirectory_arrow_left", label: "继承自", evidence: "" })),
+      ...state.papers.filter((item) => item.parents.includes(paper.id)).map((item) => ({ paper: item, icon: "subdirectory_arrow_right", label: "延伸至", evidence: "" })),
+    ];
+  const citationIncoming = (state.citations[paper.id] || []).map((id) => state.papers.find((item) => item.id === id)).filter(Boolean);
+  const citationOutgoing = Object.entries(state.citations)
+    .filter(([, sourceIds]) => Array.isArray(sourceIds) && sourceIds.includes(paper.id))
+    .map(([id]) => state.papers.find((item) => item.id === id)).filter(Boolean);
+  const sourceInfo = paper.sourceInfo || {};
+  const evidenceLabel = {
+    fulltext: "本地全文精读",
+    "open-access-fulltext": "开放获取全文",
+    abstract: "论文摘要",
+    "doi-metadata": "DOI 元数据/摘要",
+    "bibliographic-metadata": "书目信息",
+  }[sourceInfo.evidenceMode] || "来源待核验";
   const doiUrl = paper.doi ? `https://doi.org/${encodeURIComponent(paper.doi)}` : "";
   const externalUrl = (paper.url && paper.url.trim()) || doiUrl;
   const pdfUrl = paper.pdfAvailable ? `/api/papers/${paper.id}/pdf` : "";
   const markdownUrl = paper.markdownAvailable ? `/api/papers/${paper.id}/md` : "";
   const chatHistory = state.chatHistory.get(paper.id) || [];
+  const sourceAbstractText = paper.sourceAbstract?.text || "";
+  const displaySummary = sourceAbstractText || paper.summary || "暂无摘要";
+  const summaryHeading = sourceAbstractText ? "原文摘要" : "内容摘要";
+  const abstractSource = sourceAbstractText && paper.sourceAbstract?.provider
+    ? `<small class="abstract-source">来源：${escapeHTML(paper.sourceAbstract.provider)}</small>`
+    : "";
   elements.detailEmpty.hidden = true;
   elements.detailContent.hidden = false;
   elements.detailContent.innerHTML = `
@@ -889,16 +1027,24 @@ function renderDetail(paper) {
     <h3>${escapeHTML(paperTitle(paper))}</h3>
     <dl class="detail-meta">
       <dt>作者</dt><dd>${escapeHTML(paper.authors || "—")}</dd>
+      ${paper.center_members || sourceInfo.member ? `<dt>中心成员</dt><dd>${escapeHTML((paper.center_members || sourceInfo.member).replace(/\|/gu, "、"))}</dd>` : ""}
+      ${paper.relevance ? `<dt>相关性</dt><dd>${escapeHTML(paper.relevance)}</dd>` : ""}
+      ${state.features.sourceCoverage ? `<dt>证据来源</dt><dd>${escapeHTML(evidenceLabel)}</dd>` : ""}
       <dt>期刊</dt><dd>${escapeHTML(paper.journal || "—")}</dd>
       <dt>DOI</dt><dd>${doiUrl ? `<a href="${doiUrl}" target="_blank" rel="noopener">${escapeHTML(paper.doi)}</a>` : "—"}</dd>
     </dl>
     ${state.features.insights ? renderInsightDetails(insight) : ""}
-    <section class="detail-section"><h4>内容摘要</h4><p>${escapeHTML(paper.summary || "暂无摘要")}</p></section>
+    <section class="detail-section"><h4>${summaryHeading}</h4>${abstractSource}<p>${escapeHTML(displaySummary)}</p></section>
     <section class="detail-section"><h4>关键词</h4><div class="keyword-list">${(paper.keywords || "暂无关键词").split(/[,，]/).map((keyword) => `<span>${escapeHTML(keyword.trim())}</span>`).join("")}</div></section>
     <section class="detail-section"><h4>演化关系 · ${relations.length}</h4><div class="relation-list">${relations.length ? relations.map((relation) => `
       <button class="relation-item" type="button" data-paper-id="${relation.paper.id}">
-        <span class="material-symbols-rounded" aria-hidden="true">${relation.icon}</span><span><b>${relation.label}</b> · ${relation.paper.year}<br>${escapeHTML(paperTitle(relation.paper))}</span>
+        <span class="material-symbols-rounded" aria-hidden="true">${relation.icon}</span><span><b>${relation.label}</b> · ${relation.paper.year}<br>${escapeHTML(paperTitle(relation.paper))}${relation.evidence ? `<small>${escapeHTML(relation.evidence)}</small>` : ""}</span>
       </button>`).join("") : "<p>当前数据中未标注直接关联论文。</p>"}</div></section>
+    ${state.features.typedRelations ? `<details class="detail-section citation-details"><summary>语料库内引用 · ${citationIncoming.length + citationOutgoing.length}</summary><div class="relation-list">
+      ${renderCitationItems(citationIncoming, "引用自", "format_quote")}
+      ${renderCitationItems(citationOutgoing, "被引用", "reply")}
+      ${citationIncoming.length + citationOutgoing.length ? "" : "<p>OpenAlex 数据中未发现语料库内引用。</p>"}
+    </div></details>` : ""}
     <div class="detail-actions ${pdfUrl ? "has-pdf" : ""}">
       ${pdfUrl ? `<a class="primary-link full-width" href="${pdfUrl}" target="_blank" rel="noopener"><span class="material-symbols-rounded">menu_book</span>阅读 PDF</a>` : ""}
       ${markdownUrl ? `<a class="secondary-link" href="${markdownUrl}" target="_blank" rel="noopener"><span class="material-symbols-rounded">article</span>查看 MD</a>` : ""}
@@ -918,6 +1064,16 @@ function renderDetail(paper) {
     </section>` : ""}`;
   elements.detailContent.querySelectorAll("[data-paper-id]").forEach((button) => button.addEventListener("click", () => selectPaper(button.dataset.paperId)));
   elements.detailContent.querySelectorAll("[data-chat-form]").forEach((form) => form.addEventListener("submit", (event) => sendPaperChatMessage(event, paper)));
+}
+
+function renderCitationItems(items, label, icon) {
+  const { visible, remaining } = splitVisibleItems(items, 20);
+  const renderItem = (item) => `<button class="relation-item" type="button" data-paper-id="${item.id}"><span class="material-symbols-rounded" aria-hidden="true">${icon}</span><span><b>${label}</b> · ${item.year}<br>${escapeHTML(paperTitle(item))}</span></button>`;
+  return `${visible.map(renderItem).join("")}${remaining.length ? `
+    <details class="citation-overflow">
+      <summary>展开剩余 ${remaining.length} 条</summary>
+      ${remaining.map(renderItem).join("")}
+    </details>` : ""}`;
 }
 
 function renderChatMessages(messages) {
@@ -953,7 +1109,9 @@ async function sendPaperChatMessage(event, paper) {
   const message = textarea.value.trim();
   if (!message) return;
 
-  const history = [...(state.chatHistory.get(paper.id) || []), { role: "user", content: message }];
+  const requestGeneration = (state.chatRequestGeneration.get(paper.id) || 0) + 1;
+  state.chatRequestGeneration.set(paper.id, requestGeneration);
+  const history = boundChatHistory([...(state.chatHistory.get(paper.id) || []), { role: "user", content: message }]);
   state.chatHistory.set(paper.id, history);
   renderDetail(paper);
 
@@ -971,22 +1129,92 @@ async function sendPaperChatMessage(event, paper) {
     });
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
     const payload = await response.json();
-    state.chatHistory.set(paper.id, [...history, { role: "assistant", content: payload.reply || "GLM 未返回内容。" }]);
+    if (state.chatRequestGeneration.get(paper.id) !== requestGeneration) return;
+    state.chatHistory.set(paper.id, boundChatHistory([...history, { role: "assistant", content: payload.reply || "GLM 未返回内容。" }]));
   } catch (error) {
-    state.chatHistory.set(paper.id, [...history, { role: "assistant", content: `请求失败：${error.message}` }]);
+    if (state.chatRequestGeneration.get(paper.id) !== requestGeneration) return;
+    state.chatHistory.set(paper.id, boundChatHistory([...history, { role: "assistant", content: `请求失败：${error.message}` }]));
   }
-  renderDetail(paper);
+  if (shouldRenderChatCompletion({
+    selectedPaperId: state.selectedId,
+    requestedPaperId: paper.id,
+    activeGeneration: state.chatRequestGeneration.get(paper.id),
+    requestGeneration,
+    detailOpen: elements.detailPanel.classList.contains("open"),
+  })) renderDetail(paper);
 }
 
 function closeDetail() {
+  const returnFocusId = state.detailReturnFocusId;
+  state.detailReturnFocusId = null;
   state.selectedId = null;
   state.selectionActive = false;
   elements.detailPanel.classList.remove("open");
+  elements.detailPanel.removeAttribute("role");
+  elements.detailPanel.removeAttribute("aria-modal");
+  setMobileModalBackground(false);
   elements.workspace.classList.add("detail-closed");
   elements.detailContent.hidden = true;
   elements.detailEmpty.hidden = false;
   closeOverlays();
   if (state.papers.length) render();
+  if (returnFocusId) focusPaperNode(returnFocusId);
+}
+
+function focusPaperNode(id) {
+  const node = [...elements.timeline.querySelectorAll(".paper-node")]
+    .find((item) => item.dataset.id === id);
+  node?.focus({ preventScroll: true });
+}
+
+function setMobileModalBackground(hidden) {
+  [elements.topbar, elements.sidebar, elements.mainView].filter(Boolean).forEach((background) => {
+    background.inert = hidden;
+    if (hidden) background.setAttribute("aria-hidden", "true");
+    else background.removeAttribute("aria-hidden");
+  });
+}
+
+function syncDetailModality() {
+  const isMobileDialog = window.innerWidth <= 1120
+    && Boolean(state.selectedId)
+    && elements.detailPanel.classList.contains("open");
+  if (isMobileDialog) {
+    elements.detailPanel.setAttribute("role", "dialog");
+    elements.detailPanel.setAttribute("aria-modal", "true");
+    elements.scrim.hidden = false;
+    document.body.style.overflow = "hidden";
+    setMobileModalBackground(true);
+    return;
+  }
+  elements.detailPanel.removeAttribute("role");
+  elements.detailPanel.removeAttribute("aria-modal");
+  setMobileModalBackground(false);
+  if (!elements.sidebar.classList.contains("open")) {
+    elements.scrim.hidden = true;
+    document.body.style.overflow = "";
+  }
+}
+
+function trapDetailFocus(event) {
+  if (window.innerWidth > 1120 || !state.selectedId || !elements.detailPanel.classList.contains("open")) return false;
+  const focusable = [...elements.detailPanel.querySelectorAll('a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), summary, [tabindex]:not([tabindex="-1"])')]
+    .filter((item) => !item.hidden && item.getAttribute("aria-hidden") !== "true");
+  if (!focusable.length) {
+    event.preventDefault();
+    elements.detailPanel.focus({ preventScroll: true });
+    return true;
+  }
+  const first = focusable[0];
+  const last = focusable.at(-1);
+  if (event.shiftKey && (document.activeElement === first || !elements.detailPanel.contains(document.activeElement))) {
+    event.preventDefault();
+    last.focus();
+  } else if (!event.shiftKey && (document.activeElement === last || !elements.detailPanel.contains(document.activeElement))) {
+    event.preventDefault();
+    first.focus();
+  }
+  return true;
 }
 
 function renderDensity(papers) {
@@ -1006,6 +1234,11 @@ function renderDensity(papers) {
   const right = clamp((state.viewEnd - state.fullMin) / fullSpan, 0, 1);
   elements.viewportWindow.style.left = `${leftInset + left * usableWidth}px`;
   elements.viewportWindow.style.width = `${Math.max(12, (right - left) * usableWidth)}px`;
+  const center = clamp((state.viewStart + state.viewEnd) / 2, state.fullMin, state.fullMax);
+  elements.densityStrip.setAttribute("aria-valuemin", String(state.fullMin));
+  elements.densityStrip.setAttribute("aria-valuemax", String(state.fullMax));
+  elements.densityStrip.setAttribute("aria-valuenow", String(Math.round(center)));
+  elements.densityStrip.setAttribute("aria-valuetext", `${center.toFixed(1)} 年附近`);
 }
 
 function renderSummary(papers) {
@@ -1094,7 +1327,7 @@ function drawLaneRelations(data) {
     });
     if (isMethod) path.setAttribute("marker-end", "url(#lane-arrow)");
     const title = svg("title");
-    title.textContent = `${labelOf[edge.source]} × ${labelOf[edge.target]} · 跨泳道引用 ${edge.citations ?? 0} 次 · 合著 ${edge.coauthored ?? 0} 篇${isMethod ? ` · ${labelOf[edge.methodFlow]}提供方法` : ""}`;
+    title.textContent = `${labelOf[edge.source]} × ${labelOf[edge.target]} · 跨泳道引用 ${edge.citations ?? 0} 次 · 跨方向成果 ${edge.coauthored ?? 0} 篇${isMethod ? ` · ${labelOf[edge.methodFlow]}提供方法` : ""}`;
     path.append(title);
     svgEl.append(path);
   };
@@ -1136,7 +1369,7 @@ function renderLaneRelationsLegend(data) {
     <span><i class="lane-legend-line"></i>连线粗细＝跨泳道引用次数（最粗 ${maxCitations} 次）</span>
     <span><i class="lane-legend-arrow">➜</i>箭头＝方法供给方向</span>
     <span><i class="lane-legend-disc"></i>节点大小＝方向论文数</span>
-    <span class="lane-legend-note">引用来自 MD 参考文献匹配语料库内论文；悬停连线看合著数</span>`;
+    <span class="lane-legend-note">引用来自 OpenAlex 语料库内引用匹配；悬停连线可同时查看跨方向成果数</span>`;
 }
 
 function showTooltip(event, paper, groupExtra = 0) {
@@ -1216,10 +1449,28 @@ function onDensityClick(event) {
 function setDensityViewportCenter(clientX) {
   const rect = elements.densityStrip.getBoundingClientRect();
   const center = densityPointerToCenter(clientX, rect.left, rect.width, state.fullMin, state.fullMax);
+  setViewportCenter(center);
+}
+
+function setViewportCenter(center) {
   const span = state.viewEnd - state.viewStart;
   state.viewStart = center - span / 2;
   state.viewEnd = center + span / 2;
   render();
+}
+
+function onDensityKeydown(event) {
+  const current = (state.viewStart + state.viewEnd) / 2;
+  let center = current;
+  if (event.key === "Home") center = state.fullMin;
+  else if (event.key === "End") center = state.fullMax;
+  else if (event.key === "ArrowLeft" || event.key === "ArrowDown") center -= 1;
+  else if (event.key === "ArrowRight" || event.key === "ArrowUp") center += 1;
+  else if (event.key === "PageDown") center -= 5;
+  else if (event.key === "PageUp") center += 5;
+  else return;
+  event.preventDefault();
+  setViewportCenter(clamp(center, state.fullMin, state.fullMax));
 }
 
 function onDensityPointerDown(event) {
@@ -1323,6 +1574,7 @@ function closeOverlays() {
 }
 
 function onKeydown(event) {
+  if (event.key === "Tab" && trapDetailFocus(event)) return;
   if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
     event.preventDefault();
     elements.search.focus();

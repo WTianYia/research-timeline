@@ -24,6 +24,8 @@ function createBucket(content = "%PDF-1.7\nexample paper") {
 test("normalizePaperId only accepts timeline paper identifiers", () => {
   assert.equal(normalizePaperId("a31"), "A31");
   assert.equal(normalizePaperId("A003"), "A003");
+  assert.equal(normalizePaperId("l1"), "L1");
+  assert.equal(normalizePaperId("L403"), "L403");
   assert.equal(normalizePaperId("../A31"), null);
   assert.equal(normalizePaperId("BP1"), null);
 });

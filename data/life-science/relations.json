@@ -1,0 +1,1703 @@
+{
+  "schemaVersion": 1,
+  "generatedBy": "gemini-3.1-pro-high+rule-audit",
+  "generatedAt": "2026-08-08T14:29:04.572Z",
+  "relations": [
+    {
+      "source": "L001",
+      "target": "L005",
+      "type": "method-inheritance",
+      "evidence": "正文第2节及参考文献[23]明确指出，横向挠度采用五次多项式建模，纵向挠度采用线性多项式建模，这一有限元建模方法直接继承自L001候选文献（S.G. Yue, Y.Q. Yu, and S.X. Bai 1997年的工作）。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L005",
+      "target": "L009",
+      "type": "thematic-series",
+      "evidence": "目标论文在引言中明确将前序工作[15]（即L005）作为“减少振动”策略的代表进行引用，随后引出本文“在振动期间进行操纵”的新策略，两者共同构成了针对DLO振动操纵问题的同主题系列探索。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L001",
+      "target": "L010",
+      "type": "method-inheritance",
+      "evidence": "原文采用引文[20]的有限元模型及多项式假设（五次和线性）来描述广义形变，并直接继承了其无关节柔性假设下的系统动力学矩阵形式。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L002",
+      "target": "L010",
+      "type": "thematic-series",
+      "evidence": "原文在引言中提到引文[12]考虑了关节柔性并通过选择自运动来减小振动，但指出该方法未涉及关节空间的轨迹规划，进而引出本文的轨迹规划研究主题。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L011",
+      "target": "L012",
+      "type": "thematic-series",
+      "evidence": "目标论文在引言中明确指出，前期研究[40]（通过内容描述及作者信息比对，可确认为L011）已经完成了两种模型的动态等价性理论比较，并借此回答了它们之间的差异与联系；而本文则旨在回答由该研究引出的、如何进一步交叉利用这两种建模方法的问题，属于典型的前序同主题研究之延续与升华。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L001",
+      "target": "L013",
+      "type": "method-inheritance",
+      "evidence": "正文明确引用[17]（即L001），指出柔性机器人系统的动力学方程（包含有限元描述）可以基于该文献写入。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L002",
+      "target": "L013",
+      "type": "thematic-series",
+      "evidence": "正文明确引用[7]（即L002），说明其提出通过选择自运动来减小振动的方法，但作为背景对比指出，这些前序工作均未提及“构型对减轻振动的影响”。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L008",
+      "target": "L016",
+      "type": "method-inheritance",
+      "evidence": "原文明确指出：This letter aims to derive sufficient conditions for the local and global exponential stability of GNND (1) by means of the nonlinear Lipschitz measure approach [5]. 参考文献[5]即对应文献L008。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L007",
+      "target": "L017",
+      "type": "method-extension",
+      "evidence": "原文明确陈述“Inspired by Definition 2, we introduce the following extended nonlinear measure concepts of F in the sense of the l2-norm”，并在文中引用了文献[11]（即L007）中的Definition 2、Lemma 1和Theorem 2作为推导和类比基础，明确显示了对其方法的直接扩展。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L005",
+      "target": "L018",
+      "type": "method-extension",
+      "evidence": "目标论文摘要明确指出其核心动作是“能够附加到任意末端执行器轨迹末尾的简单开环运动”，与L005中提出的调整运动基础设定完全一致，并在此基础上扩展了在线自动生成功能。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L009",
+      "target": "L018",
+      "type": "method-inheritance",
+      "evidence": "目标论文摘要中明确提到“为了寻找可变形物体振动信号与模板之间的匹配点，使用了包括交叉相关和最小均方误差在内的模板匹配技术”，继承了L009中使用力/扭矩传感器进行模板匹配处理振动问题的方法论。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L014",
+      "target": "L021",
+      "type": "method-extension",
+      "evidence": "目标论文摘要中所述的核心特征增强机制（增强成组激励、滤除孤立激励）与候选文献L014的摘要描述完全一致，且L014作为作者前期发表的会议论文被收录为目标论文的参考文献[39]，目标论文在此核心机制上进一步引入FFM并扩充了复杂场景测试，属明确的方法扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L017",
+      "target": "L022",
+      "type": "method-inheritance",
+      "evidence": "In [16], we introduce the following nonlinear measure concept in the sense of Euclidean norm. Definition 1 ([16]). (注：文献[16]与L017作者及主题特征高度吻合)",
+      "confidence": 0.92
+    },
+    {
+      "source": "L005",
+      "target": "L023",
+      "type": "thematic-series",
+      "evidence": "目标论文在引言中明确指出早期的离线基于模型的方法（引文[19]，标题与L005完全一致）虽然证明了调整运动的有效性，但存在严重依赖DLO先验知识的局限，本文以此为研究动机提出了无需先验知识的新技能。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L025",
+      "type": "method-inheritance",
+      "evidence": "原文明确指出'The LGMD based neural network (Fig. 1a) used in this study is based on the previous neural network described in [5,10,11,27]'，其中参考文献[11]的信息（S. Yue, F.C. Rind等，应用于汽车环境）与候选文献L019一致。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L014",
+      "target": "L025",
+      "type": "thematic-series",
+      "evidence": "原文在介绍LGMD模型应用时引用了文献[12]，描述为'has also been used for collision avoidance and detection in a mobile robot and a car [5,11,12]'，其中文献[12]为应用于移动机器人的碰撞检测，与候选文献L014一致。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L019",
+      "target": "L026",
+      "type": "method-inheritance",
+      "evidence": "原文明确指出其合成视觉系统基于四个全场方向选择性神经元，并引用 [46]（即 L019）要求读者参考以获取关于该网络架构的额外细节。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L014",
+      "target": "L026",
+      "type": "thematic-series",
+      "evidence": "原文提及遗传算法在优化视觉神经网络方面具有特殊优势，并引用了 [43]（即 L014）作为将进化算法应用于机器人避障网络的成功先例。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L024",
+      "target": "L028",
+      "type": "thematic-series",
+      "evidence": "目标论文第一节(Introduction)直接引用了作者近期的工作Chen and He [5] (即L024)，讨论了L024中通过粘性逼近(viscosity approximation)求非扩张半群不动点的方法。本文在此研究主题基础上，改用CQ混合投影方法解决了相同的非扩张半群不动点求取问题，属于同主题研究序列。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L030",
+      "target": "L031",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出参考文献[15]（即L030）假定在同一时间同一阈值下进行毒杀猎物与释放捕食者的脉冲效应，并指出该假设不合理，随后基于此提出本文使用不同阈值的改进模型。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L014",
+      "target": "L037",
+      "type": "method-extension",
+      "evidence": "原文明确指出当前模型基于引文[9]（对应L014），并指出其无法区分深度移动对象方向，因此增加了一个新的神经层对其进行扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L037",
+      "type": "method-inheritance",
+      "evidence": "原文明确指出当前LGMD模型中的参数选择问题已在引文[19]（对应L019）中得到解决，继承了其参数设定工作。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L021",
+      "target": "L037",
+      "type": "thematic-series",
+      "evidence": "在介绍LGMD模型应用于机器人控制历史时，引用了引文[10]（对应L021）中引入的前馈调节新细胞工作。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L025",
+      "target": "L037",
+      "type": "thematic-series",
+      "evidence": "对比提到了引文[16]（对应L025）中提出的一种对平移敏感的神经网络(TSNN)，作为同类生物启发研究进行对比，说明其同样无法提供深度运动方向。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L014",
+      "target": "L041",
+      "type": "method-inheritance",
+      "evidence": "目标论文明确指出“The LGMD model... is based on the neural network described in Yue & Rind (2005) with minor simplification”，在架构和方程上直接继承并简化了L014的模型。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L034",
+      "target": "L042",
+      "type": "method-inheritance",
+      "evidence": "原文明确提到引理2.2的证明与文献[20]（即L034）中的引理2.3相似，因此直接省略了证明过程（The proof of Lemma 2.2 is similar to that of Lemma 2.3 in [20], we therefore omit it here.）。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L037",
+      "target": "L046",
+      "type": "method-extension",
+      "evidence": "正文引言部分明确说明，本文是对前期初步探讨的新模型（文献[16]，即L037）的完整讨论和详细的FPGA实现扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L021",
+      "target": "L046",
+      "type": "method-inheritance",
+      "evidence": "正文提到现有LGMD（引文[8,15]，文献[15]为L021）通过侧向抑制和前馈抑制检测深度运动方向，本文以此理论机制为基础进行了专门针对深度运动的结构修改。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L025",
+      "target": "L046",
+      "type": "empirical-comparison",
+      "evidence": "正文对比了文献[13]（L025）中的TSNN模型，指出其虽善于平移方向检测但对深度运动不敏感，以此作为本文改进LGMD模型以获取深度信息的依据。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L024",
+      "target": "L049",
+      "type": "thematic-series",
+      "evidence": "参考文献 [11] 包含于“非扩张映射的近期不动点结果”中，展示了作者团队在非扩张映射迭代逼近及强收敛领域的同主题延续研究。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L044",
+      "target": "L049",
+      "type": "thematic-series",
+      "evidence": "参考文献 [12] 同样作为“非扩张映射近期不动点结果”被引用，体现了该研究方向上的主题系列扩展。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L014",
+      "target": "L051",
+      "type": "method-extension",
+      "evidence": "引言引用 Yue and Rind (2005) 作为先前的单侧LGMD机器人防碰系统，并明确指出该阶段技术缺乏方向控制，作为本研究双边集成架构直接优化的前置基础。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L021",
+      "target": "L051",
+      "type": "method-extension",
+      "evidence": "引言引用 Yue and Rind (2006a) 说明此前针对复杂环境设计的机器人LGMD碰撞系统仅能实现刻板机动，本研究以此为出发点进行了多传感器架构和控制层面的扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L051",
+      "type": "thematic-series",
+      "evidence": "引言引用 Yue et al. (2006a) 指出LGMD系统近期也被应用于汽车防碰场景，本工作与其属于同一核心防碰理论在不同应用侧的主题延伸。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L024",
+      "target": "L054",
+      "type": "method-extension",
+      "evidence": "原文摘要及引言明确声明：'Our results extend and improve corresponding ones of... Chen and He [1]（即L024）'。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L045",
+      "target": "L056",
+      "type": "thematic-series",
+      "evidence": "原文在讨论LSPI比Q-learning收敛更快、所需样本更少时，将L045（文献[17]）作为重要依据引用，展示了作者团队在此领域的延续性研究。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L029",
+      "target": "L061",
+      "type": "application-transfer",
+      "evidence": "目标论文明确引用了2009年发表的文献[9]（即前序工作L029）中提出的迭代扩展方法（iterative expansion approach），并说明利用该方法在Cohen-Grossberg模型上实现了吸引域的更好逼近。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L058",
+      "target": "L062",
+      "type": "thematic-series",
+      "evidence": "目标论文在讨论部分明确引用了L058（文献[27]）作为构建分层聚类方法的应用案例，以说明探讨∞-解存在性的实际意义，两者在动力学神经场研究上构成同主题延续。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L021",
+      "target": "L064",
+      "type": "method-inheritance",
+      "evidence": "In this paper, we use a bio-inspired neural network - the lobula giant movement detector (LGMD) [10, 11, 14]",
+      "confidence": 0.95
+    },
+    {
+      "source": "L025",
+      "target": "L064",
+      "type": "method-inheritance",
+      "evidence": "and combine it with the direction selective neural network (DSNN) [8, 12, 13]",
+      "confidence": 0.95
+    },
+    {
+      "source": "L053",
+      "target": "L065",
+      "type": "method-extension",
+      "evidence": "目标论文上下文中明确陈述：“Our theorem extends the corresponding results of Yao et al. [32] and Tang et al. [33] to the approximation of a common fixed point...”，其中[33]即对应L053。",
+      "confidence": 1
+    },
+    {
+      "source": "L007",
+      "target": "L074",
+      "type": "method-inheritance",
+      "evidence": "引言部分明确提到“With the help of the nonlinear measure method, we want to remove the requirement of derivability of a time-varying delay”，且参考文献[30]即为L007（H. Qiao, J. Peng, Z. Xu, Nonlinear measures...）。",
+      "confidence": 1
+    },
+    {
+      "source": "L021",
+      "target": "L083",
+      "type": "method-inheritance",
+      "evidence": "原文明确指出其方法基于该文献并做了简化：The LGMD model used in this study is based on the neural network described in Yue and Rind (2006a) with minor simplification.",
+      "confidence": 1
+    },
+    {
+      "source": "L051",
+      "target": "L083",
+      "type": "thematic-series",
+      "evidence": "原文在探讨利用双模型控制逃跑方向的研究背景时引用了该文献：as demonstrated with simulated models... in pair to control escape directions in Yue et al. (2006, 2010).",
+      "confidence": 0.9
+    },
+    {
+      "source": "L014",
+      "target": "L083",
+      "type": "thematic-series",
+      "evidence": "原文引用其作为使用模拟单一模型触发防撞的早期基石研究：as demonstrated with simulated models either in single to trigger collision avoidance in... Yue and Rind (2005).",
+      "confidence": 0.9
+    },
+    {
+      "source": "L025",
+      "target": "L098",
+      "type": "method-inheritance",
+      "evidence": "正文第2.1节明确指出，本研究提出的视觉系统的第一部分（全视野方向选择性神经元及其突触前网络）引用并继承了 [52]（即 L025）中的模型。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L098",
+      "type": "thematic-series",
+      "evidence": "引言在提及近期将仿生视觉系统应用于汽车防撞场景时，引用了 [51]（即 L019）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L041",
+      "target": "L098",
+      "type": "thematic-series",
+      "evidence": "引言引用 [54]（即 L041）作为早期基于 LGMD 神经元应用于机器人避撞导航的系列同主题研究。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L051",
+      "target": "L098",
+      "type": "thematic-series",
+      "evidence": "引言引用 [55]（即 L051）来表明昆虫视觉在快速反应与防撞领域的吸引力及相关应用探索。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L064",
+      "target": "L098",
+      "type": "thematic-series",
+      "evidence": "引言在讨论将此类算法用于汽车碰撞检测的新兴应用时，引用了 [4]（即 L064）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L083",
+      "target": "L098",
+      "type": "thematic-series",
+      "evidence": "引言引用 [56]（即 L083）作为同系列研究中利用昆虫视觉神经元启发构建机器人视觉系统的延续工作。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L014",
+      "target": "L099",
+      "type": "method-inheritance",
+      "evidence": "原文引用的文献[60]即为L014，作为LGMD计算模型用于机器人碰撞避免的人工视觉系统基础。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L098",
+      "target": "L099",
+      "type": "empirical-comparison",
+      "evidence": "原文引用文献[68]（L098）作为DSNs用于碰撞识别的基础，并在本研究中将其与LGMD进行能力对比。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L099",
+      "type": "thematic-series",
+      "evidence": "原文引用的文献[61]即为L019，提及LGMD在汽车（驾驶环境）碰撞检测中的应用，本研究在驾驶环境中延续了该主题的测试。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L067",
+      "target": "L101",
+      "type": "method-extension",
+      "evidence": "正文明确引用了作者先前的工作[12]（对应候选文献L067），并陈述：“In [12], we extended the work of Moudafi [9] to the (MSCFPP) (1.1) and introduced a cyclic iterative algorithm to solve it... We also propose a new cyclic iteration scheme (1.12) which is diferent from (1.8)”，表明本文是在L067基础上的进一步方法扩展与改进。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L075",
+      "target": "L104",
+      "type": "thematic-series",
+      "evidence": "原文引言部分指出作者团队先前提出的AMiR平台曾被用于验证L075文献中相关的基于模糊逻辑的聚合算法，而本文提出的Colias正是为了克服AMiR平台运动慢、尺寸大的缺陷而设计的下一代平台，属于同一研究团队在群体机器人物理平台及应用研究上的同主题延续。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L107",
+      "target": "L104",
+      "type": "thematic-series",
+      "evidence": "原文提及前序AMiR平台被用于BEECLUST及其扩展算法（L107相关研究）的实验验证，Colias作为旨在替代AMiR的新一代低成本微型硬件，延续了支撑此类群体行为算法物理验证的研究主题。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L021",
+      "target": "L109",
+      "type": "method-inheritance",
+      "evidence": "原文在算法描述部分明确指出，其使用的 LGMD 算法基于以往的模型（文献[16]，对应 Yue and Rind 2006），并结合硬件需求进行了一些简化。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L104",
+      "target": "L109",
+      "type": "method-extension",
+      "evidence": "原文明确说明开发了一个扩展视觉模块以部署在低成本微型机器人 Colias (文献[21]) 上，属于对前序机器人平台的视觉能力扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L041",
+      "target": "L109",
+      "type": "thematic-series",
+      "evidence": "原文在引言中讨论先前基于 LGMD 的避障系统依赖 PC 处理（引用了文献[15-17]，其中[17]对应 L041），以此证明开发本独立硬件模块的必要性，属于同主题研究的改进延续。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L075",
+      "target": "L110",
+      "type": "thematic-series",
+      "evidence": "原文指出团队曾在之前研发的AMiR平台上实现了基于声音线索的群体聚合研究（引用了包含L075在内的相关文献），为了克服旧平台的局限性从而催生了本文Colias平台的设计。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L107",
+      "target": "L110",
+      "type": "thematic-series",
+      "evidence": "原文提到团队曾使用AMiR平台开展了BEECLUST扩展版本的相关算法研究（引用了L107等），本文的硬件迭代正是同主题研究下为了满足未来更大规模此类算法验证而做的延续性平台升级。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L007",
+      "target": "L111",
+      "type": "method-extension",
+      "evidence": "引言明确提及相对非线性测度比文献 [34] (即L007) 中的非线性测度更有效，且 Definition 2 直接引用了 [34] 的概念定义，是对其理论基础的直接扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L008",
+      "target": "L111",
+      "type": "method-inheritance",
+      "evidence": "原文中的 Lemma 5 直接引用了文献 [35] (即L008) 的结论作为数学推导的引理基础，属于核心方法的直接继承。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L090",
+      "target": "L114",
+      "type": "thematic-series",
+      "evidence": "目标论文在强度变换部分引用了候选前序ID为L090的文献[15]，指出作为夜视算法呈现暗部细节的初始步骤，需要进行强度变换以保持图像对比度，体现了同一作者在微光视觉领域的延续性系列工作。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L088",
+      "target": "L117",
+      "type": "method-extension",
+      "evidence": "原文明确指出 [21] (对应 L088) 首先考虑了该问题并提出了 Halpern 和 Mann 型算法，并声明本文是在此基础上的进一步扩展研究（we do further extending study for this subject），提出了 CQ 算法。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L110",
+      "target": "L123",
+      "type": "model-extension",
+      "evidence": "原文第二节明确指出'Colias-Φ is a specific version of the Colias micro robot [19]'，引用[19]直接对应L110，表明其为该平台的版本扩展。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L104",
+      "target": "L123",
+      "type": "model-extension",
+      "evidence": "原文在第一节指出'The robot is an extended version of Colias micro robot'并在表1（Table I相关描述）中比较了Colias-Φ与先前的Colias [22]（对应L104）。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L124",
+      "target": "L123",
+      "type": "thematic-series",
+      "evidence": "原文第一节明确指出'In our recent study, we introduced a communication system, COSΦ... it can be implemented... using low-cost Colias-Φ'，证明L123是为L124中提出的COSΦ系统配套开发的终端执行平台。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L104",
+      "target": "L124",
+      "type": "method-inheritance",
+      "evidence": "目标论文明确指出使用Colias平台（引文[21]）来测试系统性能。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L014",
+      "target": "L125",
+      "type": "empirical-comparison",
+      "evidence": "关系证据上下文及引言中明确指出：基于蝗虫LGMD视觉系统的人工视觉神经网络（Yue提出，文献[33]，即L014）被用作基准对比系统以评估所提模型的性能，且在概念部分对比了两者的不同设计启发来源。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L062",
+      "target": "L126",
+      "type": "thematic-series",
+      "evidence": "原文引述了Jin等人（2011，对应L062）在高维空间中动力学神经场平稳解存在性与稳定性方面的已有成果，本文沿此理论主题继续探究全局常数抑制核的具体情形。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L058",
+      "target": "L126",
+      "type": "thematic-series",
+      "evidence": "原文指出在Jin等人（2011，对应L058）将动力学神经场用于数据聚类等任务时，遇到了典型核模型参数选择困难的问题，这一局限性构成了本文深入研究全局常数抑制核性质的主要动机。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L119",
+      "target": "L127",
+      "type": "empirical-comparison",
+      "evidence": "目标论文明确指出其提出的新自适应步长不同于Wen et al. [18]（即L119），并且在Example 5.1中通过数值实验比较了本文提出的迭代序列与L119的同步迭代序列，证明了本文方法表现更好。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L021",
+      "target": "L129",
+      "type": "model-extension",
+      "evidence": "正文明确引用了该先前LGMD1模型[14]并指出了其缺陷，进而引出需依靠建立LGMD2模型来解决这些问题。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L083",
+      "target": "L129",
+      "type": "model-extension",
+      "evidence": "作为已应用于机器人的先前LGMD1模型[16]被引用，本文以其不足为出发点构建了新的LGMD2网络。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L098",
+      "target": "L129",
+      "type": "model-extension",
+      "evidence": "同样作为前序LGMD1模型[15]被引用，证明传统线性视觉模型存在缺陷，需引入新模型。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L109",
+      "target": "L129",
+      "type": "method-inheritance",
+      "evidence": "原文明确陈述实验中所用到的带有微型摄像头及STM32F407单片机的移动机器人，是由同事在该文献[2]中设计的。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L104",
+      "target": "L134",
+      "type": "method-inheritance",
+      "evidence": "正文明确提及在进行聚集场景评估测试时使用的是真实机器人Colias，且通过引用文献[2]（即L104）确认了该底层的硬件平台继承关系。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L068",
+      "target": "L139",
+      "type": "thematic-series",
+      "evidence": "目标论文在引言中明确将文献 [16]（对应L068）作为原对偶算法在图像恢复与重建中应用的先前示例，属于相同作者群在该应用主题上的延续。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L129",
+      "target": "L143",
+      "type": "method-extension",
+      "evidence": "正文明确指出此前关于LGMD2的建模工作很少（引用了[13]），表示本作旨在填补这一空白，结合年份与作者团队信息（L129为同一团队前一年提出的LGMD2建模开创性工作），本工作是其在结构和机器人应用上的方法扩展。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L021",
+      "target": "L144",
+      "type": "method-inheritance",
+      "evidence": "The LGMD algorithm used in this work is based on the previous model proposed by Yue and Rind [19]",
+      "confidence": 0.95
+    },
+    {
+      "source": "L104",
+      "target": "L144",
+      "type": "method-inheritance",
+      "evidence": "The micro-robot system realisation contains mainly two parts: Colias [25] swarm robotic platform and the developed vision processing module.",
+      "confidence": 0.95
+    },
+    {
+      "source": "L046",
+      "target": "L144",
+      "type": "thematic-series",
+      "evidence": "There has been effort on implementing bio-inspired method in VLSI chips like FPGA, for example, Meng et al. [34]... However, these attempts are not suitable for micro and mini robots",
+      "confidence": 0.9
+    },
+    {
+      "source": "L125",
+      "target": "L144",
+      "type": "thematic-series",
+      "evidence": "There are also several bio-inspired collision avoidance and navigation methods, most of which are based on elementary motion detector (EMD), for example Zhang et al. [30]... EMD based methods could be difficult to apply",
+      "confidence": 0.85
+    },
+    {
+      "source": "L128",
+      "target": "L146",
+      "type": "thematic-series",
+      "evidence": "L146和L128由相同的核心作者群（Wenbin Chen, Caihua Xiong, Shigang Yue）主导，且均高度聚焦于利用“协同（Synergy）”原理来生成拟人手的自然抓取动作。结合提示给定的关系证据，L146从硬件传动设计层面延续了该团队针对拟人手抓取功能重现的核心研究议题，构成了明确的同主题延续。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L075",
+      "target": "L148",
+      "type": "thematic-series",
+      "evidence": "引言中将其作为“提出模糊基础方法以改进聚集性能 (Arvin, Turgut, & Yue, 2012)”的文献明确引用，属于同一作者群关于机器人集群聚集机制演进的系列研究。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L107",
+      "target": "L148",
+      "type": "thematic-series",
+      "evidence": "引言中作为对BEECLUST算法进行模糊扩展及参数修改以改进系统表现的文献 (Arvin, Turgut, Bellotto, & Yue, 2014) 提及，表明研究背景的同主题延续性。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L078",
+      "target": "L149",
+      "type": "thematic-series",
+      "evidence": "引言部分提及Cai等人（L078对应的文献[4]）提出了寻找非扩张映射最小范数不动点的隐式和显式方法，本文在同主题下继续深入研究迭代算法。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L089",
+      "target": "L149",
+      "type": "thematic-series",
+      "evidence": "引言提及Tang等人（L089对应的文献[20]）针对无限不可数非扩张半群提出了松弛迭代方法，本文则研究有限个映射族的情形，属同主题延续。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L096",
+      "target": "L149",
+      "type": "method-extension",
+      "evidence": "引言指出Tang和Liu（L096对应的文献[21]）引入了求解单非扩张映射的新松弛迭代格式，本文致力于将松弛迭代方法与循环、同步迭代方法结合，属于对该方法的扩展。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L060",
+      "target": "L153",
+      "type": "method-extension",
+      "evidence": "原文明确指出“These results extend and improve the corresponding results of Zegeye and Shahzad (2007) and Liu and He (2012)”，其中Liu and He (2012)即为L060，这表明本文将L060的单一H-增生算子理论扩展至了有限算子族。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L025",
+      "target": "L158",
+      "type": "method-inheritance",
+      "evidence": "In recent years, one type of whole-field DSNN based on the asymmetric lateral inhibitory mechanism was modeled [57]–[60]... 明确引用了[57](即L025)作为构建本网络非对称侧向抑制机制基础的前置方法。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L098",
+      "target": "L158",
+      "type": "method-inheritance",
+      "evidence": "In recent years, one type of whole-field DSNN based on the asymmetric lateral inhibitory mechanism was modeled [57]–[60]... 明确引用了[59](即L098)共同作为全视场DSNN机制的基础模型。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L158",
+      "type": "method-inheritance",
+      "evidence": "Based on the previous experimental studies [63], [57]–[60] and the current trials, the parameters of RMPNN are given in Table I. 指出直接继承了[63](即L019)之前的实验研究作为设定当前神经网络参数的依据。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L130",
+      "target": "L160",
+      "type": "method-extension",
+      "evidence": "原文明确指出 Peng [19] (即 L130) 只证明了 r=1 (SMV) 时的结论且未给出 p 的计算表达式，本文指出“urgent to extend this conclusion to MMV problem”并致力于提供 p 的解析表达式。",
+      "confidence": 0.99
+    },
+    {
+      "source": "L041",
+      "target": "L162",
+      "type": "method-inheritance",
+      "evidence": "The elicited spikes are fed into a simple ‘winner-take-all’ strategy similar to [13], [21], for deciding the escape direction in avoidance behaviors (其中 [21] 对应 L041)",
+      "confidence": 0.95
+    },
+    {
+      "source": "L143",
+      "target": "L162",
+      "type": "method-inheritance",
+      "evidence": "Many computational models have been conducted for LGMD1... but very few for LGMD2 [10], [11]. (其中 [10] 对应 L143)",
+      "confidence": 0.95
+    },
+    {
+      "source": "L104",
+      "target": "L162",
+      "type": "application-transfer",
+      "evidence": "In this study, the binocular LGMD1 and LGMD2 neuron models were mounted in a low-cost micro robot named ‘Colias’... It is used for swarm robotics [22]–[24] (其中 [22] 对应 L104)",
+      "confidence": 0.95
+    },
+    {
+      "source": "L025",
+      "target": "L163",
+      "type": "method-inheritance",
+      "evidence": "正文明确提到在构建LGMD2神经元模型时，沿用了与以往LGMD1模型（正文文献[23]对应L025所属研究体系）类似的前馈抑制（FFI）通路。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L041",
+      "target": "L163",
+      "type": "method-inheritance",
+      "evidence": "正文明确提到应用了与LGMD1模型（正文文献[31]即为L041）类似的前馈抑制（FFI）机制来构建新模型。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L104",
+      "target": "L163",
+      "type": "method-inheritance",
+      "evidence": "论文在验证阶段明确采用了L104文献介绍的Colias自主微型机器人作为真实世界实验的硬件测试平台。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L132",
+      "target": "L174",
+      "type": "method-extension",
+      "evidence": "目标论文明确引用了L132（文献[26]），指出其为存在唯一解提供了充要条件，本文以此为基础将零空间性质扩展用于分析 l2/lq 最小化的块稀疏恢复。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L086",
+      "target": "L180",
+      "type": "thematic-series",
+      "evidence": "正文引言部分明确提及作者自身在2013年提出的基于三通道的动态视觉注意力模型（Xu, Yue & Tang, 2013），将其作为探讨动态视觉模型发展序列的一部分进行讨论。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L187",
+      "target": "L188",
+      "type": "method-inheritance",
+      "evidence": "原文在推导主要等价性定理的证明过程中，明确指出使用了候选文献L187（即原文引文[50]）的定理2.1的证明参数与逻辑（'Similar argument as used in the proof of ([50], Theorem 2.1)'）。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L130",
+      "target": "L191",
+      "type": "thematic-series",
+      "evidence": "引言中提及非凸松弛方法在稀疏信号恢复中的发展时，将其作为证明非凸函数优于l1范数的重要文献（原文文献[24]）引用，构成了本文使用非凸函数的灵感基础及主题延续。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L104",
+      "target": "L195",
+      "type": "thematic-series",
+      "evidence": "正文明确指出Colias IV是先前开发的微型机器人Colias（参考文献[13]即L104）的升级版本（upgrade version）。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L046",
+      "target": "L195",
+      "type": "empirical-comparison",
+      "evidence": "正文在讨论现有能够运行视觉防碰撞模型的机器人平台尺寸太大时，引用了参考文献[10]（即L046）作为对比例证。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L162",
+      "target": "L195",
+      "type": "method-inheritance",
+      "evidence": "正文提及在使用LGMD1和LGMD2模型时，其双目视觉输入来自于同一帧的两个重叠部分，此处明确引用了参考文献[16]（即L162）的方法设置。",
+      "confidence": 0.92
+    },
+    {
+      "source": "L187",
+      "target": "L199",
+      "type": "thematic-series",
+      "evidence": "目标论文引用了[L187]（文献[17]）以说明正则化参数对核范数模型（NAMRM）及其正则化形式解一致性的保证。两者均由核心团队（Jigen Peng等）在2018年发表，探讨低秩矩阵优化的非凸逼近（L187使用Moreau包络，本文使用分式函数），属于同主题系列研究。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L130",
+      "target": "L200",
+      "type": "method-extension",
+      "evidence": "原文 1.1 节 Related work 明确引用 Peng [23]（即 L130），指出其在 r=1 的单测量向量情况下给出了明确的等价性证明，并强调迫切需要将此结论扩展到多测量向量问题。",
+      "confidence": 1
+    },
+    {
+      "source": "L067",
+      "target": "L201",
+      "type": "thematic-series",
+      "evidence": "引言中引用 [20] (Tang et al. 2012) 提及引入了求解半压缩映射SCFPP的循环迭代算法，本文直接表明继续研究该主题，为系列研究延续。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L101",
+      "target": "L201",
+      "type": "thematic-series",
+      "evidence": "引言中引用 [21] (Tang et al. 2014) 提及提出了同时迭代算法，本文的新算法同样在探讨循环与同时迭代机制的改进。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L144",
+      "target": "L204",
+      "type": "thematic-series",
+      "evidence": "原文图1明确引用[8]（即L144），指出本研究所用的微型轮式机器人“Colias”原型和基础视觉控制部署方式出自该文献，构成仿生视觉平台应用的主题延续。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L162",
+      "target": "L204",
+      "type": "thematic-series",
+      "evidence": "原文引言在讨论仿生运动感知神经元模型时，引用了[9]（即L162）作为前序蝗虫LGMD避障模型在机器人上成功应用的范例，两者同属微型仿生机器人视觉系列探索。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L025",
+      "target": "L205",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出，现有一系列无碰撞神经视觉系统（引文涵盖了L025相关的LGMD基础应用及机器人研究）已证明了LGMD模型的有效性，但塑造仅针对逼近物体的碰撞选择性仍是开放性挑战，本文在此基础上扩展了新机制以专门解决此问题。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L191",
+      "target": "L206",
+      "type": "method-inheritance",
+      "evidence": "引言明确指出受前作在矩阵秩最小化问题中良好表现的启发（引用[23]），从而继续采用非凸分数函数。",
+      "confidence": 1
+    },
+    {
+      "source": "L184",
+      "target": "L215",
+      "type": "empirical-comparison",
+      "evidence": "Then we conduct a performance comparison between the developed STMD+ and two baseline models including ESTMD [12] and DSTMD [13].",
+      "confidence": 0.95
+    },
+    {
+      "source": "L173",
+      "target": "L216",
+      "type": "method-extension",
+      "evidence": "原文引言明确陈述：在2018年，Liu和Peng提出了交替投影法(对应候选L173的文献[15])并给出了两个充分条件(式2和式3)，本文建立的另一个充分条件是对其中一个现有条件的有用改进（'it is a useful improvement of one of the existing two conditions'）。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L156",
+      "target": "L217",
+      "type": "thematic-series",
+      "evidence": "L217在引言部分回顾主对偶分裂算法的发展时，明确引用了L156（文献[9]）关于自适应参数主对偶分裂算法的工作，二者同属原作者团队在凸优化主对偶算法及其图像处理应用方向上的系列研究探索。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L205",
+      "target": "L218",
+      "type": "method-extension",
+      "evidence": "正文明确定位为在其直接基础模型上的改进：'Compared to aforementioned works and our previous model [7], we propose an adaptive inhibition mechanism...'，其中参考文献[7]即为L205",
+      "confidence": 1
+    },
+    {
+      "source": "L021",
+      "target": "L218",
+      "type": "thematic-series",
+      "evidence": "作为早期将LGMD神经元计算建模为碰撞选择性视觉神经网络的重要前序工作被引用（文献[19]）",
+      "confidence": 1
+    },
+    {
+      "source": "L143",
+      "target": "L218",
+      "type": "thematic-series",
+      "evidence": "作为设计用于地面机器人的生物启发人工视觉系统前序工作被引用（文献[8]）",
+      "confidence": 1
+    },
+    {
+      "source": "L144",
+      "target": "L218",
+      "type": "thematic-series",
+      "evidence": "作为LGMD网络成功应用于地面微型机器人避障导航的实际案例被引用（文献[10]）",
+      "confidence": 1
+    },
+    {
+      "source": "L162",
+      "target": "L218",
+      "type": "thematic-series",
+      "evidence": "作为LGMD模型成功应用于移动机器视觉系统的研究案例被引用（文献[5]）",
+      "confidence": 1
+    },
+    {
+      "source": "L197",
+      "target": "L220",
+      "type": "thematic-series",
+      "evidence": "正文提及文献[51]（即L197）是在随机和非精确方向上对三算子分裂算法的近期推广，而本研究同样致力于推广三算子分裂算法（加入惯性项），构成同主题延续关系。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L231",
+      "target": "L220",
+      "type": "thematic-series",
+      "evidence": "正文引言将文献[48]（即L231）列为探讨两个以上算子之和的单调包含问题的相关前沿文献，与本文核心问题在同一研究脉络内。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L232",
+      "target": "L220",
+      "type": "thematic-series",
+      "evidence": "正文将文献[17]（即L232）列为求解多算子之和的相关受到广泛关注的研究工作，与本文解决同类底层数学问题。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L228",
+      "target": "L220",
+      "type": "thematic-series",
+      "evidence": "正文引言将文献[20]（即L228）视为研究包含多个算子求和问题的代表性文献之一，同属算子分裂领域的理论探讨。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L182",
+      "target": "L221",
+      "type": "method-extension",
+      "evidence": "原文明确指出算法继承自前期研究[28]（即L182），并在其基础上通过全新的图像分区策略解决了前期飞行器只能在水平面随机转向的缺陷，扩展实现了具有方向信息的避障。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L051",
+      "target": "L221",
+      "type": "thematic-series",
+      "evidence": "原文引用了[27]（即L051）中将移动机器人视野分为两半的研究作为对比，在此主题下针对自由度更高的无人机进一步将视野扩展为四个分区。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L195",
+      "target": "L224",
+      "type": "method-inheritance",
+      "evidence": "目标论文在硬件平台部分明确指出，为了满足群体实验对机器人体积和感知光信息素的要求，重新设计了前序文献[29] (即Colias微型机器人平台) 的基础单元，并加装了四个颜色传感器。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L164",
+      "target": "L230",
+      "type": "method-extension",
+      "evidence": "作者在参考文献 [34] 中引用了其前序的快速无监督 STDP 学习研究（即 L164），本文在此基础上明确指出先前的 STDP 模型难以处理连续输入且非事件驱动，从而提出了扩展的事件驱动连续 STDP (ECS) 学习方法。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L193",
+      "target": "L233",
+      "type": "method-inheritance",
+      "evidence": "摘要明确陈述了利用受中央复合体启发的环形吸引子网络来最优整合路径整合与视觉归巢系统输出，这一设计直接继承了L193中针对环形吸引子模型用于线索整合的基础研究。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L025",
+      "target": "L238",
+      "type": "method-extension",
+      "evidence": "目标论文明确提到[L025]（Ref [15]）融合了LGMD1和DSNs但主要基于离线实验验证，本文在此基础上扩展增加了LGMD2并在多机器人动态场景中应用。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L129",
+      "target": "L238",
+      "type": "method-inheritance",
+      "evidence": "目标论文指出LGMD1与LGMD2之间碰撞选择性的差异是通过分别对ON和OFF机制建模实现的，并引用了前序工作[L129]（Ref [13]）作为支撑。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L143",
+      "target": "L238",
+      "type": "empirical-comparison",
+      "evidence": "在多机器人的竞技场测试中，目标论文明确将本文所提出系统的碰撞检测成功率与前序研究[L143]（Ref [14]）进行了比较。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L162",
+      "target": "L238",
+      "type": "empirical-comparison",
+      "evidence": "在竞技场测试中，目标论文也将新系统的碰撞检测成功率与另一项前序研究[L162]（Ref [8]）进行了量化比较，验证了新系统通过排除平移干扰取得的显著提升。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L098",
+      "target": "L238",
+      "type": "thematic-series",
+      "evidence": "引言部分论述整合不同神经元的已有尝试时，引用了[L098]（Ref [21]），作为利用突触后组织整合LGMD1和DSNs进行驾驶场景碰撞检测的同主题关联工作。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L019",
+      "target": "L240",
+      "type": "thematic-series",
+      "evidence": "正文明确提到基于LGMD1理论产生了大量模型，并总结了这些工作在扩展逼近感知功能及机器人/车辆应用方面的贡献（L019是其中的代表性工作）。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L025",
+      "target": "L240",
+      "type": "thematic-series",
+      "evidence": "正文明确梳理并总结了Yue和Rind提出的一种结合平移敏感神经网络的混合神经系统，用以在复杂场景中提取碰撞信息。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L051",
+      "target": "L240",
+      "type": "thematic-series",
+      "evidence": "正文引用并改编了[241]（即L051）中的图表（Figure 8），展示了通过集成双边LGMD1神经元模型来控制机器人左右轮的反应式避障控制策略。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L191",
+      "target": "L243",
+      "type": "method-extension",
+      "evidence": "原文引言明确指出：'In our latest work [14] (对应 L191)... A scheme of iterative singular value thresholding algorithm (called ISVTA-Scheme 2 in [14]) has been devised... Unlike previous proposed ISVTA-Scheme 2 where the parameter a needs to be determined manually... we will generate an adaptive iterative singular value thresholding algorithm (AISVTA)'",
+      "confidence": 0.95
+    },
+    {
+      "source": "L240",
+      "target": "L248",
+      "type": "thematic-series",
+      "evidence": "正文明确引用了综述文献（通过内容及作者比对确认为候选文献L240，对应原文引用[4]），以概述昆虫视觉系统功能，并明确指出依据该综述总结的不同神经元实现的共性与差异，以此为基础设计了本研究四个神经元共享的底层视觉神经结构。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L213",
+      "target": "L248",
+      "type": "method-inheritance",
+      "evidence": "原文列举移动机器人应用LGMD先例时引用的文献[22]经比对为候选文献L213。L213是同一作者团队构建并应用LGMD-2神经元的前置工作，本文将该LGMD-2整合为新系统四个核心子模块之一，属于生物启发防撞系统的同主题深化。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L220",
+      "target": "L249",
+      "type": "method-inheritance",
+      "evidence": "原文明确指出算法的推导思想基于对偶问题的惯性三算子分裂算法：'The idea is to employ the inertial three-operator splitting algorithm [43] to the dual problem.'，其中参考文献[43]对应L220。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L021",
+      "target": "L251",
+      "type": "method-extension",
+      "evidence": "指出早期简化的S细胞模型无法分离ON/OFF信号起止，并在本模型的前S层中进行了分离处理的改进",
+      "confidence": 0.9
+    },
+    {
+      "source": "L195",
+      "target": "L251",
+      "type": "application-transfer",
+      "evidence": "选用Colias-IV微型地面机器人作为应用平台，以验证算法的高计算效率和低硬件需求",
+      "confidence": 0.95
+    },
+    {
+      "source": "L191",
+      "target": "L254",
+      "type": "thematic-series",
+      "evidence": "目标论文引用 L191 作为文献 [15]（ISVT），将其列为遵循相似阈值迭代形式的现有近似算法之一，随后以此类方法在一般惩罚设计上的困难引出本文的统一框架。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L191",
+      "target": "L258",
+      "type": "thematic-series",
+      "evidence": "原文明确指出文献[21]（即L191）等相关工作主要关注模型最优解的稳定性，而对算法受噪声影响仅给出经验解释。本文在此基础上（“Taking into account these work”）设计新算法并补充了严格的有噪理论保证，属于同主题的延续与理论补全。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L098",
+      "target": "L259",
+      "type": "thematic-series",
+      "evidence": "原文在概述蝗虫视觉路径上的方向选择性神经元被成功建模为碰撞感知视觉神经网络时，明确引用了该文献（文献[45]）作为同主题的平行延续工作参考。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L224",
+      "target": "L261",
+      "type": "method-inheritance",
+      "evidence": "目标论文在引言和方法部分明确指出使用了近期发表的 ColCOSΦ 多信息素通信平台 [15]（即 L224）将仿真中的策略延伸至物理系统，完全继承了该前序工作的硬件方法和通信架构作为物理实验基石。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L130",
+      "target": "L262",
+      "type": "thematic-series",
+      "evidence": "引言中明确引用了文献[26]（即候选L130），指出其证明了lp最小化存在NP/CMP等价性，并在该思路启发下探索分数函数正则化是否具备同样的等价性质。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L204",
+      "target": "L263",
+      "type": "model-extension",
+      "evidence": "原文引言明确提出'According to the latest physiological researches and our preliminary studies on the Drosophila motion vision systems (Fu and Yue 2017a, b; Fu et al. 2018), we present a thorough modelling study...'，其中Fu et al. 2018指向了候选文献L204，证明该工作是建立在早期初步研究基础上的深入模型扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L260",
+      "target": "L267",
+      "type": "thematic-series",
+      "evidence": "目标论文（L267）与候选文献（L260）在摘要中描述了完全相同的CA1区仿生神经模型底层特征（细胞构成、theta振荡同步）与评估框架（系统评估存储模式数、重叠度和活跃细胞数），证实二者为紧密的同主题延续研究。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L214",
+      "target": "L268",
+      "type": "empirical-comparison",
+      "evidence": "原文在实验评估部分明确将所提出的LCFTELM与结合了同伦损失的拉普拉斯核极限学习机（L1-LKELM，即文献[25]/L214）进行了系统性的性能比较分析。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L262",
+      "target": "L269",
+      "type": "application-transfer",
+      "evidence": "目标论文明确引用了前序工作[19]（即L262），并指出其核心方法是利用[19]中的分数函数对模型系数进行惩罚以获得稀疏性（The method is to exploit the fractional function [19] to penalize the model coefficients in order to obtain sparse coefficients）。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L193",
+      "target": "L270",
+      "type": "method-inheritance",
+      "evidence": "叙述证据明确指出，研究中应用了基于环形吸引子神经网络架构（L193）的仿生方法来实现多信息素环境下的线索最优整合。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L195",
+      "target": "L270",
+      "type": "method-inheritance",
+      "evidence": "叙述证据明确陈述，该系统利用了基于 Colias-IV 机器人原型（L195）设计的微型机器人平台，以检测和响应屏幕上的光学信息素。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L184",
+      "target": "L273",
+      "type": "empirical-comparison",
+      "evidence": "目标论文正文明确提及将提出的Feedback STMD模型与DSTMD（对应候选文献L184提出的模型）等基线方法在综合和真实数据集上进行了对比测试。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L224",
+      "target": "L274",
+      "type": "method-extension",
+      "evidence": "摘要中明确陈述“We have built a controllable dynamic visual environment based on our previously developed ColCOSΦ (a multi-pheromones platform)...”",
+      "confidence": 0.95
+    },
+    {
+      "source": "L213",
+      "target": "L280",
+      "type": "model-extension",
+      "evidence": "原文明确指出本文基于最新生物学发现改进的模型，不同于先前的LGMD启发模型（引文[30]即L213），并针对其结构不足进行了时空突触连接的扩展。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L144",
+      "target": "L280",
+      "type": "model-extension",
+      "evidence": "作为现有LGMD模型的代表，被指出缺乏兴奋性与抑制性突触前连接重叠的机制，从而成为本文模型改进的对比与扩展基础。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L240",
+      "target": "L280",
+      "type": "model-extension",
+      "evidence": "同样作为前述所指出现有LGMD模型的代表之一，支持了本文对此类方法进行拓展与升级的动机。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L221",
+      "target": "L280",
+      "type": "method-inheritance",
+      "evidence": "明确声明“本研究使用的四旋翼平台继承自我们先前的研究”（The quadcopter platform used in this study is inherited from our previous research），建立了实验工具的继承关系。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L276",
+      "target": "L281",
+      "type": "empirical-comparison",
+      "evidence": "论文摘要及图1均说明，将GD方法生成的概念翼与该团队前序工作（Isakhani et al. 2021b）中经Nash遗传算法优化的对应模型进行了定量比较分析。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L290",
+      "target": "L281",
+      "type": "method-inheritance",
+      "evidence": "正文明确陈述，为了有效评估机翼概念，研究采用了Isakhani et al. (2021a)中引入的包含3D打印、真空热成型及激光修剪的三步混合制造工艺。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L246",
+      "target": "L282",
+      "type": "thematic-series",
+      "evidence": "目标论文在引言中明确提及并引用了Zhou et al. [13]（对应候选前序ID L246）提出的Fisher regularization工作，将其作为提升遥感图像目标检测的创新CNN结构解决方案之一，结合高比例重叠的作者群，体现了同主题的延续性研究。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L242",
+      "target": "L283",
+      "type": "model-extension",
+      "evidence": "目标论文摘要中明确指出“we assess the capacity of our previous model (Sun et al. 2020) of visual navigation to generalise to olfactory navigation”，L242 即为 Sun 等人 2020 年发表的导航模型研究。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L211",
+      "target": "L284",
+      "type": "method-extension",
+      "evidence": "原文引言中明确指出文献[39]（与候选 L211 信息一致）的方案是条件稳定的，其时间步长选取受限且时间精度不高，在此基础上本文通过采用全隐式向后差分和启动步外推等新方法，扩展并改进出了时间四阶精度且无条件稳定的新格式。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L241",
+      "target": "L287",
+      "type": "application-transfer",
+      "evidence": "正文明确指出，提出的动态视觉系统采用了L241中的脑启发角速度解码模型（AVDM），并将其转化为解码时空特征复杂度的核心指标。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L195",
+      "target": "L287",
+      "type": "method-inheritance",
+      "evidence": "实验中使用的微型移动机器人明确命名为Colias-IV，直接沿用并引用了L195提出的自主视觉传感器移动平台。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L240",
+      "target": "L289",
+      "type": "method-inheritance",
+      "evidence": "正文引言将其作为昆虫动态视觉系统应用于机器视觉防碰领域的综述文献进行了引用，构成本研究的宏观理论依托与主题延续背景。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L257",
+      "target": "L290",
+      "type": "thematic-series",
+      "evidence": "目标论文提及通过优化翅膀形态来改善机械性能并对比同类模型时引用了 L257（参考文献 29），两篇论文同属该作者团队探讨微型飞行器仿生滑翔翼原型的制造与机械分析的连贯研究。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L021",
+      "target": "L295",
+      "type": "thematic-series",
+      "evidence": "目标论文在引言中引用 Yue and Rind (2006) 证明生物启发视觉系统建模可以为机器人提供解决方案，属于同一课题组在该领域的早期探索和同主题延续。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L098",
+      "target": "L295",
+      "type": "thematic-series",
+      "evidence": "目标论文引用 Yue and Rind (2013) 作为将生物启发模型应用于机器人的例证，属于作者团队关于人工视觉和碰撞检测系统的主题延续。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L184",
+      "target": "L295",
+      "type": "thematic-series",
+      "evidence": "目标论文引用 Wang et al. (2018) 来佐证无脊椎动物具备紧凑的视觉通路并易于建模，构成了同主题在目标检测与运动感知领域的上下文延续。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L221",
+      "target": "L295",
+      "type": "thematic-series",
+      "evidence": "目标论文引用 Zhao et al. (2019) 以说明前人生物模型在无人系统上的应用，证明本文是该应用主题下的延续性工作。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L184",
+      "target": "L301",
+      "type": "empirical-comparison",
+      "evidence": "目标论文正文中明确指出，在合成和真实数据集上利用ROC曲线与DSTMD等三种最先进的小目标运动检测方法进行了性能对比。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L215",
+      "target": "L301",
+      "type": "empirical-comparison",
+      "evidence": "目标论文正文中明确指出，在评估环节将该模型与包括STMD Plus在内的最新对比方法进行了比较实验验证。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L127",
+      "target": "L303",
+      "type": "method-extension",
+      "evidence": "摘要和正文明确指出提出的方法将Tang等人[15]（即L127）的算法作为特例，并将其参数范围从(0,1)扩展至(0,2)，同时在数值实验中与该算法进行了有效性比较。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L144",
+      "target": "L306",
+      "type": "empirical-comparison",
+      "evidence": "正文明确指出：相比于仅处理运动信号进行逼近检测的典型模型（[36]），本文提出的对比度计算显著降低了在大规模高变异视觉数据集上的响应方差。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L184",
+      "target": "L309",
+      "type": "model-extension",
+      "evidence": "引言中明确提及Wang et al. (2018) 开发的DSTMD属于前馈信息处理模型，并指出其在复杂动态环境中存在大量虚警。本文针对此不足设计了带有反馈机制的新模型来拓展和提升检测性能。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L215",
+      "target": "L309",
+      "type": "model-extension",
+      "evidence": "引言中明确提及基于DSTMD演进的STMD-plus模型 (Wang et al., 2019) 同样依赖前馈架构，本文将此类模型作为痛点背景，通过引入数学支撑的反馈机制来解决前馈模型的固有缺陷。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L197",
+      "target": "L311",
+      "type": "thematic-series",
+      "evidence": "原文引言中明确引用了 [18] Zong CX, Tang YC, Cho YJ (L197) 关于不精确三算子分裂算法的研究，将其作为近年来研究的其他三算子方案之一，属于解决单调包含问题的同主题系列探索。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L139",
+      "target": "L315",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出引文[33](即L139)所研究的优化模型是本论文提出的一般复合模型(1.3)在f(x)=0且m=1时的特例(1.11)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L197",
+      "target": "L315",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出引文[23](即L197)所研究的优化模型是本论文提出的一般模型在特定参数下退化的特例(1.8)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L217",
+      "target": "L315",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出引文[15](即L217)所研究的优化模型是本论文提出的一般复合模型(1.3)在m=n=1时的特例(1.6)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L265",
+      "target": "L315",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出引文[17](即L265)所研究的优化模型是本论文提出的一般复合模型(1.3)在m=n=1时的特例(1.6)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L285",
+      "target": "L315",
+      "type": "model-extension",
+      "evidence": "原文引言明确指出引文[26](即L285)所研究的优化模型是本论文提出的一般模型在无平滑项f(x)=0且n=1时的特例(1.9)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L198",
+      "target": "L316",
+      "type": "method-extension",
+      "evidence": "原文明确指出提出的算法将 PDFP^2O_DS [27]（对应 L198）涵盖为其特例，并在其基础上扩展了松弛参数与变度量。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L262",
+      "target": "L317",
+      "type": "thematic-series",
+      "evidence": "目标论文与L262出自同一核心作者团队，均致力于研究L0最小化问题的非凸连续近似函数（L262为分数函数，本篇为广义高斯函数），且目标论文在引言中将其作为连续近似方法的代表文献之一（文献[24]）进行了引用。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L262",
+      "target": "L318",
+      "type": "thematic-series",
+      "evidence": "正文明确将“分数函数（fraction function）”作为具体的稀疏促进函数应用于仿真实验，这与作者团队在L262中探讨的分数函数最小化工作一脉相承，属于同主题的延续与应用拓展。",
+      "confidence": 0.88
+    },
+    {
+      "source": "L295",
+      "target": "L319",
+      "type": "model-extension",
+      "evidence": "目标论文原文明确提及继承前序MLG1模型的网络架构作为基础构建新模型：'Our previous computational model of MLG1s neuronal ensemble preliminarily mimics the crab’s visual system[5]. Building upon the neuromophic architecture of the MLG1s model, herein we propose the BLG1 computational neural network...'",
+      "confidence": 1
+    },
+    {
+      "source": "L205",
+      "target": "L324",
+      "type": "method-inheritance",
+      "evidence": "A new neural computing architecture is incorporated... via combining the re-entrant signals in the feedback loop with the original feed-forward neural network based on ON/OFF channels (Fu, Hu, Peng, & Yue, 2018).",
+      "confidence": 0.95
+    },
+    {
+      "source": "L213",
+      "target": "L324",
+      "type": "thematic-series",
+      "evidence": "Fu, Hu, Peng, Rind, and Yue (2019) proposed a model of LGMD2 based on the recombination of ON/OFF channels... Although these models can initially implement different collision selectivity..., they rely merely on feed-forward visual processing structure...",
+      "confidence": 0.9
+    },
+    {
+      "source": "L242",
+      "target": "L329",
+      "type": "method-inheritance",
+      "evidence": "明确引用其关于神经生物学路径积分（PI）模型的近期成果，作为本研究目标逼近模块的设计基础（引作 Sun, Yue, & Mangan, 2020）。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L213",
+      "target": "L329",
+      "type": "thematic-series",
+      "evidence": "引用其用以说明LGMD模型在视觉防撞方面具备计算简便性及面对复杂环境的鲁棒性（引作 Fu, Hu, Peng, Rind, & Yue, 2020）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L205",
+      "target": "L329",
+      "type": "thematic-series",
+      "evidence": "引用其证明生物启发的神经网络能为机器人自主导航提供简约的防撞视觉系统（引作 Fu, Hu, Peng and Yue, 2018）。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L021",
+      "target": "L333",
+      "type": "method-inheritance",
+      "evidence": "原文明确提到Yue and Rind (2006) 引入了G层，而本文在处理左右两路输入时，继续采用了这些基础的LGMD网络组件来提取移动物体轮廓，属于明确的方法继承。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L221",
+      "target": "L333",
+      "type": "thematic-series",
+      "evidence": "原文在阐述LGMD模型优化及应用时提到Zhao et al. (2018, 2019, 2021) 针对时空分布的设计，同属LGMD视觉神经网络的演进文献。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L314",
+      "target": "L337",
+      "type": "method-extension",
+      "evidence": "目标论文在引言中明确引用了同一作者团队的前序文献[24]（即L314），指出其已对经典K-S模型提出了四阶紧致差分格式，而本文则是将高阶数值逼近方法扩展到含有交叉扩散和自扩散的更复杂模型上，属于同研究团队的方法扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L224",
+      "target": "L344",
+      "type": "thematic-series",
+      "evidence": "原文引言部分引用[24]作为本研究依赖的底层机器人技术及多重信息素系统发展的先决支撑，属于同团队同主题群机器人技术系列的应用延续。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L270",
+      "target": "L344",
+      "type": "thematic-series",
+      "evidence": "原文引用[25]说明机器人技术的发展为开展基于真实世界机器人的群体多信息素实验提供了支撑机会。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L274",
+      "target": "L344",
+      "type": "application-transfer",
+      "evidence": "原文引用[26]作为机器人平台的直接背景支撑，该文献提出的视觉-信息素多模态平台是本研究实现视觉与嗅觉捕食交互的技术基础。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L340",
+      "target": "L345",
+      "type": "thematic-series",
+      "evidence": "原文引言部分指出研究者利用仿生建模等方法构建动态视觉系统，明确引用了该文献（引用标号[6]）作为探索ON/OFF通道及视觉运动感知建模的同主题前序支撑之一。",
+      "confidence": 0.8
+    },
+    {
+      "source": "L205",
+      "target": "L347",
+      "type": "empirical-comparison",
+      "evidence": "在引言中作为依赖边缘光照变化实现逼近感知的多层结构代表模型被引用，原文以此类模型存在逼近选择性脆弱及计算昂贵的不足，引出本文所提出的基于DNF的单场改进方案。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L205",
+      "target": "L348",
+      "type": "method-extension",
+      "evidence": "正文明确陈述：“为了提高性能，提出了基于ON/OFF通道的LGMD模型，包括带有ON和OFF路径的LGMD1[20]……然而之前的研究都未调查具有相反极性分离的FFI的LGMD计算模型的演变，本研究填补了这一空白”，文献[20]即为L205。",
+      "confidence": 0.98
+    },
+    {
+      "source": "L340",
+      "target": "L348",
+      "type": "thematic-series",
+      "evidence": "正文明确引用陈述：“ON对比度和OFF对比度响应在ON/OFF通道内并行处理，由不同极性的中间神经元传递，导致对移动ON/OFF边缘的特定方向选择性(DS)[21]”，该生理和建模前置机制参考了文献[21]即L340。",
+      "confidence": 0.92
+    },
+    {
+      "source": "L021",
+      "target": "L360",
+      "type": "thematic-series",
+      "evidence": "文中将其作为众多受LGMD启发而建立的早期计算模型代表之一进行引用分析（Yue and Rind, 2006）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L046",
+      "target": "L360",
+      "type": "thematic-series",
+      "evidence": "作为研究者以生物神经系统为灵感开发机器人新视觉模型的例证被引用（Meng et al., 2010）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L129",
+      "target": "L360",
+      "type": "thematic-series",
+      "evidence": "文中列举受LGMD神经元启发的现有计算模型时明确引用了该工作（Fu and Yue, 2015）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L240",
+      "target": "L360",
+      "type": "thematic-series",
+      "evidence": "作为证明LGMD模型“被全面分析、研究和复制”以检测迫近运动线索的参考综述（Fu et al., 2019）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L324",
+      "target": "L360",
+      "type": "thematic-series",
+      "evidence": "与L240同样作为近年全面分析和复制LGMD模型研究进展的佐证被引用（Chang et al., 2023）。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L129",
+      "target": "L364",
+      "type": "method-extension",
+      "evidence": "原文引述“(Fu and Yue, 2015)”作为基于ON/OFF通路的早期LGMD2仿生神经网络基础，本作在此类研究思路上将计算模型向脉冲网络扩展。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L205",
+      "target": "L364",
+      "type": "method-extension",
+      "evidence": "原文引述“(Fu et al., 2018)”作为通过并行ON/OFF路径实现逼近选择性的代表性前作，构成了本脉冲网络架构直接继承与扩展的方法源泉。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L143",
+      "target": "L364",
+      "type": "thematic-series",
+      "evidence": "原文引述“(Fu et al., 2016)”来说明前序防碰撞模型已在微型机器人导航中的应用前景，体现了同类工程应用主题的自然延续。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L340",
+      "target": "L364",
+      "type": "thematic-series",
+      "evidence": "原文引述“(Fu, 2023)”来说明ON/OFF通道对解决运动感知问题的系统性重要意义，构成核心原理层面的主题承接与理论支持。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L301",
+      "target": "L368",
+      "type": "thematic-series",
+      "evidence": "目标论文明确提及 apg-STMD（L301对应模型）是通过依赖附加模块来应对特定挑战的代表，以此对比并凸显本研究从底层修改核心操作的不同思路。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L331",
+      "target": "L368",
+      "type": "thematic-series",
+      "evidence": "目标论文明确提及 Feedback STMD（L331对应模型）是依赖附加模块的现有模型之一，作为对比说明本作方法上的差异。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L019",
+      "target": "L369",
+      "type": "thematic-series",
+      "evidence": "正文明确将其作为四层LGMD神经网络模型在真实世界移动机器人上应用的后续进展进行了回顾。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L021",
+      "target": "L369",
+      "type": "thematic-series",
+      "evidence": "在图5中引用了Yue等人提出的四层LGMD1网络模型，作为典型的LGMD神经网络层次结构之一进行了展示。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L129",
+      "target": "L369",
+      "type": "thematic-series",
+      "evidence": "明确指出Fu和Yue在2015年引入ON/OFF视觉通路和非线性机制的工作是LGMD2建模的开创性工作(seminal work)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L144",
+      "target": "L369",
+      "type": "thematic-series",
+      "evidence": "明确指出Hu等人在2017(实际为2016)年将LGMD神经网络模型首次嵌入微型自主移动机器人Colias的视觉系统中是一个里程碑(milestone)。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L162",
+      "target": "L369",
+      "type": "thematic-series",
+      "evidence": "引用该研究作为首次提出混合LGMD1-LGMD2神经模型，并将其作为嵌入式视觉系统用于微型机器人导航的范例进行综述。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L242",
+      "target": "L374",
+      "type": "method-inheritance",
+      "evidence": "正文明确陈述“This novel vector-based modelling approach is inspired by vector computations commonly used in navigation models [23...]”，其中[23]对应L242。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L283",
+      "target": "L374",
+      "type": "method-inheritance",
+      "evidence": "正文明确陈述新模型的设计受到了已有导航模型中向量计算方法的启发，并引用了“[...31]”作为依据，其中[31]对应L283。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L285",
+      "target": "L389",
+      "type": "model-extension",
+      "evidence": "目标论文在Table 1中指出L285（[42]）处理的是无余强制项且不具备最小提升特性的模型，本文将其扩展为具有最小提升特性且含多个余强制项的模型。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L315",
+      "target": "L389",
+      "type": "model-extension",
+      "evidence": "目标论文在Table 1中指出L315（[37]）包含线性复合项但未实现最小提升，本文将其模型扩展并实现了最小提升。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L343",
+      "target": "L389",
+      "type": "model-extension",
+      "evidence": "目标论文在Table 1中指出L343（[44]）具备最小提升特性但仅能处理3个极大单调算子与1个余强制算子之和，本文将其扩展为任意n个和m个的广义组合且包含线性复合项。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L372",
+      "target": "L389",
+      "type": "model-extension",
+      "evidence": "目标论文在Table 1中指出L372（[36]）与[44]类似，同样仅限处理3个极大单调算子加1个余强制算子，本文在此基础上进行了显著的模型广度扩展。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L306",
+      "target": "L393",
+      "type": "empirical-comparison",
+      "evidence": "正文明确引用了[20]（对应L306），指出虽有尝试采用并行通路协调运动与对比度，但其信号整合依然依赖局部亮度梯度，以此作为自身设计对比度无关双通路方法的比对基准。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L021",
+      "target": "L393",
+      "type": "thematic-series",
+      "evidence": "正文首段引用了[4-8]（文献[5]即为L021），将其作为具有非线性对比度依赖痛点的传统LGMD代表性模型进行论述与延续性改进分析。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L144",
+      "target": "L395",
+      "type": "empirical-comparison",
+      "evidence": "原文在指出常规LGMD模型的全有或全无（all-or-none）响应设计缺陷时，将其与包含文献[35]在内的典型基准模型在抑制机制层面进行了明确对比。",
+      "confidence": 0.9
+    },
+    {
+      "source": "L205",
+      "target": "L395",
+      "type": "empirical-comparison",
+      "evidence": "在系统性对比实验部分，明确提及将提出的新模型与现有最先进的神经网络基准模型（包括被称为LGMD1的具体前序模型）进行了统计学的量化比较。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L213",
+      "target": "L395",
+      "type": "empirical-comparison",
+      "evidence": "在系统性对比实验部分，明确提及将提出的新模型与现有最先进的神经网络基准模型（包括被称为LGMD2的具体前序模型）进行了统计学的量化比较。",
+      "confidence": 0.95
+    },
+    {
+      "source": "L324",
+      "target": "L395",
+      "type": "empirical-comparison",
+      "evidence": "在系统实验评估中，作为一系列代表当前最先进神经网络视觉模型的对比基准之一参与了综合性能比对。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L326",
+      "target": "L395",
+      "type": "empirical-comparison",
+      "evidence": "在系统实验评估中，作为一系列代表当前最先进神经网络视觉模型的对比基准之一参与了综合性能比对。",
+      "confidence": 0.85
+    },
+    {
+      "source": "L205",
+      "target": "L401",
+      "type": "thematic-series",
+      "evidence": "摘要明确说明该研究基于“带有ON/OFF对比度通道的LGMD神经网络模型（LGMD neural network model with ON/OFF-contrast channels）”，延续了L205中引入平行ON和OFF通道结构的主题系列研究。",
+      "confidence": 0.7
+    },
+    {
+      "source": "L259",
+      "target": "L401",
+      "type": "thematic-series",
+      "evidence": "摘要明确说明“通过进化计算（evolutionary computation）搜索参数”以适应各种碰撞场景，延续了L259中使用进化学习提升碰撞感知模型环境适应性的主题。",
+      "confidence": 0.7
+    },
+    {
+      "source": "L205",
+      "target": "L289",
+      "type": "method-inheritance",
+      "evidence": "L289 正文明确写明其混合模型 building upon Fu et al. 2018b 的 LGMD1；参考文献核对表明该前序工作为 L205。",
+      "confidence": 1,
+      "curated": true
+    },
+    {
+      "source": "L213",
+      "target": "L347",
+      "type": "empirical-comparison",
+      "evidence": "L347 正文、表 1、图 6 与机器人实验把 Fu et al. 2020a 的 LGMD2 作为五个 SOTA 对比模型之一；参考文献核对表明该工作为 L213。",
+      "confidence": 1,
+      "curated": true
+    }
+  ]
+}

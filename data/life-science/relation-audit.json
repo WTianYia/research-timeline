@@ -1,0 +1,511 @@
+{
+  "schemaVersion": 1,
+  "accepted": 242,
+  "rejected": 56,
+  "rejectedRelations": [
+    {
+      "source": "L004",
+      "target": "L013",
+      "source_id": "L004",
+      "type": "thematic-series",
+      "evidence": "正文文献综述部分明确引用[15]（即L004），指出其探讨了沿预设轨迹移动的柔性冗余机器人的弱振动构型，而本文旨在填补“实时确定预设构型”的空白，属于同主题研究的延续。",
+      "confidence": 0.95,
+      "reason": "weak thematic evidence"
+    },
+    {
+      "source": "L007",
+      "target": "L022",
+      "source_id": "L007",
+      "type": "thematic-series",
+      "evidence": "However, the boundedness or monotonicity assumption of the activation functions will make the results inapplicable to some important engineering problems [4,12]. (引用L007作为需要放宽激活函数限制的动机背景)",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L021",
+      "target": "L026",
+      "source_id": "L021",
+      "type": "thematic-series",
+      "evidence": "原文引言中引用了 [44]（即 L021）作为前期 LGMD 基础模型在汽车碰撞检测领域应用的背景研究。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L026",
+      "target": "L037",
+      "source_id": "L026",
+      "type": "thematic-series",
+      "evidence": "与引文[16]一起作为TSNN的相关背景工作（对应引文[17]，L026）被提及。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L024",
+      "target": "L044",
+      "source_id": "L024",
+      "type": "thematic-series",
+      "evidence": "原文引言部分明确引用了Rudong Chen和Huimin He关于自反Banach空间中非扩张半群的研究（即参考文献[8]），作为该领域同主题延续与发展的背景支持。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L026",
+      "target": "L046",
+      "source_id": "L026",
+      "type": "thematic-series",
+      "evidence": "正文引用文献[14]（L026）来共同支持引入全场方向选择性和平移敏感神经网络（TSNN）的历史背景，属于相关防撞特征提取机制的同主题研究序列。",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L025",
+      "target": "L051",
+      "source_id": "L025",
+      "type": "thematic-series",
+      "evidence": "引言引用 Yue and Rind (2006b) 作为利用LGMD机制处理机器人动态环境视觉的一系列相关前期背景工作。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L026",
+      "target": "L051",
+      "source_id": "L026",
+      "type": "thematic-series",
+      "evidence": "引言引用 Yue and Rind (2007) 列举为将仿生神经元用于动态防碰合成视觉系统的同主题延续性文献。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L024",
+      "target": "L060",
+      "source_id": "L024",
+      "type": "thematic-series",
+      "evidence": "目标论文在Introduction中明确将文献[19]归类列为增生算子零点问题的其他相关研究（Other investigation for a zero of an accretive operator）。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L044",
+      "target": "L060",
+      "source_id": "L044",
+      "type": "thematic-series",
+      "evidence": "目标论文在Introduction中明确将文献[23]归类列为增生算子零点问题的其他相关研究（Other investigation for a zero of an accretive operator）。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L014",
+      "target": "L098",
+      "source_id": "L014",
+      "type": "thematic-series",
+      "evidence": "引言在讨论生物灵感用于机器人防撞系统时，引用了 [49]（即 L014）作为作者同一研究序列下的相关背景研究。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L021",
+      "target": "L098",
+      "source_id": "L021",
+      "type": "thematic-series",
+      "evidence": "引言部分将 [50]（即 L021）作为基于 LGMD 模型在机器人上进行碰撞避免的人工视觉系统同主题研究进行了罗列。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L113",
+      "target": "L103",
+      "source_id": "L113",
+      "type": "thematic-series",
+      "evidence": "引言部分引用该文献支持“人类或灵长类视觉系统能够高效、稳健地提取视觉信息”的背景论述，且均为同一作者在生物启发视觉方向的研究，属于主题延续。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L086",
+      "target": "L122",
+      "source_id": "L086",
+      "type": "thematic-series",
+      "evidence": "正文明确指出（引用文献44即L086），其他研究已经证明了运动线索和稀有性因素对视觉注意力机制具有重要作用，为本文探讨动态场景下的注意力模型提供了同主题背景与事实基础。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L123",
+      "target": "L124",
+      "source_id": "L123",
+      "type": "method-inheritance",
+      "evidence": "目标论文正文明确陈述使用了Colias-Φ自主微型机器人来演示信息素通信方法。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L107",
+      "target": "L124",
+      "source_id": "L107",
+      "type": "thematic-series",
+      "evidence": "引言部分在回顾以往人工信息素模拟手段时，提及了基于声音信号的方案并引用了前序工作（引文[12]），属于同主题的背景探讨。",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L105",
+      "target": "L134",
+      "source_id": "L105",
+      "type": "thematic-series",
+      "evidence": "引言背景部分探讨了包括向量平均法在内的替代策略与BEECLUST的性能对比，且明确引用了文献[6]（即L105）作为相关前序探索的背景。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L107",
+      "target": "L134",
+      "source_id": "L107",
+      "type": "thematic-series",
+      "evidence": "引言部分阐述了基于模糊逻辑决策改善BEECLUST含噪环境表现的工作方向，借用文献[5]（即L107）作为前期工作演进的背景支撑。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L088",
+      "target": "L153",
+      "source_id": "L088",
+      "type": "thematic-series",
+      "evidence": "原文在背景部分陈述“Very recently, Liu and He (2013, 2012) studied the strong and weak convergence for the zero points of H-monotone operators in Hilbert space...”，将L088作为同一研究团队在Hilbert空间中平行开展的同主题理论工作进行了关联描述。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L068",
+      "target": "L156",
+      "source_id": "L068",
+      "type": "thematic-series",
+      "evidence": "引言部分将L068（文献[13]）作为使用Chambolle-Pock原对偶算法解决图像重建问题的相关工作进行引用，属于同一作者群体在图像恢复优化算法领域的同主题延续。",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L127",
+      "target": "L169",
+      "source_id": "L127",
+      "type": "thematic-series",
+      "evidence": "原文在引言部分介绍无需计算算子谱范数的分裂可行性问题扩展方法时，明确列举了Tang et al. (2015) 的工作（即文献[15]）作为同类拓展研究之一。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L262",
+      "target": "L171",
+      "source_id": "L262",
+      "type": "method-extension",
+      "evidence": "引言部分明确引用文献[5]（对应L262，Minimization of fraction function penalty in compressed sensing），指出受其在图像恢复和压缩感知中良好表现的启发，本文将其扩展应用于非负约束下的稀疏信号恢复问题。",
+      "confidence": 0.98,
+      "reason": "non-chronological"
+    },
+    {
+      "source": "L130",
+      "target": "L173",
+      "source_id": "L130",
+      "type": "thematic-series",
+      "evidence": "L130是本文作者所在团队的早期相关研究成果。在本文中，L130（参考文献[27]）作为非凸松弛方法的背景文献被引用，体现了该研究团队在探寻稀疏信号恢复算法上的多路径、同主题的延续探索。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L262",
+      "target": "L189",
+      "source_id": "L262",
+      "type": "application-transfer",
+      "evidence": "原文明确陈述：Inspired by the good performance of the nonconvex fraction function in our latest work [8] in compressed sensing... we replace the rank function and the l0-norm（且参考文献[8]对应L262）",
+      "confidence": 0.98,
+      "reason": "non-chronological"
+    },
+    {
+      "source": "L139",
+      "target": "L198",
+      "source_id": "L139",
+      "type": "thematic-series",
+      "evidence": "引言中明确将 Tang et al. (2017)（即候选 L139）作为展现原对偶方法良好性能的相关研究工作进行了同主题列举。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L156",
+      "target": "L198",
+      "source_id": "L156",
+      "type": "thematic-series",
+      "evidence": "引言中明确将 Wen et al. (2017)（即候选 L156）作为展现原对偶方法良好性能的相关研究工作进行了同主题列举。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L205",
+      "target": "L204",
+      "source_id": "L205",
+      "type": "thematic-series",
+      "evidence": "原文第一节引用了[10]（即L205）作为利用蝗虫神经元网络应对视觉挑战的既有研究，与当前果蝇视觉模型的构建组成了平行的研究背景与系列传承。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L262",
+      "target": "L206",
+      "source_id": "L262",
+      "type": "method-inheritance",
+      "evidence": "引言明确指出受前作在压缩感知中良好表现的启发（引用[22]），且正文指出本文定理1的证明可直接作为文献[22]定理2的特例得到。",
+      "confidence": 1,
+      "reason": "non-chronological"
+    },
+    {
+      "source": "L262",
+      "target": "L207",
+      "source_id": "L262",
+      "type": "application-transfer",
+      "evidence": "正文引言明确指出：'based on authors’ recent researches on fraction regularization in compressed sensing [15], we propose two sparse fraction portfolio selection models...'（文献[15]即对应[L262]）。",
+      "confidence": 0.98,
+      "reason": "non-chronological"
+    },
+    {
+      "source": "L262",
+      "target": "L209",
+      "source_id": "L262",
+      "type": "method-inheritance",
+      "evidence": "目标论文在 Lemma 1 的证明中直接引用了文献 [17]（即 L262 的预印本版本），全盘继承了其分式函数近端算子的闭式解公式及证明。",
+      "confidence": 0.98,
+      "reason": "non-chronological"
+    },
+    {
+      "source": "L019",
+      "target": "L218",
+      "source_id": "L019",
+      "type": "thematic-series",
+      "evidence": "作为在车辆驾驶场景中验证LGMD碰撞检测潜力的早期建模代表工作被引用（文献[20]）",
+      "confidence": 1,
+      "reason": "weak thematic evidence"
+    },
+    {
+      "source": "L046",
+      "target": "L218",
+      "source_id": "L046",
+      "type": "thematic-series",
+      "evidence": "作为LGMD模型在硬件（FPGA）实现上的相关工作被引用（文献[12]）",
+      "confidence": 1,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L184",
+      "target": "L227",
+      "source_id": "L184",
+      "type": "thematic-series",
+      "evidence": "在论文引言部分，目标文献明确引用了前序文献[19]作为“昆虫利用视觉信息引导飞行行为”的研究背景，体现了同一课题组在仿生视觉运动检测及导航控制主题上的系列研究延续。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L262",
+      "target": "L235",
+      "source_id": "L262",
+      "type": "method-extension",
+      "evidence": "原文前言中明确指出 'In our latest work [4]... Two schemes of iterative FP thresholding algorithms are generated... In this paper, instead, we will generate a convex iterative FP thresholding algorithm'，且引文[4]为候选L262对应的预印本版本，明确展示了算法扩展与演进关系。",
+      "confidence": 0.95,
+      "reason": "non-chronological"
+    },
+    {
+      "source": "L046",
+      "target": "L251",
+      "source_id": "L046",
+      "type": "thematic-series",
+      "evidence": "提及基于侧抑制的神经模型及早期LGMD1模型在机器人上的应用背景",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L098",
+      "target": "L251",
+      "source_id": "L098",
+      "type": "thematic-series",
+      "evidence": "提及DSN作为LGMD变体模型在识别平移运动中的应用背景",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L014",
+      "target": "L259",
+      "source_id": "L014",
+      "type": "thematic-series",
+      "evidence": "原文在介绍LGMD模型成功应用于地面机器人的研究背景时，明确引用了该前序工作（文献[37]）作为同主题应用基础。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L136",
+      "target": "L262",
+      "source_id": "L136",
+      "type": "thematic-series",
+      "evidence": "引言中引用了文献[23]（即候选L136），将其作为lp最小化及非凸松弛方法在欠定线性系统稀疏性研究中的核心背景文献，体现了紧密的同主题学术延续。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L285",
+      "target": "L286",
+      "source_id": "L285",
+      "type": "thematic-series",
+      "evidence": "引言部分将L285（文献[7]）归类为求解单调包含问题的Douglas-Rachford分裂类型算法，两者同属解决结构化单调包含问题的原对偶分裂算法这一连续研究主题。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L014",
+      "target": "L289",
+      "source_id": "L014",
+      "type": "thematic-series",
+      "evidence": "正文引言明确将其作为在轮式移动机器人上研究LGMD避障模型的前期同主题系列代表性建模工作之一进行了引用。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L143",
+      "target": "L289",
+      "source_id": "L143",
+      "type": "thematic-series",
+      "evidence": "正文引言中明确将该文献列为前期在轮式移动机器人中探索LGMD-1或LGMD-2模型防碰表现的同主题系列研究。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L162",
+      "target": "L289",
+      "source_id": "L162",
+      "type": "thematic-series",
+      "evidence": "正文引言中将其作为在微型自主移动机器人平台上实际应用并测试LGMD模型能力的前序同主题相关工作被直接引用。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L221",
+      "target": "L289",
+      "source_id": "L221",
+      "type": "thematic-series",
+      "evidence": "正文引言在讨论LGMD防碰模型应用于无人机（UAVs）跨领域动态场景时引用了该文献，属于该团队同主题系列研究在不同硬件平台载体上的延伸。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L213",
+      "target": "L295",
+      "source_id": "L213",
+      "type": "thematic-series",
+      "evidence": "目标论文引用 Fu et al. (2019b) 作为生物启发视觉模型机器人应用的相关背景，是该团队在碰撞检测系列研究上的同主题发展。",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L215",
+      "target": "L295",
+      "source_id": "L215",
+      "type": "thematic-series",
+      "evidence": "目标论文引用 Wang et al. (2019) 作为无脊椎动物视觉神经元建模的背景参考，属于同属生物启发视觉感知主题的关联支撑。",
+      "confidence": 0.8,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L197",
+      "target": "L299",
+      "source_id": "L197",
+      "type": "thematic-series",
+      "evidence": "作为研究两个以上算子之和单调包含问题的相关工作在引言中被引用（文献[14]），属于同一核心作者在算子分裂主题上的前期研究。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L220",
+      "target": "L299",
+      "source_id": "L220",
+      "type": "thematic-series",
+      "evidence": "作为引入惯性效应以加速算子分裂算法的相关工作在引言中被引用（文献[46]），属于同一作者群在惯性加速算子分裂主题上的延续性探讨。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L289",
+      "target": "L329",
+      "source_id": "L289",
+      "type": "thematic-series",
+      "evidence": "将其作为LGMD模型在机器人系统导航防撞中的前序代表工作予以引用（引作 Fu, Sun, Liu, Hu, & Yue, 2021）。",
+      "confidence": 0.9,
+      "reason": "weak thematic evidence"
+    },
+    {
+      "source": "L021",
+      "target": "L329",
+      "source_id": "L021",
+      "type": "thematic-series",
+      "evidence": "包含在参考文献列表中，作为LGMD动态场景防撞和特征增强研究的早期基石背景（Yue & Rind, 2006）。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L213",
+      "target": "L333",
+      "source_id": "L213",
+      "type": "thematic-series",
+      "evidence": "原文在讨论近期大量涌现的LGMD模型变体时列举了Fu et al. (2019b) 对较暗逼近物体的选择性研究，属于同一研究体系下不同演进分支的综述列举。",
+      "confidence": 0.85,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L021",
+      "target": "L347",
+      "source_id": "L021",
+      "type": "thematic-series",
+      "evidence": "作为经典的基于LGMD神经元的生物启发防碰撞视觉神经网络被引用，是本文提出更为鲁棒的新型感知模型的重要背景与对比基线。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L305",
+      "target": "L352",
+      "source_id": "L305",
+      "type": "thematic-series",
+      "evidence": "原文引言部分指出该文献（参考文献[18]）为近期探讨多算子分裂方法求解单调包含问题的相关进展之一，属同主题的延续与背景介绍。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L299",
+      "target": "L352",
+      "source_id": "L299",
+      "type": "thematic-series",
+      "evidence": "原文参考文献列表（[40]）列出了同一作者团队在此领域的另一篇加速前向-后向-半前向算法研究，同属于图像恢复应用及单调包含问题求解主题的系列研究。",
+      "confidence": 0.95,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L144",
+      "target": "L360",
+      "source_id": "L144",
+      "type": "thematic-series",
+      "evidence": "作为机器人领域内成功应用生物似真神经模型的代表性工作被引用（Hu et al., 2017）。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L205",
+      "target": "L360",
+      "source_id": "L205",
+      "type": "thematic-series",
+      "evidence": "同样被列举为受LGMD神经元启发的典型计算模型（Fu et al., 2018）。",
+      "confidence": 0.9,
+      "reason": "curated rejection"
+    },
+    {
+      "source": "L357",
+      "target": "L377",
+      "source_id": "L357",
+      "type": "thematic-series",
+      "evidence": "目标论文的参考文献 [34] 引用了 L357。两文具有相同的核心作者群体（Lin Zhang, Yongbin Ge等），且均致力于开发肿瘤侵袭演化模型（L357针对趋化性模型，L377针对触趋性模型）的高精度保正有限差分方法，属于明显的同主题系列研究。由于提供文本中缺乏具体引用上下文，此处主要依赖元数据与参考文献列表判定。",
+      "confidence": 0.6,
+      "reason": "low confidence"
+    }
+  ]
+}

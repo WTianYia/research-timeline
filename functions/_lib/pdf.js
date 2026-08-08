@@ -1,4 +1,4 @@
-const PAPER_ID_PATTERN = /^A\d{1,3}$/;
+const PAPER_ID_PATTERN = /^(?:A|L)\d{1,3}$/;
 
 export function normalizePaperId(value) {
   const id = String(value || "").trim().toUpperCase();

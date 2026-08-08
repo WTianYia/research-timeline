@@ -1,0 +1,3096 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-08T13:37:07.132Z",
+  "totals": {
+    "papers": 385,
+    "fulltext": 302,
+    "localFulltext": 298,
+    "openAccessFulltext": 4,
+    "metadataOnly": 83,
+    "unusedLocalRecords": 21,
+    "excludedMislabeledLocalSources": 9,
+    "reassignedVerifiedVersions": 3
+  },
+  "sources": {
+    "L005": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Manipulating deformable linear objects: Attachable adjustment-motions for vibration reduction"
+    },
+    "L007": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Nonlinear measures: a new approach to exponential stability analysis for Hopfield-type neural networks"
+    },
+    "L009": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Manipulating deformable linear objects: Sensor-based fast manipulation during vibration"
+    },
+    "L010": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Point-to-point trajectory planning of flexible redundant robot manipulators using genetic algorithms"
+    },
+    "L012": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A reference model approach to stability analysis of neural networks"
+    },
+    "L013": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Pre-Posed Configuration of Flexible Redundant Robot Manipulators for Impact Vibration Alleviating"
+    },
+    "L014": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Collision Detection System for a Mobile Robot Inspired by the Locust Visual System"
+    },
+    "L015": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A critical analysis on global convergence of Hopfield-type neural networks"
+    },
+    "L016": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exponential stability of a class of generalized neural networks with time-varying delays"
+    },
+    "L017": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exponential stability of Cohen–Grossberg neural networks with a general class of activation functions"
+    },
+    "L019": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A bio-inspired visual collision detection mechanism for cars: Optimisation of a model of a locust neuron to a novel environment"
+    },
+    "L021": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Collision detection in complex dynamic scenes using an LGMD-based visual neural network with feature enhancement"
+    },
+    "L022": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Delay-independent criteria for exponential stability of generalized Cohen–Grossberg neural networks with discrete delays"
+    },
+    "L023": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Manipulating deformable linear objects: Fuzzy-based active vibration damping skill"
+    },
+    "L024": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Viscosity approximation of common fixed points of nonexpansive semigroups in Banach space"
+    },
+    "L025": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Visual motion pattern extraction and fusion for collision detection in complex dynamic scenes"
+    },
+    "L026": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Synthetic Vision System Using Directionally Selective Motion Detectors to Recognize Collision"
+    },
+    "L028": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong Convergence Theorems of the CQ Method for Nonexpansive Semigroups"
+    },
+    "L029": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A New Approach for Estimating the Attraction Domain for Hopfield-Type Neural Networks"
+    },
+    "L030": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Existence and stability of periodic solution of a Lotka–Volterra predator–prey model with state dependent impulsive effects"
+    },
+    "L031": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Existence and stability of periodic solution of a predator–prey model with state-dependent impulsive effects"
+    },
+    "L034": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Permanence and stability in multi-species non-autonomous Lotka–Volterra competitive systems with delays and feedback controls"
+    },
+    "L035": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Singular perturbation approach to stability of a SIRS epidemic system"
+    },
+    "L036": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A binary Self-Organizing Map and its FPGA implementation"
+    },
+    "L037": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A modified neural network model for Lobula Giant Movement Detector with additional depth movement feature"
+    },
+    "L038": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A modified Sparse Distributed Memory model for extracting clean patterns from noisy inputs"
+    },
+    "L040": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "CamBAfx: Workflow Design, Implementation and Application for Neuroimaging."
+    },
+    "L041": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Near Range Path Navigation Using LGMD Visual Neural Networks"
+    },
+    "L042": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Permanence and stability in non-autonomous predator–prey Lotka–Volterra systems with feedback controls"
+    },
+    "L043": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Some Characterizations of Global Exponential Stability of a Generic Class of Continuous-Time Recurrent Neural Networks"
+    },
+    "L044": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence theorems for the implicit iteration process for a finite family of hemicontractive mappings in Banach space"
+    },
+    "L046": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A modified model for the Lobula Giant Movement Detector and its FPGA implementation"
+    },
+    "L048": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exponential synchronization of chaotic neural networks with time delays: a M-matrix approach"
+    },
+    "L049": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Mann Type Implicit Iteration Approximation for Multivalued Mappings in Banach Spaces"
+    },
+    "L050": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Pinning a stochastic neural network to the synchronous state"
+    },
+    "L051": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Reactive direction control for a mobile robot: A locust-like control of escape direction emerges when a bilateral pair of model locust visual neurons are integrated"
+    },
+    "L052": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Some Iterative Methods for Solving Equilibrium Problems and Optimization Problems"
+    },
+    "L053": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence theorem for pseudo-contractive mappings in Hilbert spaces"
+    },
+    "L054": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence theorems for a semigroup of nonexpansive mappings in Banach spaces"
+    },
+    "L055": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "The Penalty Method for a New System of Generalized Variational Inequalities"
+    },
+    "L056": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Vision-based landing of a simulated unmanned aerial vehicle with fast reinforcement learning"
+    },
+    "L057": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A necessary and sufficient condition for the strong convergence of Lipschitzian pseudocontractive mapping in Banach spaces"
+    },
+    "L058": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A New Clustering Approach on the Basis of Dynamical Neural Field"
+    },
+    "L059": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An explicit method for systems of equilibrium problems and fixed points of infinite family of nonexpansive mappings"
+    },
+    "L060": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Approximating solution of 0 ∈ T ( x ) for an H-accretive operator in Banach spaces"
+    },
+    "L061": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Approximation on attraction domain of Cohen–Grossberg neural networks"
+    },
+    "L062": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Existence and properties of stationary solution of dynamical neural field"
+    },
+    "L064": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Near range pedestrian collision detection using bio-inspired visual neural networks"
+    },
+    "L065": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence of shrinking projection methods for a family of pseudocontractive mappings in Hilbert spaces"
+    },
+    "L067": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A CYCLIC ALGORITHM FOR THE SPLIT COMMON FIXED POINT PROBLEM OF DEMICONTRACTIVE MAPPINGS IN HILBERT SPACES"
+    },
+    "L068": {
+      "member": "彭济根|唐玉超|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A primal dual proximal point method of Chambolle-Pock algorithms for ℓ1-TV minimization problems in image reconstruction"
+    },
+    "L069": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Tikhonov‐Type Regularization Method for Identifying the Unknown Source in the Modified Helmholtz Equation"
+    },
+    "L070": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A top-down attention model based on the semi-supervised learning"
+    },
+    "L073": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exponential Convergence of a Randomized Kaczmarz Algorithm with Relaxation"
+    },
+    "L074": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exponential lag synchronization of fuzzy cellular neural networks with time-varying delays"
+    },
+    "L075": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Fuzzy-based aggregation with a mobile robot swarm"
+    },
+    "L077": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Improving keystroke dynamics authentication system via multiple feature fusion scheme"
+    },
+    "L078": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative algorithms for minimum-norm fixed point of non-expansive mapping in hilbert space"
+    },
+    "L079": {
+      "member": "唐玉超|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Self-map building in wireless sensor network based on TDOA measurements"
+    },
+    "L080": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong Convergence of Hybrid Algorithm for Asymptotically Nonexpansive Mappings in Hilbert Spaces"
+    },
+    "L082": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Visual Based Contour Detection by Using the Improved Short Path Finding"
+    },
+    "L083": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Visually stimulated motor control for a robot with a pair of LGMD visual neural networks"
+    },
+    "L084": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A characteristic of fractional resolvents"
+    },
+    "L085": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Computational Model of Extrastriate Visual Area MT on Motion Perception"
+    },
+    "L086": {
+      "member": "唐玉超|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A motion attention model based on rarity weighting and motion cues in dynamic scenes"
+    },
+    "L087": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Survey of Keystroke Dynamics Biometrics"
+    },
+    "L090": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Automatic detection of low light images in a video sequence shot under different light conditions"
+    },
+    "L091": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bio-inspired Motion Attention for Gist Perception under Spatio-temporal Dimension"
+    },
+    "L092": {
+      "member": "彭济根|唐玉超|岳士岗",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Cyclic and simultaneous iterative methods to matrix equations of the form A i X B i = F i"
+    },
+    "L093": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Fusion of Saliency Maps for Visual Attention Selection in Dynamic Scenes"
+    },
+    "L097": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "On Inhomogeneous Fractional Differential Equations in Banach Spaces"
+    },
+    "L098": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Postsynaptic organisations of directional selective visual neural networks for collision detection"
+    },
+    "L099": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Redundant neural vision systems-competing for collision recognition roles"
+    },
+    "L100": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Spatial and Spectral Image Fusion Using Sparse Matrix Factorization"
+    },
+    "L101": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A CYCLIC AND SIMULTANEOUS ITERATIVE ALGORITHM FOR THE MULTIPLE SPLIT COMMON FIXED POINT PROBLEM OF DEMICONTRACTIVE MAPPINGS"
+    },
+    "L103": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bio-inspired classifier for road extraction from remote sensing imagery"
+    },
+    "L104": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Colias: An autonomous micro robot for swarm robotic applications"
+    },
+    "L105": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Comparison of Different Cue-Based Swarm Aggregation Strategies"
+    },
+    "L106": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Convergence results of multi-valued nonexpansive mappings in Banach spaces"
+    },
+    "L107": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Cue-based aggregation with a mobile robot swarm: A novel fuzzy-based method"
+    },
+    "L108": {
+      "member": "岳士岗",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Danger theory based artificial immune system solving dynamic constrained single-objective optimization"
+    },
+    "L109": {
+      "member": "胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Development of a bio-inspired vision system for mobile micro-robots"
+    },
+    "L110": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Development of an autonomous micro robot for swarm robotics"
+    },
+    "L111": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Global Asymptotic Stability of Impulsive CNNs with Proportional Delays and Partially Lipschitz Activation Functions"
+    },
+    "L112": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Improved mutual coherence of some random overcomplete dictionaries for sparse repsentation"
+    },
+    "L113": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Mimicking visual searching with integrated top down cues and low-level features"
+    },
+    "L114": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Reducing motion blurring associated with temporal summation in low light scenes for image quality enhancement"
+    },
+    "L115": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Several iterative algorithms for solving the split common fixed point problem of directed operators with applications"
+    },
+    "L116": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Spiking neural network for visual pattern recognition"
+    },
+    "L117": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong Convergence Theorems of the C Q Algorithm for H -Monotone Operators in Hilbert Spaces"
+    },
+    "L118": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Wireless Micro-Ball endoscopic image enhancement using histogram information."
+    },
+    "L119": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Cyclic and Simultaneous Iterative Method for Solving the Multiple-Sets Split Feasibility Problem"
+    },
+    "L120": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A saliency-based cascade method for fast traffic sign detection"
+    },
+    "L121": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bayesian approach to inverse problems for functions with variable index Besov prior"
+    },
+    "L122": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Building up a bio-inspired visual attention model by integrating top-down shape bias and improved mean shift adaptive segmentation"
+    },
+    "L123": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Colias-Φ: An Autonomous Micro Robot for Artificial Pheromone Communication"
+    },
+    "L124": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "COSΦ: Artificial pheromone system for robotic swarms research"
+    },
+    "L125": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Fly visual system inspired artificial neural network for collision detection"
+    },
+    "L126": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Investigation on Amari’s dynamical neural field with global constant inhibition"
+    },
+    "L127": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative methods for solving the multiple-sets split feasibility problem with splitting self-adaptive step size"
+    },
+    "L128": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Mechanical implementation of kinematic synergy for continual grasping generation of anthropomorphic hand"
+    },
+    "L129": {
+      "member": "傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Modelling LGMD2 visual neuron system"
+    },
+    "L130": {
+      "member": "彭济根|岳士岗|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "NP/CMP Equivalence: A Phenomenon Hidden Among Sparsity Models l 0 Minimization and l p Minimization for Information Processing"
+    },
+    "L131": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "On Configuration Trajectory Formation in Spatiotemporal Profile for Reproducing Human Hand Reaching Movement"
+    },
+    "L132": {
+      "member": "彭济根|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "On the null space property of lq -minimization for 0<q≤1 in compressed sensing"
+    },
+    "L133": {
+      "member": "岳士岗",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "On the rate of convergence by generalized Baskakov operators"
+    },
+    "L134": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Power-law distribution of long-term experimental data in swarm robotics"
+    },
+    "L135": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence theorems for the split equality variational inclusion problem and fixed point problem in Hilbert spaces"
+    },
+    "L136": {
+      "member": "彭济根|岳士岗|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "The sparsity of underdetermined linear system via l p minimization for 0 < p < 1"
+    },
+    "L138": {
+      "member": "彭济根|岳士岗",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A randomized intertial primal-dual fixed point algorithm for monotone inclusions"
+    },
+    "L139": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A splitting primal-dual proximity algorithm for solving composite optimization problems"
+    },
+    "L140": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A stochastic coordinate descent inertial primal-dual algorithm for large-scale composite optimization"
+    },
+    "L141": {
+      "member": "彭济根|唐玉超|岳士岗",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A stochastic coordinate descent primal-dual algorithm with dynamic stepsize for large-scale composite optimization"
+    },
+    "L142": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A stochastic coordinate descent splitting primal-dual fixed point algorithm and applications to large-scale composite optimization"
+    },
+    "L143": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bio-inspired collision detector with enhanced selectivity for ground robotic vision system"
+    },
+    "L145": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "DC algorithm for solving the transformed affine matrix rank minimization"
+    },
+    "L146": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Design and Implementation of an Anthropomorphic Hand for Replicating Human Grasping Functions"
+    },
+    "L147": {
+      "member": "彭济根|唐玉超|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Efficient primal-dual fixed point algorithm with dynamic stepsize for convex problems with applications to imaging restoration"
+    },
+    "L148": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Investigation of cue-based aggregation in static and dynamic environments with a mobile robot swarm"
+    },
+    "L149": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative algorithms for finding minimum-norm fixed point of a finite family of nonexpansive mappings and applications"
+    },
+    "L150": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative methods of strong convergence theorems for the split feasibility problem in Hilbert spaces"
+    },
+    "L152": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence results for the split common fixed point problem"
+    },
+    "L153": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence theorems for a common zero of a finite family of H-accretive operators in Banach space"
+    },
+    "L154": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong Convergence Theorems for an Implicit Iterative Algorithm for the Split Common Fixed Point Problem"
+    },
+    "L155": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Variable Total Variation Regularization for Backward Time-Space Fractional Diffusion Problem"
+    },
+    "L156": {
+      "member": "彭济根|唐玉超|岳士岗",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Preconditioning Technique for First‐Order Primal‐Dual Splitting Method in Convex Optimization"
+    },
+    "L157": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Primal Douglas–Rachford Splitting Method for the Constrained Minimization Problem in Compressive Sensing"
+    },
+    "L158": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Rotational Motion Perception Neural Network Based on Asymmetric Spatiotemporal Visual Information Processing"
+    },
+    "L160": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Analysis of equivalence relation in joint sparse recovery"
+    },
+    "L162": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Collision selective LGMDs neuron models research benefits from a vision-based autonomous micro robot"
+    },
+    "L163": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Collision Selective Visual Neural Network Inspired by LGMD2 Neurons in Juvenile Locusts"
+    },
+    "L164": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Fast unsupervised learning for visual pattern recognition using spike timing dependent plasticity"
+    },
+    "L166": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative approximation of zeros of accretive operators and of solutions to fixed point problems in q-uniformly smooth Banach spaces"
+    },
+    "L167": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Manifold Preserving: An Intrinsic Approach for Semisupervised Distance Metric Learning"
+    },
+    "L169": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Note on the modified relaxation CQ algorithm for the split feasibility problem"
+    },
+    "L171": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Recovering Sparse Nonnegative Signals via Non-convex Fraction Function Penalty"
+    },
+    "L173": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse signal recovery via alternating projection method"
+    },
+    "L174": {
+      "member": "彭济根|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Stability and robustness of the l 2 / lq -minimization for block sparse recovery"
+    },
+    "L175": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Strong convergence theorems for the general split common fixed point problem in Hilbert spaces"
+    },
+    "L176": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Synchronization of fractional-order linear complex networks with directed coupling topology"
+    },
+    "L177": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "The matrix splitting based proximal fixed-point algorithms for quadratically constrained ℓ 1 minimization and Dantzig selector"
+    },
+    "L178": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "The Moreau envelope based efficient first-order methods for sparse recovery"
+    },
+    "L179": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "The split common fixed-point problem for demicontractive mappings and quasi-nonexpansive mappings"
+    },
+    "L180": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "What has been missed for predicting human attention in viewing driving clips?"
+    },
+    "L181": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "“Optimal” choice of the step length of the projection and contraction methods for solving the split feasibility problem"
+    },
+    "L182": {
+      "member": "胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Bio-inspired Collision Detecotr for Small Quadcopter"
+    },
+    "L184": {
+      "member": "彭济根|王鸿鑫|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Directionally Selective Small Target Motion Detecting Visual Neural Network in Cluttered Backgrounds"
+    },
+    "L186": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A modified primal-dual method with applications to some sparse recovery problems"
+    },
+    "L187": {
+      "member": "彭济根|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A new nonconvex approach to low-rank matrix completion with application to image inpainting"
+    },
+    "L188": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A New Nonconvex Strategy to Affine Matrix Rank Minimization Problem"
+    },
+    "L189": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A non-convex approach to low-rank and sparse matrix decomposition"
+    },
+    "L191": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Affine matrix rank minimization problem via non-convex fraction function penalty"
+    },
+    "L193": {
+      "member": "孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An analysis of a ring attractor model for cue integration"
+    },
+    "L194": {
+      "member": "彭济根|王鸿鑫|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An Improved LPTC Neural Model for Background Motion Direction Estimation"
+    },
+    "L195": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Colias IV: The Affordable Micro Robot Platform with Bio-inspired Vision"
+    },
+    "L196": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Complex Gaussian mixture based model error learning for inverse medium scattering problems with multi-frequencies"
+    },
+    "L197": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Convergence Analysis of an Inexact Three-Operator Splitting Algorithm"
+    },
+    "L198": {
+      "member": "彭济根|唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Efficient primal–dual fixed point algorithms with dynamic stepsize for composite convex optimization problems"
+    },
+    "L199": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exact recovery low-rank matrix via transformed affine matrix rank minimization"
+    },
+    "L200": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Exact recovery of sparse multiple measurement vectors by l2,p$l_{2,p}$-minimization"
+    },
+    "L201": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative methods for solving the split common fixed point problem of demicontractive mappings in Hilbert spaces"
+    },
+    "L202": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative thresholding algorithm based on non-convex method for modified l p -norm regularization minimization"
+    },
+    "L203": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Modified lp-norm regularization minimization for sparse signal recovery"
+    },
+    "L204": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Performance of a Visual Fixation Model in an Autonomous Micro Robot Inspired by Drosophila Physiology"
+    },
+    "L205": {
+      "member": "彭济根|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Shaping the collision selectivity in a looming sensitive neuron model with parallel ON and OFF pathways and spike frequency adaptation"
+    },
+    "L206": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse non‐negative signal reconstruction using fraction function penalty"
+    },
+    "L207": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse Portfolio Selection via Non-convex Fraction Function"
+    },
+    "L208": {
+      "member": "彭济根|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse recovery in probability via l q -minimization with Weibull random matrices for 0 < q ≤ 1"
+    },
+    "L211": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A class of high-order compact difference schemes for solving the Burgers’ equations"
+    },
+    "L212": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A New Sparse Recovery Method for the Inverse Acoustic Scattering Problem"
+    },
+    "L214": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A robust outlier control framework for classification designed with family of homotopy loss function"
+    },
+    "L215": {
+      "member": "彭济根|王鸿鑫|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Robust Visual System for Small Target Motion Detection Against Cluttered Moving Backgrounds"
+    },
+    "L216": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A theoretical result of sparse signal recovery via alternating projection method"
+    },
+    "L217": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Two-Step Inertial Primal-Dual Algorithm for Minimizing the Sum of Three Functions"
+    },
+    "L218": {
+      "member": "王鸿鑫|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Visual Neural Network for Robust Collision Perception in Vehicle Driving Scenarios"
+    },
+    "L219": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Adaptive Safe Semi-Supervised Extreme Machine Learning"
+    },
+    "L220": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An inertial three-operator splitting algorithm with applications to image inpainting"
+    },
+    "L221": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An LGMD based competitive collision avoidance strategy for UAV"
+    },
+    "L222": {
+      "member": "彭济根|王鸿鑫|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Angular Velocity Estimation of Image Motion Mimicking the Honeybee Tunnel Centring Behaviour"
+    },
+    "L223": {
+      "member": "彭济根|王鸿鑫|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "AVDM: Angular Velocity Decoding Model Accounting for Visually Guided Flight Behaviours of the Bee"
+    },
+    "L227": {
+      "member": "彭济根|王鸿鑫|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Constant Angular Velocity Regulation for Visually Guided Terrain Following"
+    },
+    "L228": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Convergence analysis of a variable metric forward–backward splitting algorithm with applications"
+    },
+    "L229": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Convergence of an explicit scheme for nonexpansive semigroups in Banach spaces"
+    },
+    "L230": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Event-Driven Continuous STDP Learning With Deep Structure for Visual Pattern Recognition"
+    },
+    "L231": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative Methods for Computing the Resolvent of Composed Operators in Hilbert Spaces"
+    },
+    "L232": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Iterative Methods for Computing the Resolvent of the Sum of a Maximal Monotone Operator and Composite Operator with Applications"
+    },
+    "L237": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Robust regression framework with asymmetrically analogous to correntropy-induced loss"
+    },
+    "L238": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Synthetic Neural Vision System Design for Motion Pattern Recognition in Dynamic Robot Scenes"
+    },
+    "L240": {
+      "member": "王鸿鑫|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Towards Computational Models and Applications of Insect Visual Systems for Motion Perception: A Review"
+    },
+    "L241": {
+      "member": "彭济根|王鸿鑫|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A bioinspired angular velocity decoding neural network model for visually guided flights"
+    },
+    "L243": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Adaptive iterative singular value thresholding algorithm to low-rank matrix recovery"
+    },
+    "L244": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Algorithms for finding a common element of the set of common fixed points for nonexpansive semigroups, variational inclusions and generalized equilibrium problems"
+    },
+    "L245": {
+      "member": "彭济根|贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An iterative viscosity approximation method for the split common fixed-point problem"
+    },
+    "L246": {
+      "member": "周长胜",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bayesian Transfer Learning for Object Detection in Optical Remote Sensing Images"
+    },
+    "L247": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bio-inspired artificial pheromone system for swarm robotics applications"
+    },
+    "L248": {
+      "member": "傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Complementary Visual Neuronal Systems Model for Collision Sensing"
+    },
+    "L249": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Convergence analysis of a relaxed inertial alternating minimization algorithm with applications"
+    },
+    "L250": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Convergence of a Gradient-Based Learning Algorithm With Penalty for Ridge Polynomial Neural Networks"
+    },
+    "L251": {
+      "member": "彭济根|胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Coping With Multiple Visual Motion Cues Under Extremely Constrained Computation Power of Micro Autonomous Robots"
+    },
+    "L252": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Correntropy-based metric for robust twin support vector machine"
+    },
+    "L254": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Design strategy of thresholding operator for low-rank matrix recovery problem"
+    },
+    "L255": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Dimension reduction based on small sample entropy learning for hand-writing image"
+    },
+    "L256": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "ENRICHME: Perception and Interaction of an Assistive Robot for the Elderly at Home"
+    },
+    "L257": {
+      "member": "孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Fabrication and Mechanical Analysis of Bioinspired Gliding-optimized Wing Prototypes for Micro Aerial Vehicles"
+    },
+    "L258": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Guarantees of Fast Band Restricted Thresholding Algorithm for Low-Rank Matrix Recovery Problem"
+    },
+    "L259": {
+      "member": "彭济根|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Improved Collision Perception Neuronal System Model With Adaptive Inhibition Mechanism and Evolutionary Learning"
+    },
+    "L261": {
+      "member": "孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Investigating Multiple Pheromones in Swarm Robots-A Case Study of Multi-Robot Deployment"
+    },
+    "L262": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Minimization of Fraction Function Penalty in Compressed Sensing"
+    },
+    "L263": {
+      "member": "傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Modelling Drosophila motion vision pathways for decoding the direction of translating objects against cluttered moving backgrounds"
+    },
+    "L265": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Primal-dual fixed point algorithm based on adapted metric method for solving convex minimization problem with application"
+    },
+    "L266": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Projection multi-birth support vector machinea for multi-classification"
+    },
+    "L268": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Robust twin extreme learning machines with correntropy-based metric"
+    },
+    "L269": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse Principal Component Analysis via Fractional Function Regularity"
+    },
+    "L270": {
+      "member": "孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Multiple Pheromone Communication System for Swarm Intelligence"
+    },
+    "L271": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A New Iterative Construction for Approximating Solutions of a Split Common Fixed Point Problem"
+    },
+    "L272": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Special Multigrid Strategy on Non-Uniform Grids for Solving 3D Convection–Diffusion Problems with Boundary/Interior Layers"
+    },
+    "L273": {
+      "member": "彭济根|王鸿鑫|胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Time-Delay Feedback Neural Network for Discriminating Small, Fast-Moving Targets in Complex Dynamic Environments"
+    },
+    "L277": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Capped L2, p-norm metric based robust least squares twin support vector machine for pattern classification"
+    },
+    "L278": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Discriminative semi-supervised non-negative matrix factorization for data clustering"
+    },
+    "L279": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "DVM-CAR: A large-scale automotive dataset for visual marketing research and applications"
+    },
+    "L280": {
+      "member": "彭济根|王鸿鑫|胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Enhancing LGMD’s Looming Selectivity for UAV With Spatial–Temporal Distributed Presynaptic Connections"
+    },
+    "L281": {
+      "member": "傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Generative design and fabrication of a locust-inspired gliding wing prototype for micro aerial robots"
+    },
+    "L282": {
+      "member": "周长胜",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Global Context-Augmented Objection Detection in VHR Optical Remote Sensing Images"
+    },
+    "L284": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Numerical solution of nonlinear advection diffusion reaction equation using high-order compact difference method"
+    },
+    "L286": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Primal-Dual Splitting Algorithms for Solving Structured Monotone Inclusion with Applications"
+    },
+    "L287": {
+      "member": "彭济根|孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Profiling Visual Dynamic Complexity Using a Bio-Robotic Approach"
+    },
+    "L288": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Robust metric learning based on subspace learning with l p − n o r m"
+    },
+    "L289": {
+      "member": "孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Robustness of Bio-Inspired Visual Systems for Collision Prediction in Critical Robot Traffic"
+    },
+    "L290": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Towards locust-inspired gliding wing prototypes for micro aerial vehicle applications"
+    },
+    "L291": {
+      "member": "彭济根|贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Weak and strong convergence theorems for the split common fixed point problem with demicontractive operators"
+    },
+    "L293": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A General Null Space Property for Sparse Principal Component Analysis"
+    },
+    "L294": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A high-order compact LOD difference method for solving the two-dimensional diffusion reaction equation with nonlinear source term"
+    },
+    "L295": {
+      "member": "傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Looming Spatial Localization Neural Network Inspired by MLG1 Neurons in the Crab Neohelice"
+    },
+    "L296": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A multi-birth metric learning framework based on binary constraints"
+    },
+    "L298": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A novel metric learning framework by exploiting global and local information"
+    },
+    "L299": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An accelerated forward-backward-half forward splitting algorithm for monotone inclusion with applications to image restoration"
+    },
+    "L300": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An inertial primal‐dual fixed point algorithm for composite optimization problems"
+    },
+    "L301": {
+      "member": "彭济根|王鸿鑫|胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Attention and Prediction-Guided Motion Detection for Low-Contrast Small Moving Targets"
+    },
+    "L303": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Douglas–Rachford Splitting Method with Linearization for the Split Feasibility Problem"
+    },
+    "L305": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Forward-partial inverse-half-forward splitting algorithm for solving monotone inclusions"
+    },
+    "L306": {
+      "member": "彭济根|傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Harmonizing motion and contrast vision for robust looming detection"
+    },
+    "L308": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Large margin projection-based multi-metric learning for classification"
+    },
+    "L309": {
+      "member": "彭济根|王鸿鑫|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Mathematical study of neural feedback roles in small target motion detection"
+    },
+    "L310": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Multi-metric learning by a pair of twin-metric learning framework"
+    },
+    "L311": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Multi-step inertial forward-backward-half forward algorithm for solving monotone inclusion"
+    },
+    "L314": {
+      "member": "张林",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Positivity-preserving high-order compact difference method for the Keller-Segel chemotaxis model"
+    },
+    "L315": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Preconditioned Three-Operator Splitting Algorithm with Applications to Image Restoration"
+    },
+    "L316": {
+      "member": "唐玉超|李海洋",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Relaxed Variable Metric Primal-Dual Fixed-Point Algorithm with Applications"
+    },
+    "L317": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse signal recovery via generalized gaussian function"
+    },
+    "L318": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Subspace Segmentation by Low Rank Representation via the Sparse-Prompting Quasi-Rank Function"
+    },
+    "L319": {
+      "member": "傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A BLG1 neural model implements the unique looming selectivity to diving target"
+    },
+    "L320": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A directionally selective collision-sensing visual neural network based on fractional-order differential operator"
+    },
+    "L323": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A high-order compact LOD method for solving the three-dimensional reaction–diffusion equation with nonlinear reaction term"
+    },
+    "L324": {
+      "member": "彭济根|傅沁冰|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A look into feedback neural computation upon collision selectivity"
+    },
+    "L327": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Simplified Convex Optimization Model for Image Restoration with Multiplicative Noise"
+    },
+    "L329": {
+      "member": "彭济根|孙学龙|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An insect-inspired model facilitating autonomous navigation by incorporating goal approaching and collision avoidance"
+    },
+    "L330": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An Opponent Colour LGMD Neural Network for Collision Detection at Night with Thermal Camera"
+    },
+    "L333": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Enhancing LGMD-based model for collision prediction via binocular structure"
+    },
+    "L334": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "First-order primal–dual algorithm for image restoration corrupted by mixed Poisson–Gaussian noise"
+    },
+    "L336": {
+      "member": "张林",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "High-accuracy positivity-preserving numerical method for Keller-Segel model"
+    },
+    "L337": {
+      "member": "张林",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "High-order finite difference approximation of the Keller-Segel model with additional self- and cross-diffusion terms and a logistic source"
+    },
+    "L338": {
+      "member": "彭济根|贺慧敏|李海洋",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Implicit viscosity iterative algorithm for nonexpansive mapping on Hadamard manifolds"
+    },
+    "L339": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Low-Rank and Total Variation Regularization with ℓ0 Data Fidelity Constraint for Image Deblurring under Impulse Noise"
+    },
+    "L341": {
+      "member": "彭济根|袁超|周长胜|王鸿鑫",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Multi-scale pseudo labeling for unsupervised deep edge detection"
+    },
+    "L342": {
+      "member": "彭济根|唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Proximal linearized alternating direction method of multipliers algorithm for nonconvex image restoration with impulse noise"
+    },
+    "L343": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Solving monotone inclusions involving the sum of three maximally monotone operators and a cocoercive operator with applications"
+    },
+    "L344": {
+      "member": "彭济根|孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Translating Virtual Prey-Predator Interaction to Real-World Robotic Environments: Enabling Multimodal Sensing and Evolutionary Dynamics"
+    },
+    "L345": {
+      "member": "彭济根|孙学龙|傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Bio-Inspired Probabilistic Neural Network Model for Noise-Resistant Collision Perception"
+    },
+    "L347": {
+      "member": "彭济根|傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A computationally efficient and robust looming perception model based on dynamic neural field"
+    },
+    "L348": {
+      "member": "傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Computationally Efficient Neuronal Model for Collision Detection with Contrast Polarity-Specific Feed-Forward Inhibition"
+    },
+    "L350": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Novel Fractional-Order Non-Convex TVα,p Model in Image Deblurring"
+    },
+    "L352": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Relaxed Inertial Method for Solving Monotone Inclusion Problems with Applications"
+    },
+    "L354": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "An Angular Acceleration Based Looming Detector for Moving UAVs"
+    },
+    "L360": {
+      "member": "胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Re-framing bio-plausible collision detection: identifying shared meta-properties through strategic prototyping"
+    },
+    "L363": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Semi-supervised sparse subspace clustering with manifold regularization"
+    },
+    "L364": {
+      "member": "彭济根|傅沁冰|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "SLoN: a spiking looming perception network exploiting neural encoding and processing in ON/OFF channels"
+    },
+    "L366": {
+      "member": "胡诚",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Study on Structural Design and Motion Characteristics of Magnetic Helical Soft Microrobots with Drug-Carrying Function"
+    },
+    "L368": {
+      "member": "彭济根|孙学龙|王鸿鑫|胡诚",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Unveiling the power of Haar frequency domain: Advancing small target motion detection in dim light"
+    },
+    "L369": {
+      "member": "彭济根|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A bio-inspired research paradigm of collision perception neurons enabling neuro-robotic integration: the LGMD case"
+    },
+    "L370": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Bregman Projection Algorithm Combining Korpelevich’s Extragradient Method With Tseng’s Extragradient Method for Solving Variational Inequality Problems"
+    },
+    "L374": {
+      "member": "彭济根|孙学龙",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A Vector-Based Computational Model of Multimodal Insect Learning Walks"
+    },
+    "L376": {
+      "member": "彭济根|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Dynamic Neural Field Modeling of Visual Contrast for Perceiving Incoherent Looming"
+    },
+    "L377": {
+      "member": "张林",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "High-order explicit numerical methods for the one- and two-dimensional haptotaxis problems of tumor invasion"
+    },
+    "L378": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Hölder property of the resolvent of a monotone operator in Banach spaces"
+    },
+    "L379": {
+      "member": "彭济根|孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "I2Bot: an open-source tool for multi-modal and embodied simulation of insect navigation"
+    },
+    "L382": {
+      "member": "周长胜",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Mask Approximation Net: A Novel Diffusion Model Approach for Remote Sensing Change Captioning"
+    },
+    "L383": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "On $α$-monotone operators and their resolvent in Banach spaces"
+    },
+    "L385": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Systematic Evaluation of Memory Retrieval in a Neuromorphic Model of the Hippocampus"
+    },
+    "L389": {
+      "member": "彭济根|唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "A primal-dual splitting algorithm for monotone inclusions with applications"
+    },
+    "L390": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Accelerated Douglas-Rachford splitting algorithm using neural network"
+    },
+    "L391": {
+      "member": "王鸿鑫|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "B-DIMO: A Biologically Inspired Neural Network for Dim Motion Cues Enhancement and Detection"
+    },
+    "L393": {
+      "member": "王鸿鑫",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bio-Inspired Motion-Contour-Guided Visual System for Contrast-Independent Looming Perception"
+    },
+    "L394": {
+      "member": "彭济根|孙学龙",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Continuous attractor dynamics in spatial navigation: from population geometry to flexible computation"
+    },
+    "L395": {
+      "member": "傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Emergence of robust looming selectivity via coordinated inhibitory neural computations"
+    },
+    "L403": {
+      "member": "彭济根|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "vSTMD: Visual Motion Detection for Extremely Tiny Target at Various Velocities"
+    },
+    "L144": {
+      "member": "胡诚|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Bio-Inspired Embedded Vision System for Autonomous Micro-Robots: The LGMD Case"
+    },
+    "L209": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "Sparse signals recovered by non-convex penalty in quasi-linear systems"
+    },
+    "L224": {
+      "member": "孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "fulltext",
+      "hasPdf": true,
+      "hasMarkdown": true,
+      "sourceTitle": "ColCOS Φ: A Multiple Pheromone Communication System for Swarm Robotics and Social Insects Research"
+    },
+    "L001": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Flexible rotor beam element for the manipulators with joint and link flexibility"
+    },
+    "L002": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Redundant robot manipulators with joint and link flexibility—I. Dynamic motion planning for minimum end effector deformation"
+    },
+    "L003": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Redundant robot manipulators with joint and link flexibility—II. Residual vibration decreasing"
+    },
+    "L004": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Weak-vibration configurations for flexible robot manipulators with kinematic redundancy"
+    },
+    "L006": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Maximum-dynamic-payload trajectory for flexible robot manipulators with kinematic redundancy"
+    },
+    "L008": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A new approach to stability of neural networks with time-varying delays"
+    },
+    "L011": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A comparative study of two modeling approaches in neural networks"
+    },
+    "L018": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Manipulating deformable linear objects: Sensor-based skills of adjustment motions for vibration reduction"
+    },
+    "L020": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A novel neural network for associative memory via dynamical systems"
+    },
+    "L027": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Neural Network Control of Flexible-joint Robot Manipulators"
+    },
+    "L032": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Harmless Feedback Control for Permanence and Global Asymptotic Stability in Nonlinear Delay Population Equation"
+    },
+    "L039": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "An explicit method for finding common solutions of variational inequalities and systems of equilibrium problems and fixed points of an infinite family of nonexpansive mappings"
+    },
+    "L045": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Vision-based reinforcement learning using approximate policy iteration"
+    },
+    "L047": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "bibliographic-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Exponential Stability of a Class of Neural Networks with Discrete Time-varying and Distributed Delays"
+    },
+    "L066": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Strong Convergence Theorems of the Ishikawa Process with Errors for Strictly Pseudocontractive Mapping of Browder-Petryshyn Type in Banach Spaces"
+    },
+    "L071": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Approximation of Common Fixed Points for a Finite Family of Uniformly Quasi-Lipschitzian Mappings in Banach Spaces"
+    },
+    "L081": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Strong Convergence Theorems for Strictly Demi-pseudocontractive Mapping of Browder-Petryshyn Type in Banach Spaces"
+    },
+    "L088": {
+      "member": "贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Approximating Solution Of ∈ T(x) for an H-Monotone Operator in Hilbert Spaces"
+    },
+    "L089": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Approximation to minimum-norm common fixed point of a semigroup of nonexpansive operators"
+    },
+    "L096": {
+      "member": "唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Iterative algorithms for finding minimum‐norm fixed point of nonexpansive mappings and applications"
+    },
+    "L102": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Automatic blush detection in 'concealed information' test using visual stimuli"
+    },
+    "L161": {
+      "member": "胡诚",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Bio-inspired Visual Motion Sensing Systems for Mobile Robots"
+    },
+    "L165": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "open-access-fulltext",
+      "hasPdf": true,
+      "hasMarkdown": false,
+      "sourceTitle": "Generalized singular value thresholding operator to affine matrix rank minimization problem"
+    },
+    "L170": {
+      "member": "彭济根",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Pinning synchronization of fractional-order complex networks by a single controller"
+    },
+    "L185": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A hybrid visual-model based robot control strategy for micro ground robots"
+    },
+    "L192": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "open-access-fulltext",
+      "hasPdf": true,
+      "hasMarkdown": false,
+      "sourceTitle": "An adaptive augmented regularization method and its applications"
+    },
+    "L210": {
+      "member": "胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Towards Computational Models of Insect Motion Detectors for Robot Vision"
+    },
+    "L213": {
+      "member": "彭济根|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A Robust Collision Perception Visual Neural Network With Specific Selectivity to Darker Objects"
+    },
+    "L233": {
+      "member": "孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Modelling the insect navigation toolkit : how the mushroom bodies and central complex coordinate guidance strategies"
+    },
+    "L235": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "open-access-fulltext",
+      "hasPdf": true,
+      "hasMarkdown": false,
+      "sourceTitle": "Nonconvex fraction function recovery sparse signal by convex optimization algorithm"
+    },
+    "L236": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Primal-dual algorithm to solve the constrained second-order total generalized variational model for image denoising"
+    },
+    "L242": {
+      "member": "孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A decentralised neural model explaining optimal integration of navigational strategies in insects"
+    },
+    "L253": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Deep Spiking Neural Network for Video-Based Disguise Face Recognition Based on Dynamic Facial Movements"
+    },
+    "L260": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Improving Recall in an Associative Neural Network Model of the Hippocampus"
+    },
+    "L264": {
+      "member": "周长胜",
+      "relevance": "直接相关",
+      "evidenceMode": "open-access-fulltext",
+      "hasPdf": true,
+      "hasMarkdown": false,
+      "sourceTitle": "PercepPan: Towards Unsupervised Pan-Sharpening Based on Perceptual Loss"
+    },
+    "L267": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Recall Performance Improvement in a Bio-Inspired Model of the Mammalian Hippocampus"
+    },
+    "L274": {
+      "member": "孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A Versatile Vision-Pheromone-Communication Platform for Swarm Robotics"
+    },
+    "L275": {
+      "member": "彭济根",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A Weighting Method for Feature Dimension by Semisupervised Learning With Entropy"
+    },
+    "L276": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Aerodynamic Analysis and Optimization of Gliding Locust Wing Using Nash Genetic Algorithm"
+    },
+    "L283": {
+      "member": "孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "How the insect central complex could coordinate multimodal navigation"
+    },
+    "L285": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Preconditioned Douglas-Rachford type primal-dual method for solving composite monotone inclusion problems with applications"
+    },
+    "L292": {
+      "member": "彭济根|唐玉超|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A fast inertial primal–dual algorithm to composite optimization models with application to image restoration problems"
+    },
+    "L297": {
+      "member": "李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A novel joint sparse regularization model to structural damage identification by the generalized fused lasso penalty"
+    },
+    "L302": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "CNN Architectures for Road Surface Wetness Classification from Acoustic Signals"
+    },
+    "L304": {
+      "member": "彭济根|孙学龙|胡诚|傅沁冰|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Efficient Bio-Robotic Estimation of Visual Dynamic Complexity"
+    },
+    "L307": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "High-order compact finite difference schemes for solving the regularized long-wave equation"
+    },
+    "L312": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Numerical solution of the two-dimensional regularized long-wave equation with a conservative linearized high order finite difference scheme"
+    },
+    "L313": {
+      "member": "岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "O-LGMD: An Opponent Colour LGMD-Based Model for Collision Detection with Thermal Images at Night"
+    },
+    "L321": {
+      "member": "彭济根|王鸿鑫|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A fractional-order visual neural model for small target motion detection"
+    },
+    "L322": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A fractional-order visual neural network for collision sensing in noisy and dynamic scenes"
+    },
+    "L325": {
+      "member": "彭济根|贺慧敏",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A Novel Halpern-type Algorithm for a Monotone Inclusion Problem and a Fixed Points Problem on Hadamard Manifolds"
+    },
+    "L326": {
+      "member": "彭济根|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A Robust Visual System for Looming Cue Detection Against Translating Motion"
+    },
+    "L328": {
+      "member": "袁超",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "An efficient multi-metric learning method by partitioning the metric space"
+    },
+    "L331": {
+      "member": "彭济根|王鸿鑫|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Bio-Inspired Small Target Motion Detection With Spatio-Temporal Feedback in Natural Scenes"
+    },
+    "L332": {
+      "member": "彭济根|孙学龙|傅沁冰|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Boosting Collision Perception Against Noisy Signals with a Probabilistic Neural Network"
+    },
+    "L335": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "High accuracy compact difference and multigrid methods for two-dimensional time-dependent nonlinear advection-diffusion-reaction problems"
+    },
+    "L340": {
+      "member": "傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Motion perception based on ON/OFF channels: A survey"
+    },
+    "L346": {
+      "member": "彭济根|傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A bio-inspired visual collision detection network integrated with dynamic temporal variance feedback regulated by scalable functional countering jitter streaming"
+    },
+    "L349": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A novel adaptive non-convex TV $ ^{p,q} $ model in image restoration"
+    },
+    "L351": {
+      "member": "彭济根|唐玉超|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A novel shrinkage operator for tensor completion with low-tubal-rank approximation"
+    },
+    "L353": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A stochastic primal–dual algorithm for composite optimization with a linear operator"
+    },
+    "L355": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Convergence Analysis of Regularized Elman Neural Networks Under Relaxed Conditions"
+    },
+    "L356": {
+      "member": "彭济根|傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Feedback neural computation in collision perception: Towards diverse selectivity"
+    },
+    "L357": {
+      "member": "张林|唐玉超|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "High-Accuracy Positivity-Preserving Finite Difference Approximations of the Chemotaxis Model for Tumor Invasion"
+    },
+    "L358": {
+      "member": "彭济根|袁超|周长胜|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Mixture correntropy-based robust distance metric learning for classification"
+    },
+    "L359": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Proximal ADMM Approach for Image Restoration with Mixed Poisson-Gaussian Noise"
+    },
+    "L361": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Rigid propagation of visual motion in the insect’s neural system"
+    },
+    "L362": {
+      "member": "彭济根|袁超|周长胜|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Robust least squares twin bounded support vector machine with a generalized correntropy-induced metric"
+    },
+    "L365": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Smooth hard shrinkage operator for tensor completion based on self-adaptive transforms"
+    },
+    "L371": {
+      "member": "傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A neuromorphic binocular framework fusing directional and depth motion cues towards precise collision prediction"
+    },
+    "L372": {
+      "member": "彭济根|唐玉超",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A new splitting algorithm for monotone inclusion problems involving three maximally monotone operators and a cocoercive operator"
+    },
+    "L373": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "A novel Retinex model for low-light image enhancement based on non-local and plug-and-play"
+    },
+    "L375": {
+      "member": "胡诚",
+      "relevance": "方法支撑",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Application of Semantic Information Module in LiDAR-Based Simultaneous-Localization-and- Mapping Algorithm"
+    },
+    "L380": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Improving collision perception via estimation of deviation from the looming course"
+    },
+    "L381": {
+      "member": "彭济根|袁超|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Joint noise detection and L 2 , p -norm metric in least squares twin SVM for robust multiclass classification"
+    },
+    "L384": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Solving sparse multi-objective optimization problems via dynamic adaptive grouping and reward-penalty sparse strategies"
+    },
+    "L386": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Tensor band restricted thresholding algorithms for affine tensor rank minimization"
+    },
+    "L387": {
+      "member": "唐玉超",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "The multi-parameter inertial subgradient extragradient method for variational inequalities with applications to image restoration problems"
+    },
+    "L388": {
+      "member": "彭济根|袁超|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Visual attention-guided fractional-order system for collision perception in complex dynamic scenes"
+    },
+    "L392": {
+      "member": "彭济根|袁超|周长胜|王鸿鑫|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Bio-inspired dual-stream spatio-temporal fusion network for small defect detection on complex textures"
+    },
+    "L396": {
+      "member": "胡诚",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "EMSH-DETR: an efficient multi-scale and hybrid DETR for floating garbage detection"
+    },
+    "L397": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Graph Regularization for High Order Neural Networks: Boundedness, Convergence, and Enhanced Performance With Entropy Error Function [Research Frontier]"
+    },
+    "L398": {
+      "member": "胡诚",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "HDP-YOLO: a semantics-guided feature-aware model for floating garbage on diverse water surfaces"
+    },
+    "L399": {
+      "member": "彭济根|孙学龙|岳士岗",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Mechanistic Integration of Distal and Proximal Cues in the Rodent Entorhinal–Hippocampal Circuit: Insights From a Biorobotics Model"
+    },
+    "L400": {
+      "member": "彭济根|李海洋",
+      "relevance": "直接相关",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Robust collision prediction neural network based on η-form perceptron against visual variability"
+    },
+    "L401": {
+      "member": "傅沁冰",
+      "relevance": "直接相关",
+      "evidenceMode": "abstract",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Stochastic and evolutionary looming detection under visual noise"
+    },
+    "L402": {
+      "member": "张林",
+      "relevance": "方法支撑",
+      "evidenceMode": "doi-metadata",
+      "hasPdf": false,
+      "hasMarkdown": false,
+      "sourceTitle": "Symmetric direct discontinuous Galerkin method for the biharmonic equation with non-homogeneous boundary condition"
+    }
+  }
+}

@@ -25,7 +25,7 @@
     "description": "广州大学机器生命与智能研究中心成员研究方向、文献分布与中心内合作关系图谱。",
     "accent": "#2E7D66",
     "dataDir": "data/life-science",
-    "features": { "insights": false, "laneRelations": true },
+    "features": { "insights": true, "laneRelations": true, "sourceCoverage": true, "sourceAbstracts": true, "typedRelations": true },
     "stages": [
       { "label": "早期积累", "start": 1997, "end": 2009 },
       { "label": "方向成形", "start": 2010, "end": 2015 },

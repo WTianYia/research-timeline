@@ -35,6 +35,58 @@ export function parseCSV(text) {
   return rows.map((columns) => Object.fromEntries(headers.map((header, index) => [header, (columns[index] || "").trim()])));
 }
 
+export function createLoadGeneration() {
+  let current = 0;
+  return {
+    begin() {
+      current += 1;
+      return current;
+    },
+    isCurrent(generation) {
+      return generation === current;
+    },
+  };
+}
+
+export function splitVisibleItems(items, limit = 20) {
+  const safeItems = Array.isArray(items) ? items : [];
+  const safeLimit = Math.max(0, Math.floor(Number(limit) || 0));
+  return {
+    visible: safeItems.slice(0, safeLimit),
+    remaining: safeItems.slice(safeLimit),
+  };
+}
+
+export function boundChatHistory(messages, maxMessages = 8, maxChars = 4000) {
+  const safeMaxMessages = Math.max(0, Math.floor(Number(maxMessages) || 0));
+  const safeMaxChars = Math.max(1, Math.floor(Number(maxChars) || 1));
+  return (Array.isArray(messages) ? messages : [])
+    .filter((item) => item && (item.role === "user" || item.role === "assistant"))
+    .map((item) => ({ role: item.role, content: String(item.content || "").trim() }))
+    .filter((item) => item.content)
+    .slice(-safeMaxMessages)
+    .map((item) => ({
+      ...item,
+      content: item.content.length > safeMaxChars
+        ? `${item.content.slice(0, safeMaxChars - 1)}…`
+        : item.content,
+    }));
+}
+
+export function shouldRenderChatCompletion({
+  selectedPaperId,
+  requestedPaperId,
+  activeGeneration,
+  requestGeneration,
+  detailOpen,
+}) {
+  return Boolean(
+    detailOpen
+    && selectedPaperId === requestedPaperId
+    && activeGeneration === requestGeneration,
+  );
+}
+
 export function normalizePaper(paper) {
   return {
     ...paper,
@@ -67,6 +119,29 @@ export function annotateSameYearGroups(papers) {
     }));
   });
   return annotations;
+}
+
+export function layoutYearGroupOffsets(size, maxOffset, horizontalStep = 0.28, maximumRows = 5) {
+  const itemCount = Math.max(0, Math.floor(Number(size) || 0));
+  if (!itemCount) return [];
+
+  const rowLimit = Math.max(1, Math.floor(Number(maximumRows) || 1));
+  const rowsPerColumn = Math.min(rowLimit, itemCount);
+  const columnCount = Math.ceil(itemCount / rowsPerColumn);
+  const boundedMaxOffset = Math.max(0, Number(maxOffset) || 0);
+
+  return Array.from({ length: itemCount }, (_, index) => {
+    const column = Math.floor(index / rowsPerColumn);
+    const row = index % rowsPerColumn;
+    const columnSize = Math.min(rowsPerColumn, itemCount - column * rowsPerColumn);
+    const verticalStep = columnSize > 1
+      ? Math.min(14, (boundedMaxOffset * 2) / (columnSize - 1))
+      : 0;
+    return {
+      yearOffset: (column - (columnCount - 1) / 2) * horizontalStep,
+      yOffset: (row - (columnSize - 1) / 2) * verticalStep,
+    };
+  });
 }
 
 export function filterPapers(papers, filters) {
@@ -143,12 +218,13 @@ export function fitLaneScaleToHeight(directions, papers, availableHeight, chrome
   const baseTotal = [...baseHeights.values()].reduce((sum, height) => sum + height, 0);
   if (!baseTotal) return 1;
 
-  let scale = Math.max(0.65, Math.min(1, (availableHeight - chromeHeight) / baseTotal));
-  while (scale > 0.65) {
+  const minimumScale = 0.5;
+  let scale = Math.max(minimumScale, Math.min(1, (availableHeight - chromeHeight) / baseTotal));
+  while (scale > minimumScale) {
     const fittedTotal = chromeHeight + [...computeLaneHeights(directions, papers, scale).values()]
       .reduce((sum, height) => sum + height, 0);
     if (fittedTotal <= availableHeight) break;
-    scale = Math.max(0.65, scale - 0.001);
+    scale = Math.max(minimumScale, scale - 0.001);
   }
   return Number(scale.toFixed(3));
 }
@@ -167,7 +243,7 @@ export function zoomViewport2D(viewport, factor, anchorRatio = 0.5) {
   const span = viewport.viewEnd - viewport.viewStart;
   const nextSpan = Math.max(3, Math.min(34, span * factor));
   const anchor = viewport.viewStart + span * anchorRatio;
-  const verticalScale = Math.max(0.65, Math.min(1.8, viewport.verticalScale / factor));
+  const verticalScale = Math.max(0.5, Math.min(1.8, viewport.verticalScale / factor));
   const viewStart = anchor - nextSpan * anchorRatio;
   return { viewStart, viewEnd: viewStart + nextSpan, verticalScale };
 }
@@ -193,6 +269,23 @@ export function togglePaperSelection(currentId, clickedId) {
 export function paperNodeHitRadius(visualRadius, minimumRadius = 14, padding = 6) {
   if (![visualRadius, minimumRadius, padding].every(Number.isFinite)) return 14;
   return Math.max(minimumRadius, visualRadius + padding);
+}
+
+export function nearestPaperNodeId(nodes, pointerX, pointerY) {
+  if (!Array.isArray(nodes) || !nodes.length || !Number.isFinite(pointerX) || !Number.isFinite(pointerY)) return null;
+  let closestId = null;
+  let closestDistance = Number.POSITIVE_INFINITY;
+  for (const node of nodes) {
+    const x = Number(node?.x);
+    const y = Number(node?.y);
+    if (!node?.id || !Number.isFinite(x) || !Number.isFinite(y)) continue;
+    const distance = (x - pointerX) ** 2 + (y - pointerY) ** 2;
+    if (distance < closestDistance) {
+      closestDistance = distance;
+      closestId = node.id;
+    }
+  }
+  return closestId;
 }
 
 export function exceedsDragThreshold(startX, startY, currentX, currentY, threshold = 5) {

@@ -22,6 +22,65 @@ import {
   zoomViewport2D,
 } from "../js/timeline-core.js";
 
+test("load generations reject stale profile responses", async () => {
+  const core = await import("../js/timeline-core.js");
+  assert.equal(typeof core.createLoadGeneration, "function");
+  const generations = core.createLoadGeneration();
+  const slowLoad = generations.begin();
+  const latestLoad = generations.begin();
+
+  assert.equal(generations.isCurrent(slowLoad), false);
+  assert.equal(generations.isCurrent(latestLoad), true);
+});
+
+test("citation previews preserve every item behind an explicit remainder", async () => {
+  const core = await import("../js/timeline-core.js");
+  assert.equal(typeof core.splitVisibleItems, "function");
+  const items = Array.from({ length: 23 }, (_, index) => `P${index + 1}`);
+
+  const result = core.splitVisibleItems(items, 20);
+
+  assert.deepEqual(result.visible, items.slice(0, 20));
+  assert.deepEqual(result.remaining, items.slice(20));
+});
+
+test("chat history keeps only recent bounded user and assistant messages", async () => {
+  const core = await import("../js/timeline-core.js");
+  assert.equal(typeof core.boundChatHistory, "function");
+  const messages = [
+    { role: "system", content: "不可发送" },
+    ...Array.from({ length: 9 }, (_, index) => ({
+      role: index % 2 ? "assistant" : "user",
+      content: index === 8 ? "长".repeat(5001) : `消息 ${index}`,
+    })),
+  ];
+
+  const result = core.boundChatHistory(messages);
+
+  assert.equal(result.length, 8);
+  assert.equal(result[0].content, "消息 1");
+  assert.equal(result.at(-1).content.length, 4000);
+  assert.equal(result.at(-1).content.endsWith("…"), true);
+  assert.equal(result.some((item) => item.role === "system"), false);
+});
+
+test("chat completions render only for the current request and open selected paper", async () => {
+  const core = await import("../js/timeline-core.js");
+  assert.equal(typeof core.shouldRenderChatCompletion, "function");
+  const current = {
+    selectedPaperId: "L010",
+    requestedPaperId: "L010",
+    activeGeneration: 3,
+    requestGeneration: 3,
+    detailOpen: true,
+  };
+
+  assert.equal(core.shouldRenderChatCompletion(current), true);
+  assert.equal(core.shouldRenderChatCompletion({ ...current, selectedPaperId: "L011" }), false);
+  assert.equal(core.shouldRenderChatCompletion({ ...current, detailOpen: false }), false);
+  assert.equal(core.shouldRenderChatCompletion({ ...current, activeGeneration: 4 }), false);
+});
+
 test("getPaperTitle switches between English and Chinese with a safe fallback", () => {
   const paper = { title: "A splitting method", titleZh: "一种分裂方法" };
   assert.equal(getPaperTitle(paper, "en"), "A splitting method");
@@ -224,6 +283,16 @@ test("real dataset retains all papers and expected metadata", async () => {
   assert.equal(summary.directionCounts.get("imaging"), 15);
 });
 
+test("optimization profile DOI fields contain only DOI identifiers", async () => {
+  const csv = await readFile(new URL("../data/papers.csv", import.meta.url), "utf8");
+  const papers = parseCSV(csv);
+  const invalid = papers
+    .filter((paper) => paper.doi && !/^10\.\d{4,9}\//iu.test(paper.doi))
+    .map((paper) => ({ id: paper.id, doi: paper.doi }));
+
+  assert.deepEqual(invalid, []);
+});
+
 test("real dataset has valid taxonomy and chronologically sound relations", async () => {
   const csv = await readFile(new URL("../data/papers.csv", import.meta.url), "utf8");
   const directions = JSON.parse(await readFile(new URL("../data/directions.json", import.meta.url), "utf8"));
@@ -310,6 +379,34 @@ test("fitLaneScaleToHeight fits all six lanes into the available canvas height",
   assert.ok(totalHeight <= availableHeight);
 });
 
+test("fitLaneScaleToHeight fits the current life-science corpus at the production canvas height", async () => {
+  const csv = await readFile(new URL("../data/life-science/papers.csv", import.meta.url), "utf8");
+  const papers = parseCSV(csv).map(normalizePaper);
+  const directions = [...new Set(papers.map((paper) => paper.direction))].map((id) => ({ id }));
+  const availableHeight = 548;
+  const scale = fitLaneScaleToHeight(directions, papers, availableHeight);
+  const totalHeight = 38 + [...computeLaneHeights(directions, papers, scale).values()]
+    .reduce((sum, height) => sum + height, 0);
+
+  assert.equal(directions.length, 6);
+  assert.equal(papers.length, 385);
+  assert.ok(scale >= 0.5 && scale <= 1);
+  assert.ok(totalHeight <= availableHeight, `${totalHeight}px must fit inside ${availableHeight}px`);
+});
+
+test("layoutYearGroupOffsets gives all fifteen same-year papers unique bounded coordinates", async () => {
+  const core = await import("../js/timeline-core.js");
+  assert.equal(typeof core.layoutYearGroupOffsets, "function");
+
+  const offsets = core.layoutYearGroupOffsets(15, 28);
+  const coordinateKeys = offsets.map(({ yearOffset, yOffset }) => `${yearOffset.toFixed(4)}:${yOffset.toFixed(4)}`);
+
+  assert.equal(offsets.length, 15);
+  assert.equal(new Set(coordinateKeys).size, 15);
+  assert.ok(offsets.every(({ yOffset }) => Math.abs(yOffset) <= 28));
+  assert.equal(new Set(offsets.map(({ yearOffset }) => yearOffset)).size, 3);
+});
+
 test("zoomViewport2D zooms the year span and vertical scale together", () => {
   const zoomed = zoomViewport2D({ viewStart: 2005, viewEnd: 2027, verticalScale: 1 }, 0.8, 0.5);
   assert.equal(Number((zoomed.viewEnd - zoomed.viewStart).toFixed(1)), 17.6);
@@ -325,6 +422,20 @@ test("togglePaperSelection closes when the same paper is selected again", () => 
 test("paperNodeHitRadius gives every paper a stable click target", () => {
   assert.equal(paperNodeHitRadius(5.1), 14);
   assert.equal(paperNodeHitRadius(9.5), 15.5);
+});
+
+test("nearestPaperNodeId resolves overlapping hit targets by the visible node center", async () => {
+  const core = await import("../js/timeline-core.js");
+  assert.equal(typeof core.nearestPaperNodeId, "function");
+  const nodes = [
+    { id: "L123", x: 120, y: 80 },
+    { id: "L129", x: 126, y: 84 },
+    { id: "L213", x: 132, y: 88 },
+  ];
+
+  assert.equal(core.nearestPaperNodeId(nodes, 121, 80), "L123");
+  assert.equal(core.nearestPaperNodeId(nodes, 127, 84), "L129");
+  assert.equal(core.nearestPaperNodeId([], 127, 84), null);
 });
 
 test("exceedsDragThreshold ignores pointer jitter until movement reaches five pixels", () => {

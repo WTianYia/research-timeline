@@ -2,6 +2,8 @@
 
 一个无前端框架的交互式学术时间轴。页面从 `data/papers.csv` 读取论文数据，以研究方向为泳道，展示论文节点、方法继承关系和自动生成的阶段总结。
 
+完整部署、服务器初始化、Cloudflare/R2 配置、DNS 切换、验证与回滚流程见 [`DEPLOYMENT.md`](DEPLOYMENT.md)。
+
 ## 本地运行
 
 在项目目录执行：
@@ -16,9 +18,9 @@ python -m http.server 8765
 
 `papers.csv` 包含：`id, year, title, journal, authors, keywords, summary, direction, type, importance, representative, parent_id, doi`。
 
-`data/paper-insights.json` 保存 Grok 4.5 对全部 86 篇文献生成的结构化精读与创新性判断，`data/paper-insights/` 保存逐篇检查点。脚本优先使用 MinerU 全文，无全文时自动退回摘要并降低置信度上限。
+优化算法子图的 `data/paper-insights.json` 保存 Grok 4.5 对 86 篇文献生成的结构化精读与创新性判断；重新生成命令为 `node scripts/generate-grok-insights.mjs`。
 
-重新生成：`node scripts/generate-grok-insights.mjs`
+生命科学与智能子图包含 385 篇规范论文，其 Gemini 3.1 Pro / Antigravity 洞察位于 `data/life-science/paper-insights.json`。流水线优先使用已核验全文，无全文或全文被完整性审计排除时自动降级为摘要或元数据证据。从规范语料、私有全文索引和元数据开始的完整命令顺序、失败续跑与发布审计见 [DEPLOYMENT.md 第 5.1 节](DEPLOYMENT.md#51-生命科学语料从零重建)，不能只单独运行组装脚本后发布。
 
 - `direction` 必须对应 `data/directions.json` 中的方向 ID。
 - `type` 支持 `theory`、`extension`、`algorithm`、`application`。
@@ -41,6 +43,8 @@ python -m http.server 8765
 - 横向移动年份视图时，论文节点与相关关系线会在绘图区边缘同步渐隐，完全离开后同时隐藏。
 - 浮动画布工具支持放大、缩小、适配、关系线开关和全屏，底部密度导航可快速定位年份。
 - 可将当前筛选和视图导出为 SVG 或 PNG。
+
+论文对话 API 只接受 `application/json`，默认限制 64 KiB 请求体、2000 字符当前问题、最近 8 条历史消息以及单条 4000 字符；上游回复也会截到可安全复用的 4000 字符。接口设置 20 秒 GLM 上游超时与每客户端每分钟 30 次的实例内轻量限流。腾讯云入口还必须启用 Nginx 全局限流，纯 Cloudflare 入口必须启用 WAF Rate Limiting Rule；阈值、可信反向代理和返回码见 `DEPLOYMENT.md` 第 7.5、8.2 节。
 
 ## 数据口径
 

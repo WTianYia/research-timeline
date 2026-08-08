@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-08T14:20:54.193Z",
+  "originalRecordCount": 403,
+  "inputPapersBeforeThisRun": 385,
+  "canonicalPapers": 385,
+  "removedFromOriginal": 18,
+  "mergedDuplicateVersions": 11,
+  "excludedNonResearchCount": 5,
+  "excludedOutOfScopeCount": 2,
+  "reclassified": 52,
+  "directionCounts": {
+    "bio-robotics": 134,
+    "math-optimization": 123,
+    "vision-imaging": 35,
+    "sparse-inverse": 45,
+    "ml-statistics": 27,
+    "life-neuro": 21
+  },
+  "canonicalMerges": {
+    "L137": "L144",
+    "L151": "L191",
+    "L159": "L165",
+    "L168": "L209",
+    "L172": "L171",
+    "L183": "L192",
+    "L190": "L189",
+    "L225": "L224",
+    "L226": "L224",
+    "L234": "L235",
+    "L239": "L273"
+  },
+  "excludedNonResearch": {
+    "L063": "特刊社论，不是独立研究论文。",
+    "L072": "整本会议论文集，不是单篇研究论文。",
+    "L076": "书评/书讯，不是独立研究论文。",
+    "L095": "特刊社论，不是独立研究论文。",
+    "L367": "Frontiers Research Topic 社论，不是独立研究论文。"
+  },
+  "excludedOutOfScope": {
+    "L033": "记录题名与所附全文不一致；全文实际为 Liao、Li、Wong 的 2004 年论文，未找到题名所称论文或研究中心成员证据。",
+    "L094": "同名作者污染：全文中的 J. Peng 隶属 Lyon、IFSTTAR、PSA 与 ULB，无研究中心成员归属证据。"
+  }
+}

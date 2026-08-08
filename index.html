@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400,0,0&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20260801-lanes">
+  <link rel="stylesheet" href="css/style.css?v=20260808-abstracts">
 </head>
 <body>
   <div class="app" id="app">
@@ -141,7 +141,7 @@
           </div>
           <div class="density-navigator">
             <span id="density-min">2006</span>
-            <div id="density-strip" class="density-strip" aria-label="论文年份密度"></div>
+            <div id="density-strip" class="density-strip" role="slider" tabindex="0" aria-label="论文年份视图中心" aria-valuemin="2006" aria-valuemax="2026" aria-valuenow="2026"></div>
             <span id="density-max">2026</span>
             <div id="viewport-window" aria-hidden="true"></div>
           </div>
@@ -150,7 +150,7 @@
         <section class="lane-relations-shell" id="lane-relations" hidden aria-labelledby="lane-relations-title">
           <div class="summary-heading">
             <div><span>CROSS-LANE MAP</span><h2 id="lane-relations-title">泳道关联图谱</h2></div>
-            <p>连线粗细＝跨泳道合著数 · 箭头＝方法供给方向</p>
+            <p>连线粗细＝跨泳道引用次数 · 箭头＝方法供给方向</p>
           </div>
           <div class="lane-relations-body">
             <svg id="lane-relations-svg" role="img" aria-label="研究方向之间的关联图"></svg>
@@ -180,7 +180,7 @@
             </a>
             -->
           </p>
-          <p class="footer-note">优化算法研究图谱 · 数据仅用于学术检索与个人学习</p>
+          <p class="footer-note" id="footer-note">优化算法研究图谱 · 数据仅用于学术检索与个人学习</p>
         </footer>
       </main>
 
@@ -196,6 +196,6 @@
     </div>
     <div class="scrim" id="scrim" hidden></div>
   </div>
-  <script type="module" src="js/timeline.js?v=20260801-cite"></script>
+  <script type="module" src="js/timeline.js?v=20260808-gemini31-r2"></script>
 </body>
 </html>

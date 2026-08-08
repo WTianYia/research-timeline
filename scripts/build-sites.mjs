@@ -1,5 +1,5 @@
 import { cp, mkdir, rm } from "node:fs/promises";
-import { resolve } from "node:path";
+import { dirname, resolve } from "node:path";
 
 const root = process.cwd();
 const dist = resolve(root, "dist");
@@ -18,10 +18,53 @@ for (const file of ["2a6cad9c334da345c9b65dfe3a050556.txt"]) {
   await cp(resolve(root, file), resolve(client, file));
 }
 
-for (const directory of ["css", "js", "data"]) {
-  await cp(resolve(root, directory), resolve(client, directory), {
-    recursive: true,
-  });
+for (const directory of ["css", "js"]) {
+  await cp(resolve(root, directory), resolve(client, directory), { recursive: true });
+}
+
+const publicDataFiles = [
+  "profiles.json",
+  "directions.json",
+  "papers.csv",
+  "paper-insights.json",
+  "pdf-manifest.json",
+  "markdown-manifest.json",
+  "paper-titles-zh.json",
+  "life-science/directions.json",
+  "life-science/papers.csv",
+  "life-science/paper-insights.json",
+  "life-science/paper-titles-zh.json",
+  "life-science/lane-relations.json",
+  "life-science/source-coverage.json",
+  "life-science/source-abstracts.json",
+  "life-science/relations.json",
+  "life-science/citations.json",
+];
+
+const optionalPublicDataFiles = [
+  "life-science/pdf-manifest.json",
+  "life-science/markdown-manifest.json",
+];
+
+async function copyPublicDataFile(relativePath, { optional = false } = {}) {
+  const source = resolve(root, "data", relativePath);
+  const destination = resolve(client, "data", relativePath);
+  await mkdir(dirname(destination), { recursive: true });
+
+  try {
+    await cp(source, destination);
+  } catch (error) {
+    if (optional && error.code === "ENOENT") return;
+    throw error;
+  }
+}
+
+for (const file of publicDataFiles) {
+  await copyPublicDataFile(file);
+}
+
+for (const file of optionalPublicDataFiles) {
+  await copyPublicDataFile(file, { optional: true });
 }
 
 console.log("Sites build created dist/server and dist/client");

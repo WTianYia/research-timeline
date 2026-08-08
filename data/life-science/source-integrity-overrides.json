@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-08-08T00:00:00.000Z",
+  "exclusions": {
+    "L047": {
+      "expectedTitle": "Exponential Stability of a Class of Neural Networks with Discrete Time-varying and Distributed Delays",
+      "observedTitle": "Exponential stability of the neural networks with time-varying discrete and distributed delays",
+      "reason": "本地 PDF 与 Markdown 属于 Li、Wang、Wu 的 CCDC 2010 论文（DOI 10.1109/CCDC.2010.5498783），全文无彭济根，不能作为 L047 的证据。"
+    },
+    "L071": {
+      "expectedTitle": "Approximation of Common Fixed Points for a Finite Family of Uniformly Quasi-Lipschitzian Mappings in Banach Spaces",
+      "observedTitle": "New iterative schemes for a finite family of nonself uniformly quasi-Lipschitzian mappings in Banach spaces",
+      "reason": "本地 PDF 与 Markdown 属于 Wang、Li、Hu 的另一篇论文，不能作为 L071 的全文证据。"
+    },
+    "L081": {
+      "expectedTitle": "Strong Convergence Theorems for Strictly Demi-pseudocontractive Mapping of Browder-Petryshyn Type in Banach Spaces",
+      "observedTitle": "Strong Convergence Theorems of the Ishikawa Process with Errors for Strictly Pseudocontractive Mapping of Browder-Petryshyn Type in Banach Spaces",
+      "reason": "本地 PDF 与 Markdown 属于 Tang、Cai、Liu 的 2011 年 Fixed Point Theory and Applications 论文（DOI 10.1155/2011/706206），不是 L081 的 2012 年工程数学学报论文。"
+    },
+    "L209": {
+      "expectedTitle": "Sparse signals recovered by non-convex penalty in quasi-linear systems",
+      "observedTitle": "Minimization of Fraction Function Penalty in Compressed Sensing",
+      "reason": "本地 Markdown 与 L262 内容重复，不能作为 L209 的全文证据。"
+    },
+    "L210": {
+      "expectedTitle": "Towards Computational Models of Insect Motion Detectors for Robot Vision",
+      "observedTitle": "Towards Real-Time Robotic Motion Planning for Grasping in Cluttered and Uncertain Environments",
+      "reason": "本地 PDF 与 Markdown 属于机器人抓取论文，不能作为 L210 的全文证据。"
+    },
+    "L242": {
+      "expectedTitle": "A decentralised neural model explaining optimal integration of navigational strategies in insects",
+      "observedTitle": "Figures and figure supplements",
+      "reason": "本地文件只是 eLife 图件与补充图，不是论文正文，不能作为全文证据。"
+    },
+    "L253": {
+      "expectedTitle": "Deep Spiking Neural Network for Video-Based Disguise Face Recognition Based on Dynamic Facial Movements",
+      "observedTitle": "首篇仅含作者版首页，后续页面为无关 IEEE 主题词文本",
+      "reason": "本地 PDF 第 2–10 页是与论文无关的随机术语，Markdown 仅含标题、作者与摘要，不能作为全文证据。"
+    },
+    "L283": {
+      "expectedTitle": "How the insect central complex could coordinate multimodal navigation",
+      "observedTitle": "Figures and figure supplements",
+      "reason": "本地文件只是 eLife 图件与补充图，不是论文正文，不能作为全文证据。"
+    },
+    "L359": {
+      "expectedTitle": "Proximal ADMM Approach for Image Restoration with Mixed Poisson-Gaussian Noise",
+      "observedTitle": "仅一页的首页与摘要片段",
+      "reason": "本地 PDF 只有 1 页，Markdown 只到引言开头，不是 JCM 43(3):540–568 的完整正文，不能作为全文证据。"
+    }
+  },
+  "reassignments": {
+    "L144": {
+      "sourceTitle": "A bio-inspired embedded vision system for autonomous micro-robots the lgmd case",
+      "reason": "L137 与 L144 是同 DOI 的重复记录；合并后把已核验的本地全文归入保留记录 L144。"
+    },
+    "L209": {
+      "sourceTitle": "Non-convex Fraction Function Penalty Sparse Signals Recovered from Quasi-linear Systems",
+      "reason": "L168 是 L209 正式发表前的同工作预印本；错误的 L209 本地文件被排除后，使用已核验预印本作为全文证据。"
+    },
+    "L224": {
+      "sourceTitle": "ColCOS$ Phi$ A Multiple Pheromone Communication System for Swarm Robotics and Social Insects Research",
+      "reason": "L225/L226 是 L224 会议论文的重复预印本记录；合并后把预印本全文归入正式会议记录 L224。"
+    }
+  }
+}
