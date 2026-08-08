@@ -22,10 +22,17 @@ function assertTokensInOrder(content, tokens) {
 }
 
 test("profile registry and profile data share one cache version", async () => {
-  const script = await readFile(new URL("js/timeline.js", root), "utf8");
+  const [html, script] = await Promise.all([
+    readFile(new URL("index.html", root), "utf8"),
+    readFile(new URL("js/timeline.js", root), "utf8"),
+  ]);
   const version = script.match(/const DATA_CACHE_VERSION = "([^"]+)";/u)?.[1];
+  const scriptVersion = html.match(/src="js\/timeline\.js\?v=([^"]+)"/u)?.[1];
+  const styleVersion = html.match(/href="css\/style\.css\?v=([^"]+)"/u)?.[1];
 
   assert.ok(version, "timeline.js must declare one DATA_CACHE_VERSION");
+  assert.equal(scriptVersion, version, "index.html must load the current timeline.js release");
+  assert.equal(styleVersion, version, "index.html must load the matching CSS release");
   assert.match(script, /fetch\(`data\/profiles\.json\?v=\$\{DATA_CACHE_VERSION\}`\)/u);
   assert.match(script, /const bust = `\?v=\$\{DATA_CACHE_VERSION\}`;/u);
   assert.doesNotMatch(script, /profiles\.json\?v=\d/u);

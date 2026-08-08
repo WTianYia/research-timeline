@@ -27,7 +27,7 @@ import {
 } from "./timeline-core.js";
 
 const NS = "http://www.w3.org/2000/svg";
-const DATA_CACHE_VERSION = "20260808-gemini31-r2";
+const DATA_CACHE_VERSION = "20260808-full-release-r1";
 const profileLoadGeneration = createLoadGeneration();
 const TYPE_LABELS = { theory: "理论", algorithm: "算法", extension: "扩展", application: "应用" };
 const RELATION_LABELS = {
