@@ -7,6 +7,9 @@ import { parseCSV } from "../js/timeline-core.js";
 const expectedFiles = [
   "dist/server/index.js",
   "dist/client/index.html",
+  "dist/client/timeline.html",
+  "dist/client/data/feeds/latest.json",
+  "dist/client/data/feeds/archive.json",
   "dist/client/css/style.css",
   "dist/client/js/timeline.js",
   "dist/client/data/directions.json",

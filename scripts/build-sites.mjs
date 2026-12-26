@@ -11,7 +11,9 @@ await mkdir(client, { recursive: true });
 await mkdir(server, { recursive: true });
 
 await cp(resolve(root, "sites", "worker.js"), resolve(server, "index.js"));
+// 新首页（三个文献空间公开同步版）+ 旧时间轴（学者视图）
 await cp(resolve(root, "index.html"), resolve(client, "index.html"));
+await cp(resolve(root, "timeline.html"), resolve(client, "timeline.html"));
 
 // 站点归属校验文件（微信、搜索引擎等），必须保留在根目录
 for (const file of ["2a6cad9c334da345c9b65dfe3a050556.txt"]) {
@@ -23,6 +25,8 @@ for (const directory of ["css", "js"]) {
 }
 
 const publicDataFiles = [
+  "feeds/latest.json",
+  "feeds/archive.json",
   "profiles.json",
   "directions.json",
   "papers.csv",

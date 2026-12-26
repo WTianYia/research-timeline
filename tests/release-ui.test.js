@@ -23,7 +23,7 @@ function assertTokensInOrder(content, tokens) {
 
 test("profile registry and profile data share one cache version", async () => {
   const [html, script] = await Promise.all([
-    readFile(new URL("index.html", root), "utf8"),
+    readFile(new URL("timeline.html", root), "utf8"),
     readFile(new URL("js/timeline.js", root), "utf8"),
   ]);
   const version = script.match(/const DATA_CACHE_VERSION = "([^"]+)";/u)?.[1];
@@ -42,7 +42,7 @@ test("profile registry and profile data share one cache version", async () => {
 
 test("lane relation copy describes OpenAlex citations consistently", async () => {
   const [html, script] = await Promise.all([
-    readFile(new URL("index.html", root), "utf8"),
+    readFile(new URL("timeline.html", root), "utf8"),
     readFile(new URL("js/timeline.js", root), "utf8"),
   ]);
 
@@ -54,7 +54,7 @@ test("lane relation copy describes OpenAlex citations consistently", async () =>
 
 test("footer follows the active research profile", async () => {
   const [html, script] = await Promise.all([
-    readFile(new URL("index.html", root), "utf8"),
+    readFile(new URL("timeline.html", root), "utf8"),
     readFile(new URL("js/timeline.js", root), "utf8"),
   ]);
 
@@ -91,7 +91,7 @@ test("mobile timeline reserves horizontal gestures while preserving vertical scr
 
 test("mobile paper details expose dialog semantics and restore node focus", async () => {
   const [html, script] = await Promise.all([
-    readFile(new URL("index.html", root), "utf8"),
+    readFile(new URL("timeline.html", root), "utf8"),
     readFile(new URL("js/timeline.js", root), "utf8"),
   ]);
 
@@ -110,7 +110,7 @@ test("mobile paper details expose dialog semantics and restore node focus", asyn
 
 test("density navigator is keyboard-operable when mobile year sliders are hidden", async () => {
   const [html, script] = await Promise.all([
-    readFile(new URL("index.html", root), "utf8"),
+    readFile(new URL("timeline.html", root), "utf8"),
     readFile(new URL("js/timeline.js", root), "utf8"),
   ]);
 
