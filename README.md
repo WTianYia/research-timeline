@@ -1,4 +1,21 @@
-# 唐玉超教授研究工作时间轴
+# 优化研究文献站（wtianyia.site）
+
+公开版重构后，站点由两部分组成：
+
+- **新首页 `index.html`**：数学日报、期刊论文追踪、学者追踪三个文献空间的公开同步面。
+  三栏目总览、全站搜索，以及按来源 / A·B 类 / 研究方向 1–4 筛选；条目显示核对状态与原文外链。
+  数据只读 `data/feeds/latest.json`（最新条目）与 `data/feeds/archive.json`（历史回填），
+  前端按 `id`（arXiv 号 / DOI）去重合并，latest 优先。
+- **学者时间轴 `timeline.html`**：原唐玉超教授研究图谱（86 篇）保留为学者视图，
+  含生命科学与智能子图切换；新首页不再推广生命科学图谱，但其数据与切换未删除。
+
+同步方式：三个空间的定时任务在更新空间的同时生成结构化条目，用
+`node scripts/export-feed.mjs merge <item.json>` 幂等合并进 `data/feeds/latest.json`，
+并以 `node scripts/export-feed.mjs validate data/feeds/*.json` 校验 schema 与 id 唯一。
+历史回填（2026-12-14 起的日报/期刊 BibTeX + 86 篇学者图谱子集，学者空间完整清单 117 条）
+在 `archive.json`。设计与 schema 见 [`docs/spaces-sync-design.md`](docs/spaces-sync-design.md)。
+
+## 学者时间轴（原图谱）
 
 一个无前端框架的交互式学术时间轴。页面从 `data/papers.csv` 读取论文数据，以研究方向为泳道，展示论文节点、方法继承关系和自动生成的阶段总结。
 

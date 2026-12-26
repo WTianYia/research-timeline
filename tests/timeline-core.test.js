@@ -89,13 +89,13 @@ test("getPaperTitle switches between English and Chinese with a safe fallback", 
 });
 
 test("timeline exposes a title-language switch inside the canvas tools", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../timeline.html", import.meta.url), "utf8");
   assert.match(html, /class="canvas-tools"[\s\S]*id="toggle-title-language"/);
   assert.match(html, /aria-label="切换为中文标题"/);
 });
 
 test("mobile canvas tools collapse behind one disclosure button", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../timeline.html", import.meta.url), "utf8");
   const css = await readFile(new URL("../css/style.css", import.meta.url), "utf8");
   assert.match(html, /id="toggle-canvas-tools"[^>]*aria-expanded="false"/);
   assert.match(html, /class="canvas-tool-actions"/);
@@ -156,7 +156,7 @@ test("alignViewportToPixel preserves span and places the target year at the requ
 });
 
 test("initial HTML keeps the literature detail panel closed", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../timeline.html", import.meta.url), "utf8");
   assert.match(html, /class="workspace detail-closed"/);
 });
 
@@ -179,7 +179,7 @@ test("paper details load the PDF manifest and expose the same-origin reader endp
 
 test("paper details load the Markdown manifest and expose AI context access", async () => {
   const script = await readFile(new URL("../js/timeline.js", import.meta.url), "utf8");
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../timeline.html", import.meta.url), "utf8");
   const manifest = JSON.parse(await readFile(new URL("../data/markdown-manifest.json", import.meta.url), "utf8"));
   assert.match(script, /\/markdown-manifest\.json/);
   assert.match(script, /\/api\/papers\/\$\{paper\.id\}\/md/);
@@ -193,7 +193,7 @@ test("paper details load the Markdown manifest and expose AI context access", as
 });
 
 test("sidebar exposes innovation filters and timeline explains same-year badges", async () => {
-  const html = await readFile(new URL("../index.html", import.meta.url), "utf8");
+  const html = await readFile(new URL("../timeline.html", import.meta.url), "utf8");
   const script = await readFile(new URL("../js/timeline.js", import.meta.url), "utf8");
   assert.match(html, /id="innovation-list"/);
   assert.match(html, /同年同方向/);
