@@ -141,6 +141,33 @@ test("createPaperChatResponse rejects a request body larger than the byte limit"
   assert.equal(upstreamCalls, 0);
 });
 
+test("Pages rejects requests declaring more than 64 KiB before reading storage or using quota", async () => {
+  const request = createRequest({ message: "请总结" });
+  request.headers.set("Content-Length", String(64 * 1024 + 1));
+  let quotaCalls = 0;
+  let bucketReads = 0;
+  request.headers.set("CF-Connecting-IP", "192.0.2.18");
+  const response = await createPaperChatResponse({
+    request,
+    env: {
+      ZHIPU_API_KEY: "test-key",
+      PAPERS_BUCKET: { async get() { bucketReads += 1; return null; } },
+    },
+    paperId: "A31",
+    rateLimiter: {
+      consume() {
+        quotaCalls += 1;
+        return { allowed: true };
+      },
+    },
+  });
+
+  assert.equal(response.status, 413);
+  assert.equal(request.bodyUsed, false);
+  assert.equal(quotaCalls, 0);
+  assert.equal(bucketReads, 0);
+});
+
 test("createPaperChatResponse rejects browser-simple content types before storage or GLM work", async () => {
   let bucketReads = 0;
   let upstreamCalls = 0;
@@ -388,34 +415,30 @@ test("invalid requests do not consume the per-client GLM quota", async () => {
   assert.equal(quotaCalls, 0);
 });
 
-test("a configured trusted Tencent reverse proxy restores the original client address", async () => {
-  let observedClientId = "";
+test("client-provided forwarding headers cannot set a quota key when the Pages address is absent", async () => {
+  const keys = [];
   const response = await createPaperChatResponse({
     request: new Request("https://example.test/api/papers/A31/chat", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "CF-Connecting-IP": "192.144.253.52",
         "X-Forwarded-For": "203.0.113.77",
       },
       body: JSON.stringify({ message: "请总结" }),
     }),
-    env: {
-      PAPERS_BUCKET: createBucket(),
-      ZHIPU_API_KEY: "test-key",
-      TRUSTED_REVERSE_PROXY_IPS: "192.144.253.52",
-    },
+    env: { PAPERS_BUCKET: createBucket(), ZHIPU_API_KEY: "test-key" },
     paperId: "A31",
+    fetcher: async () => Response.json({ choices: [{ message: { content: "ok" } }] }),
     rateLimiter: {
       consume(clientId) {
-        observedClientId = clientId;
-        return { allowed: false, retryAfterSeconds: 5 };
+        keys.push(clientId);
+        return { allowed: true, retryAfterSeconds: 0 };
       },
     },
   });
 
-  assert.equal(response.status, 429);
-  assert.equal(observedClientId, "203.0.113.77");
+  assert.equal(response.status, 200);
+  assert.deepEqual(keys, []);
 });
 
 test("Pages chat route only accepts POST", async () => {

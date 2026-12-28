@@ -82,22 +82,6 @@ function retainedHistory(history) {
     .slice(-HISTORY_LIMIT);
 }
 
-function firstForwardedAddress(request) {
-  const forwarded = request.headers.get("X-Forwarded-For");
-  if (!forwarded) return "";
-  return (forwarded.split(",").map((value) => value.trim()).find(Boolean) || "").slice(0, 128);
-}
-
-function clientIdentifier(request, trustedReverseProxyIps = "") {
-  const cloudflareAddress = cleanText(request.headers.get("CF-Connecting-IP"), 128);
-  const trusted = new Set(String(trustedReverseProxyIps || "").split(",").map((value) => value.trim()).filter(Boolean));
-  if (cloudflareAddress && trusted.has(cloudflareAddress)) {
-    return firstForwardedAddress(request) || cloudflareAddress;
-  }
-  if (cloudflareAddress) return cloudflareAddress;
-  return firstForwardedAddress(request);
-}
-
 function createInMemoryRateLimiter({
   limit = RATE_LIMIT,
   windowMs = RATE_WINDOW_MS,
@@ -208,7 +192,8 @@ export async function createPaperChatResponse({
     return jsonResponse({ error: "History message is too long" }, 413);
   }
 
-  const clientId = clientIdentifier(request, env.TRUSTED_REVERSE_PROXY_IPS);
+  // Only use the client address supplied by the Pages edge.
+  const clientId = cleanText(request.headers.get("CF-Connecting-IP"), 128);
   if (clientId && rateLimiter?.consume) {
     const quota = rateLimiter.consume(clientId);
     if (!quota.allowed) {

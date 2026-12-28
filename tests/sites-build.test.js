@@ -68,7 +68,6 @@ test("Cloudflare Pages publishes only dist/client", async () => {
   assert.match(deployment, /Build output directory[^\n]*`dist\/client`/);
   assert.match(deployment, /npx wrangler pages deploy dist\/client/);
   assert.doesNotMatch(deployment, /npx wrangler pages deploy \./);
-  assert.match(deployment, /tar -czf \$Archive -C dist\/client \./);
   assert.doesNotMatch(deployment, /pages_build_output_dir\s*=\s*"\."/);
 });
 
@@ -86,6 +85,11 @@ test("build creates the Sites worker and static asset layout", async () => {
   );
 
   await Promise.all(expectedFiles.map((path) => access(path)));
+  assert.deepEqual(
+    (await readdir("dist/client")).sort(),
+    ["2a6cad9c334da345c9b65dfe3a050556.txt", "css", "data", "index.html", "js", "timeline.html"],
+    "only the public Pages entry points, assets, data and domain verification file may ship",
+  );
 
   const existingOptionalData = [];
   for (const path of optionalPublishedData) {

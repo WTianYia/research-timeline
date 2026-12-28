@@ -58,6 +58,6 @@
 - [ ] Run `npm.cmd test`, `npm.cmd run check` and `git diff --check`.
 - [ ] Stage the intended accumulated website work plus PDF interface, commit on a feature branch and push to GitHub.
 - [ ] Open the GitHub PR, merge after checks, and wait for the Cloudflare production deployment.
-- [ ] Verify a full PDF request and byte range request on `www.tianyi.ddns-ip.net`.
+- [ ] Verify a full PDF request and byte range request on the production domain listed in the [deployment guide](../../../DEPLOYMENT.md).
 - [ ] Use desktop Chrome to open a paper detail, click “阅读 PDF”, and confirm the PDF viewer renders.
 - [ ] Record production URL, response status and screenshot in `design-qa.md`.

@@ -30,4 +30,4 @@
 - GitHub 只保存接口代码、清单和网站改动。
 - Cloudflare R2 桶名为 `tang-research-papers`，Pages 绑定变量名为 `PAPERS_BUCKET`。
 - 本地 PDF 通过受控上传脚本写入 R2，不复制进仓库。
-- GitHub 推送触发 `research-timeline` Pages 项目部署，最终在 `www.tianyi.ddns-ip.net` 验收。
+- GitHub 推送触发 `research-timeline` Pages 项目部署，按[部署手册](../../../DEPLOYMENT.md)核验正式域名下的 PDF 接口。
