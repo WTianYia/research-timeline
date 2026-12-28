@@ -1,195 +1,29 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="优化研究文献站：数学日报、期刊论文追踪与学者追踪的公开同步版。">
-<title>优化研究文献站</title>
-<style>
-:root{--bg:#f7f7f4;--card:#fff;--ink:#1a1d21;--muted:#6b7280;--line:#e5e2da;--accent:#0756c9;--a:#b45309}
-*{box-sizing:border-box}
-body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
-nav{display:flex;gap:18px;align-items:center;padding:18px 0 0;font-size:15px}
-nav .brand{font-weight:700;margin-right:auto}
-nav a{color:var(--muted);text-decoration:none}
-nav a:hover,nav a[aria-current]{color:var(--accent)}
-header{padding:36px 0 8px}
-h1{font-size:34px;margin:0 0 6px;letter-spacing:.01em}
-.sub{color:var(--muted);margin:0 0 28px}
-.spaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
-.space{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%}
-.space:hover{border-color:var(--accent)}
-.space b{font-size:19px}
-.space .n{display:block;font-size:30px;font-weight:700;color:var(--accent);line-height:1.3}
-.space span{display:block;color:var(--muted);font-size:14px}
-.space .go{color:var(--accent);margin-top:8px;font-size:14px}
-.bar{margin:26px 0 0;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-.bar input{flex:1;min-width:220px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;background:var(--card);color:inherit}
-.bar .label{color:var(--muted);font-size:14px}
-.chip{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:inherit;cursor:pointer;font:inherit;font-size:15px}
-.chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.count{color:var(--muted);font-size:14px;margin:16px 0 10px}
-main{padding-bottom:40px}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
-.meta{font-size:13px;color:var(--muted);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
-.tag{border:1px solid var(--line);border-radius:999px;padding:0 8px;white-space:nowrap}
-.tag.A{color:var(--a);border-color:var(--a);font-weight:700}
-.item h3{margin:2px 0 4px;font-size:18px;line-height:1.45}
-.item h3 a{color:inherit;text-decoration:none}
-.item h3 a:hover{color:var(--accent)}
-.authors{color:var(--muted);font-size:14px}
-.note{color:var(--muted);font-size:13px;margin-top:4px}
-footer{padding:0 0 44px;color:var(--muted);font-size:13px}
-footer a{color:var(--accent)}
-@media(max-width:640px){h1{font-size:27px}header{padding-top:24px}.item h3{font-size:16px}}
-@media(prefers-color-scheme:dark){:root{--bg:#14161a;--card:#1d2026;--ink:#e8eaed;--muted:#9aa3af;--line:#2c3038;--accent:#6ea8ff;--a:#f0b26b}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <title>数学空间 · MathSpace</title>
+  <meta name="description" content="从研究问题出发，阅读优化方法、变分分析、反问题与成像等方向的文献。浏览每日一稿全文、专题研读、阅读路径和研究进展。">
+  <meta property="og:title" content="数学空间 · MathSpace">
+  <meta property="og:description" content="每日研究初稿、文献库、问题地图与专题研读。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="zh_CN">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/app/site.css">
+  <script type="module" src="/app/app.js"></script>
 </head>
 <body>
-<div class="wrap">
-<nav>
-  <span class="brand">优化研究文献站</span>
-  <a href="index.html" aria-current="page">文献总览</a>
-  <a href="timeline.html">学者时间轴</a>
-</nav>
-<header>
-  <h1>优化研究文献站</h1>
-  <p class="sub">数学日报 · 期刊论文追踪 · 学者追踪 —— 三个文献空间的公开同步版，围绕对偶平均/镜像下降、Banach 空间惯性投影、单调包含与算子分裂、学习几何四个方向。</p>
-</header>
-
-<section class="spaces" id="spaces" aria-label="三个栏目总览"></section>
-
-<div class="bar">
-  <input id="q" type="search" placeholder="搜索标题、作者、期刊、arXiv / DOI" aria-label="全站搜索">
-</div>
-<div class="bar" role="group" aria-label="按来源筛选">
-  <span class="label">来源</span>
-  <button class="chip on" data-source="all">全部</button>
-  <button class="chip" data-source="daily">数学日报</button>
-  <button class="chip" data-source="journal">期刊</button>
-  <button class="chip" data-source="scholar">学者</button>
-</div>
-<div class="bar" role="group" aria-label="按类别与方向筛选">
-  <span class="label">类别</span>
-  <button class="chip on" data-class="all">全部</button>
-  <button class="chip" data-class="A">A 类</button>
-  <button class="chip" data-class="B">B 类</button>
-  <span class="label">方向</span>
-  <button class="chip on" data-direction="all">全部</button>
-  <button class="chip" data-direction="1">1 随机优化</button>
-  <button class="chip" data-direction="2">2 Banach/惯性</button>
-  <button class="chip" data-direction="3">3 算子分裂</button>
-  <button class="chip" data-direction="4">4 学习几何</button>
-</div>
-
-<p class="count" id="count">正在加载文献数据…</p>
-<main id="list"></main>
-
-<footer>
-  <p>数据由三个文献空间的定时任务同源导出至 <code>data/feeds/latest.json</code> 与 <code>data/feeds/archive.json</code>。
-  历史回填覆盖 2026-12-14 起的日报与期刊 BibTeX 记录；学者条目为<a href="timeline.html">研究图谱</a>的 86 篇子集，学者空间完整清单为 117 条。核对状态未标注者为回填来源未注明。</p>
-</footer>
-</div>
-
-<script>
-const SRC = {daily: "数学日报", journal: "期刊论文追踪", scholar: "学者追踪"};
-const VER = {fulltext: "已全文核对", preprint: "已按预印本核对", abstract: "摘要初筛"};
-const DIRS = {1: "对偶平均 / 镜像下降 / 随机优化", 2: "Banach 空间 / 惯性投影",
-              3: "单调包含 / 算子分裂 / 解选择", 4: "学习几何与收敛保证"};
-const FALLBACK_SPACES = [
-  {id: "daily", name: "数学日报", count: 160, unit: "33 期", updated: "2026-12-26"},
-  {id: "journal", name: "期刊论文追踪", count: 56, unit: "51 本期刊", updated: "2026-12-25"},
-  {id: "scholar", name: "学者追踪", count: 117, unit: "唐玉超教授", updated: "2026-12-24"},
-];
-let items = [];
-const state = {source: "all", class: "all", direction: "all", q: ""};
-const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
-
-function renderSpaces(spaces) {
-  document.getElementById("spaces").innerHTML = spaces.map((s) => `
-    <button class="space" data-src="${esc(s.id)}">
-      <b>${esc(s.name)}</b>
-      <span class="n">${esc(s.count)} 篇</span>
-      <span>${esc(s.unit)} · 更新于 ${esc(s.updated)}</span>
-      ${s.id === "scholar" ? '<span class="go">学者时间轴图谱 →</span>' : ""}
-    </button>`).join("");
-  document.querySelectorAll(".space").forEach((b) => {
-    b.onclick = () => {
-      if (b.dataset.src === "scholar" && state.source === "scholar") {
-        location.href = "timeline.html";
-        return;
-      }
-      setFilter("source", b.dataset.src);
-      document.getElementById("list").scrollIntoView({behavior: "smooth"});
-    };
-  });
-}
-
-function render() {
-  const q = state.q.trim().toLowerCase();
-  const rows = items.filter((i) =>
-    (state.source === "all" || i.source === state.source) &&
-    (state.class === "all" || i.class === state.class) &&
-    (state.direction === "all" || (i.directions || []).includes(Number(state.direction))) &&
-    (!q || `${i.title} ${i.authors} ${i.venue || ""} ${i.id}`.toLowerCase().includes(q)));
-  document.getElementById("count").textContent =
-    `显示 ${rows.length} / 已同步 ${items.length} 条`;
-  document.getElementById("list").innerHTML = rows.length ? rows.map((i) => `
-    <article class="item">
-      <div class="meta">
-        <span class="tag">${SRC[i.source] || esc(i.source)}</span>
-        ${i.class ? `<span class="tag ${i.class}">${i.class} 类</span>` : ""}
-        ${i.tier ? `<span class="tag">${esc(i.tier)}</span>` : ""}
-        ${i.venue ? `<span>${esc(i.venue)}</span>` : ""}
-        ${i.date ? `<span>${esc(i.date)}</span>` : ""}
-        ${(i.directions || []).map((d) => `<span class="tag" title="${esc(DIRS[d] || "")}">方向 ${d}</span>`).join("")}
-        ${i.verified ? `<span>${VER[i.verified] || esc(i.verified)}</span>` : ""}
-      </div>
-      <h3>${i.url ? `<a href="${esc(i.url)}" target="_blank" rel="noopener">${esc(i.title)}</a>` : esc(i.title)}</h3>
-      <div class="authors">${esc(i.authors)}</div>
-      ${i.note ? `<div class="note">${esc(i.note)}</div>` : ""}
-    </article>`).join("") : "<p>没有符合条件的条目。</p>";
-}
-
-function setFilter(key, value) {
-  state[key] = value;
-  document.querySelectorAll(`[data-${key}]`).forEach((c) =>
-    c.classList.toggle("on", c.dataset[key] === value));
-  render();
-}
-for (const key of ["source", "class", "direction"]) {
-  document.querySelectorAll(`[data-${key}]`).forEach((c) =>
-    c.onclick = () => setFilter(key, c.dataset[key]));
-}
-document.getElementById("q").oninput = (e) => { state.q = e.target.value; render(); };
-
-async function loadFeed(path) {
-  const response = await fetch(path);
-  if (!response.ok) throw new Error(`${path}: HTTP ${response.status}`);
-  return response.json();
-}
-
-Promise.allSettled([loadFeed("data/feeds/latest.json"), loadFeed("data/feeds/archive.json")])
-  .then(([latest, archive]) => {
-    const byId = new Map();
-    // archive first so latest wins on duplicate id
-    for (const result of [archive, latest]) {
-      if (result.status === "fulfilled") {
-        for (const item of result.value.items || []) byId.set(item.id, item);
-      }
-    }
-    items = [...byId.values()].sort((a, b) =>
-      String(b.date || "").localeCompare(String(a.date || "")) || a.id.localeCompare(b.id));
-    renderSpaces(latest.status === "fulfilled" && latest.value.spaces?.length
-      ? latest.value.spaces : FALLBACK_SPACES);
-    if (!items.length) throw new Error("no feed items");
-    render();
-  })
-  .catch(() => {
-    renderSpaces(FALLBACK_SPACES);
-    document.getElementById("count").textContent = "文献数据加载失败，请通过本地服务器或正式域名打开本页。";
-  });
-</script>
+  <a href="#main" class="skip">跳到正文</a>
+  <header id="header"></header>
+  <main id="main" tabindex="-1">
+    <div class="loading"><img src="/favicon.svg" width="46" height="46" alt=""><h1>数学空间</h1>
+    <p>正在载入文献与研读专题…</p></div>
+  </main>
+  <noscript>请启用 JavaScript 查看数学空间的互动文献库、阅读路径与最新成果。</noscript>
+  <footer id="footer"></footer>
+  <dialog id="search-dialog" aria-label="搜索数学空间"></dialog>
+  <aside id="toast" role="status" aria-live="polite"></aside>
 </body>
 </html>
