@@ -209,7 +209,7 @@ export function sourcePage(data, state) {
     <div class="section-head"><h2>期刊目录 <small>${journals.length}</small></h2>${formSearch(q, '检索刊名、简称或 ISSN')}</div>
     ${journals.map(row => html`<div class="journal-row">
        <span>${row.code}</span><div><strong>${row.title}</strong><p>${row.zh} <i>·</i> ISSN ${row.issn}</p></div>
-       ${row.count ? link(row.count + ' 篇入选', href('library', '', { jp: row.code })) : html`<small>暂无入选</small>`}
+       ${row.count ? link(row.count + ' 篇入选', href('library', '', { source: 'tracked-journals', jp: row.code })) : html`<small>暂无入选</small>`}
     </div>`)}
     ${!journals.length && empty('没有匹配的期刊', '请尝试期刊简称或 ISSN。', '#sources', '查看全部来源')}
   </div>`

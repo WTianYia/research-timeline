@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path'
 import { createHash } from 'node:crypto'
 import { gunzipSync } from 'node:zlib'
 import assert from 'node:assert/strict'
-import { parts, buildLibrary, validManifest } from '../app/store.js'
+import { parts, buildLibrary, validManifest, selectBooks, selectPaths } from '../app/store.js'
 import { details } from '../app/detail.js'
 import { draftPage } from '../app/daily.js'
 import { home } from '../app/view.js'
@@ -47,6 +47,21 @@ for (const p of books.values()) {
   if (p.path) assert.ok(paths.has(p.path))
 }
 for (const p of front.recent) check(p.id)
+const ids = list => list.map(item => item.id).sort()
+const library = data.library
+assert.deepEqual(ids(selectBooks(library, { source: 'tracked' })), ids(front.recent))
+for (const [source, name] of [['tracked-arxiv', 'arXiv'], ['tracked-journals', '期刊']]) {
+  assert.deepEqual(ids(selectBooks(library, { source })), ids(front.recent.filter(p => p.source === name)))
+}
+for (const j of front.journals) {
+  const matches = selectBooks(library, { jp: j.code })
+  assert.equal(matches.length, j.count, 'unexpected selection for ' + j.code)
+  assert.ok(matches.every(p => p.source === '期刊' && p.jp === j.code))
+}
+for (const s of front.subjects) {
+  assert.equal(selectBooks(library, { subject: s.name }).length, s.papers)
+  assert.equal(selectPaths(atlas, { subject: s.name }).length, s.paths)
+}
 for (const [a,b,s] of network.links) { check(a); check(b); assert.ok(s === 0 || s === 1) }
 for (const pair of network.pairs) { check(pair.left); check(pair.right) }
 for (const topic of reading.routes) {

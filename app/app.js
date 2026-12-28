@@ -1,4 +1,4 @@
-import { bookmarks, saveBookmarks, href, openEdition, route } from './store.js'
+import { bookmarks, saveBookmarks, href, openEdition, route, sameDraftPage } from './store.js'
 import { atlasPage, errorPage, feed, footer, header, hero, featureList, home, html, libraryPage, guidesPage,
   saveButton, tabs, time, empty, ico } from './view.js'
 import { details, progressPage, sourcePage } from './detail.js'
@@ -111,8 +111,11 @@ async function refresh(force = false) {
         window.getSelection()?.toString())) return
       const needs = Object.hasOwn(required, current.page) ? required[current.page] : []
       await next.load(...needs)
+      const reading = !force && current.page === 'draft' && $('#reader')?.dataset.day === current.id
+        && sameDraftPage(site, next, current.id)
       site = next
-      await render({ maintain: true })
+      if (reading) footerEl.innerHTML = footer(site)
+      else await render({ maintain: true })
       if (changed) notify('已同步最新研究成果')
       else if (force) notify(next.offline ? '暂时无法连接，保留之前的版本' : '已更新至最新版本')
     }
@@ -208,12 +211,15 @@ document.addEventListener('click', async event => {
 })
 main.addEventListener('change', event => {
   const key = event.target.dataset.query
-  if (key) change({ [key]: event.target.value })
+  if (key === 'source') change({ source: event.target.value, jp: '' })
+  else if (key) change({ [key]: event.target.value })
 })
 main.addEventListener('submit', event => {
   event.preventDefault()
   const fields = new FormData(event.target)
-  change(Object.fromEntries([...fields].map(([key, val]) => [key, val.trim()])))
+  const params = Object.fromEntries([...fields].map(([key, val]) => [key, val.trim()]))
+  if (current.page === 'search' && params.q !== current.query.q) params.type = ''
+  change(params)
 })
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') toggleMenu(false)

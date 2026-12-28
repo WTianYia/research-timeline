@@ -1,8 +1,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { buildLibrary, selectBooks, selectPaths, href, route, related, paginate, validManifest } from '../app/store.js'
-import { html, home, paperRow } from '../app/view.js'
-import { citation } from '../app/detail.js'
+import { buildLibrary, selectBooks, selectPaths, href, route, related, paginate, validManifest, sameDraftPage } from '../app/store.js'
+import { html, home, paperRow, feed } from '../app/view.js'
+import { citation, sourcePage } from '../app/detail.js'
 import { descent, field } from '../app/figures.js'
 
 test('route and pagination round-trip Chinese keywords and skip empty options', () => {
@@ -57,4 +57,42 @@ test('every plotted descent step decreases the displayed objective', () => {
     assert.ok(points.length > 2)
     for (let j = 1; j < points.length; j++) assert.ok(field(...points[j], i) < field(...points[j - 1], i))
   }
+})
+
+
+test('journal selections and home feeds lead to the advertised tracked set, regardless of venue or DOI overlap', () => {
+  const rows = [
+    { id: 'j', title: 'Journal item', source: '期刊', jp: 'Symmetry', journal: 'Symmetry', doi: '10.1000/a' },
+    { id: 'o', title: 'From the archives', journal: 'Symmetry', doi: '10.1000/b' },
+    { id: 'a', title: 'Preprint with DOI', source: 'arXiv', arxiv: '2602.10001', doi: '10.1000/c' },
+    { id: 'u', title: 'Other preprint', arxiv: '2602.10002' }
+  ]
+  const library = buildLibrary(rows)
+  const front = { recent: rows.filter(r => r.source), categories: [], checks: {},
+    journals: [{ code: 'Symmetry', title: 'Symmetry', count: 1 }] }
+  const result = params => selectBooks(library, params).map(r => r.id).sort()
+  assert.deepEqual(result({ jp: 'Symmetry' }), ['j'])
+  assert.deepEqual(result({ source: '期刊' }), ['a', 'j', 'o'])
+  assert.deepEqual(result({ source: 'arXiv' }), ['a', 'u'])
+  const target = String(sourcePage({ front }, { query: {} })).match(/href="(#library[^"]+)"/)[1]
+  assert.deepEqual(result(route(target.replaceAll('&amp;', '&')).query), ['j'])
+  for (const [name, expected] of [['全部', ['a', 'j']], ['arXiv', ['a']], ['期刊', ['j']]]) {
+    const link = String(feed(front, new Set(), name)).match(/class="wide-link" href="(#[^"]+)"/)[1]
+    assert.deepEqual(result(route(link).query), expected)
+  }
+})
+
+
+test('only source updates leave an active reader, zoom and scroll position intact', () => {
+  const day = '2026-12-29'
+  const key = 'draft-' + day
+  const prev = { front: { updated: '04:00', issues: [{ day, title: 'An example' }] }, files: { [key]: 'version1' } }
+  const next = structuredClone(prev)
+  next.front.updated = '05:00'
+  assert.equal(sameDraftPage(prev, next, day), true)
+  assert.equal(sameDraftPage({ ...prev, offline: true }, next, day), false)
+  assert.equal(sameDraftPage(prev, next, '2026-12-28'), false)
+  assert.equal(sameDraftPage(prev, { ...next, files: { [key]: 'version2' } }, day), false)
+  next.front.issues[0].title = 'Updated title'
+  assert.equal(sameDraftPage(prev, next, day), false)
 })

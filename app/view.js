@@ -179,6 +179,7 @@ export function hero(front, index) {
 }
 
 export function feed(front, saved, active) {
+  const source = active === 'arXiv' ? 'tracked-arxiv' : active === '期刊' ? 'tracked-journals' : 'tracked'
   return html`<div class="section-head">
     <h2>最新收录</h2>
     <div class="feed-filters">${['全部', 'arXiv', '期刊'].map(x =>
@@ -187,7 +188,7 @@ export function feed(front, saved, active) {
   </div>
   <div class="feed-body">
     ${front.recent.filter(p => active === '全部' || p.source === active).slice(0, 6).map(p => paperRow(p, saved))}
-    <a class="wide-link" href="${href('library', '', { source: active === '全部' ? 'tracked' : active })}">浏览更多文献 ${ico('arrow', 17)}</a>
+    <a class="wide-link" href="${href('library', '', { source })}">浏览更多文献 ${ico('arrow', 17)}</a>
   </div>`
 }
 
@@ -234,7 +235,8 @@ export function libraryPage(data, saved, state) {
   return html`<div class="wrap pad-page">
     ${heading(label, intro, formSearch(q.q, '题名、作者或编号'))}
     <div class="toolbar">
-      ${selector('source', '文献类型', [['', '全部来源'], ['tracked', '近期追踪'], ['arXiv', '有 arXiv 版本'], ['期刊', '有 DOI 版本']], q.source)}
+      ${selector('source', '文献类型', [['', '全部来源'], ['tracked', '近期追踪'],
+        ['tracked-arxiv', 'arXiv 追踪'], ['tracked-journals', '期刊追踪'], ['arXiv', '有 arXiv 版本'], ['期刊', '有 DOI 版本']], q.source)}
       ${selector('subject', '研究方向', [['', '全部方向'], ...options], q.subject)}
       ${selector('year', '出版年份', [['', '全部年份'], ...years.map(y => [y, y])], q.year)}
       ${selector('sort', '排序方式', [['', mine ? '最近收藏' : '追踪优先'], ['year', '年份从新到旧'], ['title', '题名排序']], q.sort)}

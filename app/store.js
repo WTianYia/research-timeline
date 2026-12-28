@@ -52,11 +52,14 @@ export function selectBooks(lib, query, saved) {
   const words = normalize(query.q).split(' ').filter(Boolean)
   if (words.length) items = items.filter(x => words.every(w => lib.texts.get(x.id).includes(w)))
   if (query.source === 'tracked') items = items.filter(p => p.source)
+  else if (query.source === 'tracked-arxiv') items = items.filter(p => p.source === 'arXiv')
+  else if (query.source === 'tracked-journals') items = items.filter(p => p.source === '期刊')
   else if (query.source === 'arXiv') items = items.filter(p => p.arxiv)
   else if (query.source === '期刊') items = items.filter(p => p.doi)
   else if (query.source) items = items.filter(p => p.source === query.source)
   if (query.subject) items = items.filter(p => p.subject === query.subject)
-  if (query.jp) items = items.filter(p => p.jp === query.jp || p.journal === query.jp)
+  // The journal directory counts tracked selections only. Archive records can have the same journal name.
+  if (query.jp) items = items.filter(p => p.source === '期刊' && p.jp === query.jp)
   if (query.year) items = items.filter(p => p.year === query.year)
   if (query.sort === 'year') items = [...items].sort((a, b) => (b.year || '').localeCompare(a.year || ''))
   if (query.sort === 'title') items = [...items].sort((a, b) => a.title.localeCompare(b.title))
@@ -112,6 +115,13 @@ export function validManifest(obj) {
     && parts.every(key => /^[a-f0-9]{64}$/.test(obj.files?.[key]))
 }
 
+// A routine check of the literature sources must not reset zoom or scroll in an unchanged manuscript.
+export function sameDraftPage(previous, next, day) {
+  const hash = previous?.files?.['draft-' + day]
+  return Boolean(hash && !previous.offline && !next.offline && hash === next.files?.['draft-' + day]
+    && JSON.stringify(previous.front.issues) === JSON.stringify(next.front.issues))
+}
+
 export async function openEdition(previous, force = false) {
   let index, front, offline = false
   try {
@@ -128,7 +138,7 @@ export async function openEdition(previous, force = false) {
     front = cached.front
     offline = true
   }
-  const data = { version: index.version, front, offline }
+  const data = { version: index.version, files: index.files, front, offline }
   const pending = new Map()
   data.load = async (...names) => {
     await Promise.all(names.map(key => {
