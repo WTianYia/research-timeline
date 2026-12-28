@@ -32,5 +32,6 @@ for (const file of ['index.html', '404.html', 'favicon.svg', 'robots.txt', '_hea
   const text = await readFile(join(root, file), 'utf8')
   await writeFile(join(out, file), text.replaceAll('/app/', '/res/' + hash + '/'))
 }
-await writeFile(join(out, '_routes.json'), JSON.stringify({ version: 1, include: ['/api/space/*', '/drafts/*'], exclude: [] }))
+const include = ['/api/space/*', '/drafts/*', '/timeline*', '/data/*', '/css/*', '/js/*', '/api/papers*']
+await writeFile(join(out, '_routes.json'), JSON.stringify({ version: 1, include, exclude: [] }))
 console.log('MathSpace ' + hash + ' · ' + (await readdir(out)).length + ' public entries · dist/client')

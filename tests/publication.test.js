@@ -2,6 +2,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 import { gzipSync, gunzipSync } from 'node:zlib'
 import { createHash, webcrypto } from 'node:crypto'
+import { onRequest as retire } from '../functions/_middleware.js'
 import { serve, draft, byteRange, verifyKey } from '../functions/_lib/publication.js'
 
 const sha = bytes => createHash('sha256').update(bytes).digest('hex')
@@ -115,4 +116,23 @@ test('publish once all documents are available, then enforce conditional updates
   assert.deepEqual(byteRange('bytes=-6', raw.length), { offset: raw.length - 6, length: 6 })
   assert.equal((await pdf(file, { method: 'HEAD' })).headers.get('content-length'), String(raw.length))
   assert.equal((await pdf('2026-12-28.pdf')).status, 404)
+})
+
+test('retired content cannot fall through to cached Pages assets', () => {
+  const run = (path, method) => retire({
+    request: new Request('https://wtianyia.site' + path, { method }), next: () => 'continue'
+  })
+  for (const name of ['/timeline','/timeline/','/timeline.html?profile=old']) {
+    const r = run(name)
+    assert.equal(r.status, 308)
+    assert.equal(r.headers.get('location'), 'https://wtianyia.site/#home')
+  }
+  for (const name of ['/data/feeds/latest.json', '/data/papers.csv', '/js/old.js', '/css/style.css',
+    '/api/papers/1/pdf', '/api/papers/1/chat']) {
+    assert.equal(run(name).status, 410)
+    assert.equal(run(name, 'POST').status, 410)
+  }
+  for (const name of ['/', '/api/space/index', '/drafts/2026-12-27.pdf', '/res/hash/app.js']) {
+    assert.equal(run(name), 'continue')
+  }
 })
