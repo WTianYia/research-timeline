@@ -100,6 +100,7 @@ function paper(data, saved, state) {
         <div class="paper-actions">
           ${p.doi && external('https://doi.org/' + p.doi, '出版商原文', 'primary')}
           ${p.arxiv && external('https://arxiv.org/abs/' + p.arxiv, 'arXiv 原文', p.doi ? 'secondary' : 'primary')}
+          <a class="secondary" href="${href('convex', '', { paper: p.id })}">在凸优化图谱中查找 ${ico('arrow', 16)}</a>
           ${saveButton(p.id, saved, true)}
         </div>
         ${(p.focus || note) && html`<section class="step first-note">

@@ -93,7 +93,7 @@ export function searchPage(data, saved, state) {
   const total = papers.length + paths.length + guides.length + drafts.length
   return html`<div class="wrap pad-page">
     ${heading('搜索结果', '共找到 ' + fmt(total) + ' 条与“' + q + '”相关的结果。', formSearch(q, '搜索文献、作者或问题'))}
-    <div class="subject-cloud">${kinds.map(([key, label]) =>
+    <div class="subject-cloud"><a href="${href('convex', '', { tab: 'papers', q })}">检索凸优化图谱 ${ico('arrow', 14)}</a>${kinds.map(([key, label]) =>
       html`<a class="${active === key ? 'on' : ''}" href="${href('search', '', { q, type: key })}">${label}　${fmt(results[key].length)}</a>`)}</div>
     <div class="${active === 'paths' ? 'path-grid' : 'search-body'}">
     ${block.items.map(item => active === 'drafts' ? issueCard(item) : active === 'papers' ? paperRow(item, saved, { focus: true }) :

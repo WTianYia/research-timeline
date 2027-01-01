@@ -14,7 +14,7 @@ let site, saved = bookmarks(), slide = 0, source = '全部'
 let disconnect = () => {}, rendering = 0, busy = false, clearToast
 let current = route(location.hash)
 const required = {
-  home: [], daily: [], draft: [], library: ['library'], saved: ['library'], paper: ['library', 'atlas', 'reading', 'network'],
+  home: [], convex: [], daily: [], draft: [], library: ['library'], saved: ['library'], paper: ['library', 'atlas', 'reading', 'network'],
   atlas: ['atlas'], path: ['atlas', 'library'], guide: ['reading', 'library'], guides: [],
   search: ['library', 'atlas'], progress: [], sources: []
 }
@@ -76,11 +76,16 @@ async function render({ maintain = false, back = false } = {}) {
     const needs = Object.hasOwn(required, state.page) ? required[state.page] : []
     await site.load(...needs)
     if (run !== rendering) return
-    const page = content(site, state)
+    let convex
+    if (state.page === 'convex') convex = await import('./convex.js')
+    if (run !== rendering) return
+    const page = convex ? await convex.convexPage(state) : content(site, state)
+    if (run !== rendering) return
     disconnect()
     main.innerHTML = html`${site.offline && html`<div class="offline">暂时无法获取新版，当前为 ${time(site.front.updated)} 的缓存。<button data-do="retry">重试</button></div>`}${page}`
     if (window.matchMedia('(max-width: 970px)').matches && $('.toc')) $('.toc').open = false
     disconnect = state.page === 'draft' ? enableReader($('#reader'), state) : surface($('#surface'), slide, $('[data-do="rotate"]'))
+    if (convex) disconnect = convex.activate(main, state, () => render({ maintain: true }))
     footerEl.innerHTML = footer(site)
     titleFor(state)
     if (!maintain) main.focus({ preventScroll: true })
@@ -218,6 +223,12 @@ main.addEventListener('submit', event => {
   event.preventDefault()
   const fields = new FormData(event.target)
   const params = Object.fromEntries([...fields].map(([key, val]) => [key, val.trim()]))
+  if (current.page === 'convex' && event.target.dataset.convex) {
+    const tab = event.target.dataset.convex
+    const query = tab === 'papers' && current.query.tab === 'papers' ? { ...current.query, page: '' } : {}
+    location.hash = href('convex', '', { ...query, tab, ...params })
+    return
+  }
   if (current.page === 'search' && params.q !== current.query.q) params.type = ''
   change(params)
 })

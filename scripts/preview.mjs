@@ -11,7 +11,7 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/ja
 createServer(async (req, res) => {
   const path = new URL(req.url, 'http://127.0.0.1').pathname
   const draft = path.match(/^\/drafts\/(\d{4}-\d{2}-\d{2})\.pdf$/)
-  const capture = path.match(/^\/api\/space\/(index|[a-f0-9]{64})$/)
+  const capture = path.match(/^\/api\/space\/(index|convex|[a-f0-9]{64})$/)
   try {
     res.setHeader('Cache-Control', 'no-store')
     if (req.method !== 'GET' && req.method !== 'HEAD') {
@@ -28,10 +28,15 @@ createServer(async (req, res) => {
     } else if (capture) {
       const name = capture[1]
       const index = JSON.parse(await readFile(resolve(sample, 'index'), 'utf8'))
-      if (name !== 'index' && !['front', 'library', 'atlas', 'reading', 'network'].some(k => index.files[k] === name)) throw new Error('not found')
-      const body = await readFile(resolve(sample, name))
+      let base = sample
+      if (name !== 'index' && !['front', 'library', 'atlas', 'reading', 'network'].some(k => index.files[k] === name)) {
+        base = resolve(sample, '../凸优化网站分片')
+        const manifest = JSON.parse(await readFile(resolve(base, 'convex'), 'utf8'))
+        if (name !== 'convex' && !Object.values(manifest.files).includes(name)) throw new Error('not found')
+      }
+      const body = await readFile(resolve(base, name))
       res.setHeader('Content-Type', 'application/json; charset=utf-8')
-      if (name !== 'index') res.setHeader('Content-Encoding', 'gzip')
+      if (!['index', 'convex'].includes(name)) res.setHeader('Content-Encoding', 'gzip')
       res.end(body)
     } else {
       const name = path === '/' ? 'index.html' : path.slice(1)

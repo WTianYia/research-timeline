@@ -26,7 +26,7 @@ export const time = stamp => date(stamp) + ' ' + stamp.slice(11, 16)
 export const link = (label, url, arrow = 'arrow') => html`<a class="textlink" href="${url}">${label} ${ico(arrow, 16)}</a>`
 export const brand = html`<a class="brand" href="#home" aria-label="数学空间首页"><img src="/favicon.svg" alt="" width="38" height="38"><strong>数学空间</strong></a>`
 export const tabs = [
-  ['home', '首页'], ['daily', '每日一稿'], ['library', '文献库'], ['atlas', '问题地图'], ['guides', '专题研读'], ['progress', '研究进展']
+  ['home', '首页'], ['daily', '每日一稿'], ['library', '文献库'], ['atlas', '问题地图'], ['convex', '凸优化图谱'], ['guides', '专题研读'], ['progress', '研究进展']
 ]
 const parent = { draft: 'daily', paper: 'library', path: 'atlas', guide: 'guides', sources: 'progress' }
 export const section = page => parent[page] || page
@@ -47,7 +47,7 @@ export function header(page, count) {
 export function footer(data) {
   return html`<div class="wrap">
     <div class="footline">${brand}
-      <div><a href="#library">文献库</a><a href="#sources">追踪来源</a><a href="#progress">关于数据</a></div>
+      <div><a href="#library">文献库</a><a href="#convex">凸优化图谱</a><a href="#sources">追踪来源</a><a href="#progress">关于数据</a></div>
     </div>
     <div class="footnote"><div><p>阅读提要、问题归类与引文线索由模型辅助整理，重要结论请核对原文。</p>
       <p>${data?.front && html`数据更新于 ${time(data.front.updated)}（北京时间）`}</p></div>
@@ -275,7 +275,7 @@ export function atlasPage(data, state) {
   const q = state.query
   const block = paginate(selectPaths(atlas, q), q.page, 12)
   return html`<div class="wrap pad-page">${heading('问题地图',
-    html`从 ${front.subjects.length} 个方向、${fmt(front.stats.questions)} 组问题中，找到适合自己的阅读顺序。`, formSearch(q.q, '搜索研究问题与阅读路径'))}
+    html`从 ${front.subjects.length} 个方向、${fmt(front.stats.questions)} 组问题中，找到适合自己的阅读顺序。 ${link('探索凸优化图谱', '#convex')}`, formSearch(q.q, '搜索研究问题与阅读路径'))}
     <div class="subject-cloud" role="group" aria-label="研究方向">
       <a href="${href('atlas', '', { q: q.q })}" class="${!q.subject ? 'on' : ''}">全部方向</a>
       ${front.subjects.map(s => html`<a href="${href('atlas', '', { subject: s.name, q: q.q })}" class="${q.subject === s.name ? 'on' : ''}">${s.name}</a>`)}

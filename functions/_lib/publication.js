@@ -2,6 +2,7 @@
 export const verifyKey = 'BB55W8lSo2Wcq28Iqgwd52e/CDkA183K1yoNGT+49J4n28EKFNzi2B+D3KYL70buanw8Z88eUCp3Zn5KWrE/Y1g='
 const prefix = 'publication/mathspace/v1/'
 const indexKey = prefix + 'index.json'
+const convexKey = prefix + 'convex.json'
 const hashPattern = /^[0-9a-f]{64}$/
 const draftPattern = /^draft-\d{4}-\d{2}-\d{2}$/
 const sections = ['atlas', 'front', 'library', 'network', 'reading']
@@ -32,11 +33,14 @@ async function authorize(request, resource, keyData) {
   return crypto.subtle.verify({ name: 'ECDSA', hash: 'SHA-256' }, key, binary(signature), encoder.encode(message))
 }
 
-async function validIndex(data) {
+async function validIndex(data, convex = false) {
+  const allowed = convex ? /^(?:overview|bridge|[pr][a-f0-9]|q[a-f0-9][0-3])$/ : draftPattern
+  const mandatory = convex ? ['overview', 'bridge'] : sections
   if (!data || data.schema !== 1 || !hashPattern.test(data.version) || !data.files ||
       Object.keys(data).sort().join() !== 'files,schema,updated,version' ||
-      !sections.every(section => Object.hasOwn(data.files, section)) ||
-      Object.keys(data.files).some(k => !sections.includes(k) && !draftPattern.test(k)) ||
+      !mandatory.every(section => Object.hasOwn(data.files, section)) ||
+      Object.keys(data.files).some(k => !mandatory.includes(k) && !allowed.test(k)) ||
+      (convex && !Object.keys(data.files).some(k => /^p[0-9a-f]$/.test(k))) ||
       !/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\+08:00$/.test(data.updated) ||
       !Number.isFinite(Date.parse(data.updated))) return false
   const hashes = Object.fromEntries(Object.keys(data.files).sort().map(k => [k, data.files[k]]))
@@ -44,22 +48,39 @@ async function validIndex(data) {
     && await digest(encoder.encode(JSON.stringify(hashes))) === data.version
 }
 
-async function commit(bucket, body, previous) {
+async function commit(bucket, body, previous, convex = false, batch = null) {
+  const dest = convex ? convexKey : indexKey
   let data
   try { data = JSON.parse(new TextDecoder().decode(body)) } catch { return response(400) }
-  if (!(await validIndex(data))) return response(422)
-  const current = await bucket.get(indexKey)
+  if (!(await validIndex(data, convex))) return response(422)
+  const current = await bucket.get(dest)
   const before = current && await current.json()
   if ((before?.version || 'none') !== previous || (before && data.updated < before.updated)) return response(409)
   const changed = Object.entries(data.files).filter(([name, id]) => before?.files[name] !== id)
-  if (changed.length > 40) return response(422)
-  for (let i = 0; i < changed.length; i += 5) {
-    const objects = await Promise.all(changed.slice(i, i + 5).map(([name, id]) =>
-      bucket.head(prefix + (draftPattern.test(name) ? 'drafts/' : '') + id)))
+  if (!convex && changed.length > 40) return response(422)
+  // Keep each signed request within the R2 subrequest budget. Receipts bind the
+  // complete manifest bytes, so a different ordering or snapshot cannot reuse one.
+  const receipt = convex ? prefix + 'verified/' + await digest(body) + '/' : ''
+  let keys = changed.map(([name, id]) => prefix + (draftPattern.test(name) ? 'drafts/' : '') + id)
+  if (convex) {
+    if (batch !== null) {
+      if (!/^[0-3]$/.test(batch)) return response(400)
+      keys = Object.values(data.files).slice(Number(batch) * 32, (Number(batch) + 1) * 32).map(id => prefix + id)
+      if (!keys.length) return response(400)
+    } else {
+      keys = Array.from({ length: Math.ceil(Object.keys(data.files).length / 32) }, (_, i) => receipt + i)
+    }
+  }
+  for (let i = 0; i < keys.length; i += 5) {
+    const objects = await Promise.all(keys.slice(i, i + 5).map(key => bucket.head(key)))
     if (objects.some(o => !o || !o.size)) return response(409)
   }
+  if (convex && batch !== null) {
+    await bucket.put(receipt + batch, encoder.encode(data.version))
+    return response(204)
+  }
   // Compare-and-swap prevents a delayed publisher from moving the front page backwards.
-  const saved = await bucket.put(indexKey, body, {
+  const saved = await bucket.put(dest, body, {
     onlyIf: current ? { etagMatches: current.etag } : { etagDoesNotMatch: '*' },
     httpMetadata: { contentType: 'application/json; charset=utf-8' },
     customMetadata: { version: data.version }
@@ -71,11 +92,12 @@ async function write(bucket, request, resource, keyData) {
   if (!await authorize(request, resource, keyData)) return response(403)
   if (request.headers.get('Content-Type') !== 'application/octet-stream') return response(415)
   const size = Number(request.headers.get('Content-Length'))
-  const max = resource === 'index' ? 512 * 1024 : 8 * 1024 * 1024
+  const max = resource === 'index' || resource === 'convex' ? 512 * 1024 : 8 * 1024 * 1024
   if (!Number.isSafeInteger(size) || size < 1 || size > max) return response(413)
   const body = await request.arrayBuffer()
   const hash = await digest(body)
   if (body.byteLength !== size || hash !== request.headers.get('X-MS-Hash')) return response(400)
+  if (resource === 'convex') return commit(bucket, body, request.headers.get('X-MS-Previous'), true, request.headers.get('X-MS-Batch'))
   if (resource === 'index') return commit(bucket, body, request.headers.get('X-MS-Previous'))
   const header = new Uint8Array(body, 0, Math.min(3, size))
   if (resource !== hash) return response(422)
@@ -90,8 +112,8 @@ async function write(bucket, request, resource, keyData) {
 }
 
 async function read(bucket, request, resource) {
-  const isIndex = resource === 'index'
-  const key = isIndex ? indexKey : prefix + resource
+  const isIndex = resource === 'index' || resource === 'convex'
+  const key = resource === 'convex' ? convexKey : isIndex ? indexKey : prefix + resource
   const onlyHeaders = request.method === 'HEAD'
   const blob = await bucket[onlyHeaders ? 'head' : 'get'](key)
   if (!blob) return response(404, isIndex ? { 'X-MathSpace': 'empty' } : {})
@@ -119,7 +141,7 @@ async function read(bucket, request, resource) {
 
 export async function serve({ request, env, params }, keyData = verifyKey) {
   const id = params.resource
-  if (id !== 'index' && !hashPattern.test(id)) return response(404)
+  if (id !== 'index' && id !== 'convex' && !hashPattern.test(id)) return response(404)
   if (!env.PAPERS_BUCKET) return response(503)
   try {
     if (request.method === 'GET' || request.method === 'HEAD') return await read(env.PAPERS_BUCKET, request, id)

@@ -53,7 +53,8 @@ function client(bucket) {
     return call(resource, { method: 'PUT', body: options.changedBody || body, headers: {
       'Content-Type': 'application/octet-stream', 'Content-Length': String(body.length),
       'X-MS-Date': stamp, 'X-MS-Hash': hash, 'X-MS-Previous': prev,
-      'X-MS-Signature': Buffer.from(signature).toString('base64')
+      'X-MS-Signature': Buffer.from(signature).toString('base64'),
+      ...(options.batch === undefined ? {} : { 'X-MS-Batch': String(options.batch) })
     } }, options.pub)
   }
   return { call, write, pdf }
@@ -135,4 +136,28 @@ test('retired content cannot fall through to cached Pages assets', () => {
   for (const name of ['/', '/api/space/index', '/drafts/2026-12-27.pdf', '/res/hash/app.js']) {
     assert.equal(run(name), 'continue')
   }
+})
+
+test('convex snapshots require every part before switching, with their own conditional manifest', async () => {
+  const b = newBucket()
+  const c = client(b)
+  const blob = gzipSync('[]')
+  const hash = sha(blob)
+  const files = { bridge: hash, overview: hash, p0: hash }
+  const version = sha(JSON.stringify(files))
+  const manifest = Buffer.from(JSON.stringify({ files, schema: 1, updated: '2026-12-31T00:00:00+08:00', version }))
+  assert.equal((await c.call('convex')).status, 404)
+  assert.equal((await c.write('convex', manifest, 'none', { batch:0 })).status, 409)
+  assert.equal((await c.write(hash, blob)).status, 204)
+  assert.equal((await c.write('convex', manifest)).status, 409)
+  assert.equal((await c.write('convex', manifest, 'none', { batch:0 })).status, 204)
+  assert.equal((await c.call('convex')).status, 404)
+  assert.equal((await c.write('convex', manifest)).status, 204)
+  assert.deepEqual(await (await c.call('convex')).json(), JSON.parse(manifest))
+  assert.equal((await c.write('convex', manifest)).status, 409)
+  assert.equal((await c.call('index')).status, 404)
+  assert.equal((await c.write('index', manifest)).status, 422)
+  const extra = { ...files, private: hash }
+  const invalid = Buffer.from(JSON.stringify({ ...JSON.parse(manifest), files:extra, version:sha(JSON.stringify(extra)) }))
+  assert.equal((await c.write('convex', invalid, version)).status, 422)
 })

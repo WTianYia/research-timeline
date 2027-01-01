@@ -7,7 +7,7 @@ const root = fileURLToPath(new URL('../', import.meta.url))
 const dist = resolve(root, 'dist')
 const out = join(dist, 'client')
 const proof = '2a6cad9c334da345c9b65dfe3a050556.txt'
-const assets = ['app.js', 'store.js', 'view.js', 'figures.js', 'icons.js', 'detail.js', 'search.js', 'daily.js', 'reader.js', 'site.css']
+const assets = ['app.js', 'convex.js', 'convex-worker.js', 'store.js', 'view.js', 'figures.js', 'icons.js', 'detail.js', 'search.js', 'daily.js', 'reader.js', 'site.css']
 const data = []
 for (const file of assets) {
   const name = join(root, 'app', file)
